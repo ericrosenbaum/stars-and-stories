@@ -350,7 +350,8 @@
       "Blemus_The_Gravity_Goldfish_Is_Coming",
       "Frankar_and_the_Spinning_Lantern",
       "No_Thunderstorms_in_Seeker_s_Castle",
-      "Two_Seekers_and_the_Star_Lantern"
+      "Two_Seekers_and_the_Star_Lantern",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "Expedition_to_the_Deep-Deep_Dark",
     "aliases": [
@@ -772,7 +773,8 @@
       "The_Flying_Friends_of_Strawberry_Island",
       "Dimitar_s_Flight_to_Cadasori",
       "The_Grand_Coronation_and_Wedding_at_the_Darkness_Party",
-      "The_Sparkly_Rock_That_Woke_Up"
+      "The_Sparkly_Rock_That_Woke_Up",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "Stars_and_Stories_The_Great_Cat_Rescue"
   },
@@ -2482,7 +2484,8 @@
       "The_Floof-Berry_Mission_and_the_Great_Snowstorm",
       "The_Magic_Star_Potion_and_the_Journey_to_Star_World",
       "The_Security_Cats_and_the_Rainbow_Party",
-      "The_Underground_Rescue_and_Gorp_s_Lesson_in_Kindness"
+      "The_Underground_Rescue_and_Gorp_s_Lesson_in_Kindness",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "The_Mischiefy_Moles_and_the_Bookcase_of_Chaos",
     "aliases": [
@@ -2827,7 +2830,8 @@
     "description": "Another mole character named Disco who assists in digging and sweeping.",
     "storyIds": [
       "The_Moles_Intergalactic_Snack_Run",
-      "The_Best_Mole_Hole_Ever"
+      "The_Best_Mole_Hole_Ever",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "The_Moles_Intergalactic_Snack_Run",
     "aliases": [
@@ -2908,7 +2912,8 @@
       "Blemus_The_Gravity_Goldfish_Is_Coming",
       "Frankar_and_the_Spinning_Lantern",
       "No_Thunderstorms_in_Seeker_s_Castle",
-      "Two_Seekers_and_the_Star_Lantern"
+      "Two_Seekers_and_the_Star_Lantern",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "The_Mischief_Moles_and_the_Plane_of_Fire",
     "aliases": [
@@ -4899,7 +4904,8 @@
       "The_Security_Cats_and_the_Rainbow_Party",
       "Stars_and_Stories_Icicle_s_Cold_and_Chicky_s_Jar_Mission",
       "The_Adventures_of_Pumpkin_and_the_Potion_Closet",
-      "Frankar_and_the_Spinning_Lantern"
+      "Frankar_and_the_Spinning_Lantern",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "Dimitar_and_the_Castle_of_Ice_Fangsicle"
   },
@@ -5801,7 +5807,8 @@
       "The_Super_Mouse_Crew_and_the_Wizard_s_Lost_Hat",
       "The_Mystery_of_Peacock_s_Hat_and_the_Moopa_Doopa",
       "The_Potion_Factory_and_the_Journey_to_Bead_World",
-      "Two_Seekers_and_the_Star_Lantern"
+      "Two_Seekers_and_the_Star_Lantern",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "The_Wizard_s_Play-Doh_Hat_Quest",
     "aliases": [
@@ -7129,7 +7136,8 @@
     "storyIds": [
       "Frankar_and_the_Spinning_Lantern",
       "No_Thunderstorms_in_Seeker_s_Castle",
-      "Two_Seekers_and_the_Star_Lantern"
+      "Two_Seekers_and_the_Star_Lantern",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "Frankar_and_the_Spinning_Lantern"
   },
@@ -7168,5 +7176,23 @@
       "Two_Seekers_and_the_Star_Lantern"
     ],
     "firstAppearanceStoryId": "Two_Seekers_and_the_Star_Lantern"
+  },
+  {
+    "id": "2660768f59654909a157",
+    "name": "Duke",
+    "description": "The leader of the alley cats, a fast and fierce cat who drives cranes and excavators to smash up the forest because he is tired of being pushed aside and eating out of the trash.",
+    "storyIds": [
+      "The_Gem_That_Fell_Through_the_Roof"
+    ],
+    "firstAppearanceStoryId": "The_Gem_That_Fell_Through_the_Roof"
+  },
+  {
+    "id": "34eba7f1cdcf40009c36",
+    "name": "The Alley Cats",
+    "description": "Duke's mischievous, speedy crew of alley cats, who set out to take over the forest until Isabella builds them a house of their own and fills it with fish and treats.",
+    "storyIds": [
+      "The_Gem_That_Fell_Through_the_Roof"
+    ],
+    "firstAppearanceStoryId": "The_Gem_That_Fell_Through_the_Roof"
   }
 ]

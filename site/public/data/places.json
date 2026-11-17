@@ -78,7 +78,8 @@
       "Slime-Ka-Bye_The_Beard-Dweller_s_Deep_Sea_Adventure",
       "Shark_Friends_and_the_Deep_Deep_Dark",
       "The_Adventures_of_Pumpkin_and_the_Potion_Closet",
-      "Blemus_The_Gravity_Goldfish_Is_Coming"
+      "Blemus_The_Gravity_Goldfish_Is_Coming",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "A_Sticky_Adventure_to_the_Castle_of_Slime"
   },
@@ -3089,7 +3090,8 @@
     "description": "A home containing a specialized closet for various uniquely shaped magical potions.",
     "storyIds": [
       "The_Potion_of_the_Gemstone_Reef",
-      "The_Tale_of_the_Discolored_Mergirl_and_the_Magic_Bubble_Bath"
+      "The_Tale_of_the_Discolored_Mergirl_and_the_Magic_Bubble_Bath",
+      "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "The_Potion_of_the_Gemstone_Reef"
   },
@@ -5478,5 +5480,14 @@
       "Two_Seekers_and_the_Star_Lantern"
     ],
     "firstAppearanceStoryId": "Two_Seekers_and_the_Star_Lantern"
+  },
+  {
+    "id": "9195d2b8c0024bd9a72f",
+    "name": "The Alley Cats' House",
+    "description": "The brand-new house Isabella builds with her screwdriver and hammer for Duke and the alley cats, stocked with fish, treats and plants so they never have to eat trash again.",
+    "storyIds": [
+      "The_Gem_That_Fell_Through_the_Roof"
+    ],
+    "firstAppearanceStoryId": "The_Gem_That_Fell_Through_the_Roof"
   }
 ]
