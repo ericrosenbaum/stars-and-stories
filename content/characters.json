@@ -351,7 +351,8 @@
       "Frankar_and_the_Spinning_Lantern",
       "No_Thunderstorms_in_Seeker_s_Castle",
       "Two_Seekers_and_the_Star_Lantern",
-      "The_Gem_That_Fell_Through_the_Roof"
+      "The_Gem_That_Fell_Through_the_Roof",
+      "Snurbert_and_the_Accidental_Sandstorm"
     ],
     "firstAppearanceStoryId": "Expedition_to_the_Deep-Deep_Dark",
     "aliases": [
@@ -1344,7 +1345,8 @@
       "The_Case_of_the_Carrot-Loving_Gophers",
       "The_Gopher_s_Squerret_Quest_in_Australia",
       "The_Sneaky_Popper_of_Balloon_World",
-      "Walkie-Talkies_for_the_Yellow_Jackets"
+      "Walkie-Talkies_for_the_Yellow_Jackets",
+      "Snurbert_and_the_Accidental_Sandstorm"
     ],
     "firstAppearanceStoryId": "The_Case_of_the_Carrot-Loving_Gophers",
     "aliases": [
@@ -2274,7 +2276,8 @@
       "The_Great_Kibble_Cat-astrophe",
       "The_Wizard_Seker_and_the_Magical_Can_Opener_of_Cat_World",
       "An_Accidental_Trip_to_Nana_s_House",
-      "The_Cozy_Potions_of_Sleepy_World"
+      "The_Cozy_Potions_of_Sleepy_World",
+      "Snurbert_and_the_Accidental_Sandstorm"
     ],
     "firstAppearanceStoryId": "Expedition_to_the_Deep-Deep_Dark",
     "aliases": [
@@ -2913,7 +2916,8 @@
       "Frankar_and_the_Spinning_Lantern",
       "No_Thunderstorms_in_Seeker_s_Castle",
       "Two_Seekers_and_the_Star_Lantern",
-      "The_Gem_That_Fell_Through_the_Roof"
+      "The_Gem_That_Fell_Through_the_Roof",
+      "Snurbert_and_the_Accidental_Sandstorm"
     ],
     "firstAppearanceStoryId": "The_Mischief_Moles_and_the_Plane_of_Fire",
     "aliases": [
@@ -4882,7 +4886,8 @@
       "The_Adventures_of_Pumpkin_and_the_Potion_Closet",
       "Tot_s_Great_Cheese_Beach_Adventure",
       "Frazgle_s_Gray_Mischief_and_the_Rainbow_Forest_Rescue",
-      "Blemus_The_Gravity_Goldfish_Is_Coming"
+      "Blemus_The_Gravity_Goldfish_Is_Coming",
+      "Snurbert_and_the_Accidental_Sandstorm"
     ],
     "firstAppearanceStoryId": "Kitty_s_Crew_and_the_Underground_Adventure",
     "aliases": [
@@ -7194,5 +7199,41 @@
       "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "The_Gem_That_Fell_Through_the_Roof"
+  },
+  {
+    "id": "97e860479109446cbad5",
+    "name": "Newt the Alien",
+    "description": "The dearest son of the king and queen of the Planet of the Aliens, invited to a wedding without knowing what happens at one or what he is supposed to do there.",
+    "storyIds": [
+      "Snurbert_and_the_Accidental_Sandstorm"
+    ],
+    "firstAppearanceStoryId": "Snurbert_and_the_Accidental_Sandstorm"
+  },
+  {
+    "id": "59c8680bf11d4ed9a547",
+    "name": "King of the Aliens",
+    "description": "The ruler of the Planet of the Aliens, also called the King of Newts, and Newt the Alien's father, who asks Seeker and Isabella to teach his son about weddings.",
+    "storyIds": [
+      "Snurbert_and_the_Accidental_Sandstorm"
+    ],
+    "firstAppearanceStoryId": "Snurbert_and_the_Accidental_Sandstorm"
+  },
+  {
+    "id": "573fe9d3a0624edcbfe4",
+    "name": "Queen of the Aliens",
+    "description": "The queen of the Planet of the Aliens, who greets visitors at the castle and suggests that Seeker teach Snurbert to build his own skyship.",
+    "storyIds": [
+      "Snurbert_and_the_Accidental_Sandstorm"
+    ],
+    "firstAppearanceStoryId": "Snurbert_and_the_Accidental_Sandstorm"
+  },
+  {
+    "id": "5e4dfdb0ae5f44d4af8f",
+    "name": "Snurbert",
+    "description": "A strange, shy creature from the mountains of the Planet of the Aliens whose magically enlarged fan, meant to make his cardboard sky boat fly, accidentally blew up a sandstorm.",
+    "storyIds": [
+      "Snurbert_and_the_Accidental_Sandstorm"
+    ],
+    "firstAppearanceStoryId": "Snurbert_and_the_Accidental_Sandstorm"
   }
 ]

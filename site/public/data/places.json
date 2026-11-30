@@ -79,7 +79,8 @@
       "Shark_Friends_and_the_Deep_Deep_Dark",
       "The_Adventures_of_Pumpkin_and_the_Potion_Closet",
       "Blemus_The_Gravity_Goldfish_Is_Coming",
-      "The_Gem_That_Fell_Through_the_Roof"
+      "The_Gem_That_Fell_Through_the_Roof",
+      "Snurbert_and_the_Accidental_Sandstorm"
     ],
     "firstAppearanceStoryId": "A_Sticky_Adventure_to_the_Castle_of_Slime"
   },
@@ -4262,7 +4263,8 @@
       "Blemus_The_Gravity_Goldfish_Is_Coming",
       "Frankar_and_the_Spinning_Lantern",
       "No_Thunderstorms_in_Seeker_s_Castle",
-      "Two_Seekers_and_the_Star_Lantern"
+      "Two_Seekers_and_the_Star_Lantern",
+      "Snurbert_and_the_Accidental_Sandstorm"
     ],
     "firstAppearanceStoryId": "A_Sticky_Adventure_to_the_Castle_of_Slime"
   },
@@ -5489,5 +5491,23 @@
       "The_Gem_That_Fell_Through_the_Roof"
     ],
     "firstAppearanceStoryId": "The_Gem_That_Fell_Through_the_Roof"
+  },
+  {
+    "id": "d32fa438e6154358b174",
+    "name": "Planet of the Aliens",
+    "description": "The home world of Newt the Alien, a planet of desert and high mountains where dust storms are rare and dangerous, reached by the brown potion with blue stars in it.",
+    "storyIds": [
+      "Snurbert_and_the_Accidental_Sandstorm"
+    ],
+    "firstAppearanceStoryId": "Snurbert_and_the_Accidental_Sandstorm"
+  },
+  {
+    "id": "2b80b1f0806c4e08ba51",
+    "name": "Castle of the Alien King and Queen",
+    "description": "The royal castle at the edge of the desert on the Planet of the Aliens, home to the king, the queen and their son Newt.",
+    "storyIds": [
+      "Snurbert_and_the_Accidental_Sandstorm"
+    ],
+    "firstAppearanceStoryId": "Snurbert_and_the_Accidental_Sandstorm"
   }
 ]
