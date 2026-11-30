@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coloring Book Workshop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%F0%9F%96%8D%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --paper: #fffdf7; --desk: #f3ecdb; --ink: #17140f; --soft: #6f675a; --rule: #d9cfb8;
+    --red: #e8452c; --yellow: #ffcb3d; --blue: #2e6fdf; --green: #23a26b; --pink: #f48fb1;
+    --display: 'Chalkboard SE', 'Marker Felt', 'Comic Sans MS', cursive;
+    --body: 'Avenir Next', 'Avenir', 'Gill Sans', sans-serif;
+    --line: 2.5px solid var(--ink);
+    --pop: 4px 4px 0 var(--ink);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; font-family: var(--body); color: var(--ink); font-size: 15px; line-height: 1.4;
+    background: var(--desk) radial-gradient(circle, #e3d8bd 1.2px, transparent 1.4px) 0 0 / 22px 22px;
+    display: flex; flex-direction: column;
+  }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.1; }
+
+  /* ---------- controls ---------- */
+  .btn {
+    border: var(--line); background: var(--paper); border-radius: 12px; padding: .45rem .9rem; font-weight: 600;
+    cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: transform .08s, box-shadow .08s; white-space: nowrap;
+  }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 2px 2px 0 var(--ink); }
+  a.btn { text-decoration: none; color: inherit; display: inline-block; }
+  .btn.go { background: var(--yellow); }
+  .btn.blue { background: var(--blue); color: #fff; }
+  .btn.small { padding: .25rem .6rem; font-size: .85rem; border-radius: 9px; }
+  .btn.ghost { border-color: transparent; box-shadow: none; background: none; color: var(--soft); font-weight: 500; }
+  .btn.ghost:hover { color: var(--red); transform: none; }
+  input[type=text], input[type=number], textarea, select {
+    width: 100%; border: 2px solid var(--ink); border-radius: 10px; background: #fff; padding: .45rem .6rem;
+  }
+  textarea { resize: vertical; min-height: 4.6rem; }
+  input:focus, textarea:focus, select:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
+  label.f { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: .9rem 0 .25rem; }
+  .seg { display: inline-flex; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: none; padding: .35rem .7rem; cursor: pointer; font-weight: 600; font-size: .85rem; border-right: 2px solid var(--ink); }
+  .seg button:last-child { border-right: 0; }
+  .seg button.on { background: var(--ink); color: var(--paper); }
+  .check { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; font-weight: 600; font-size: .9rem; }
+  .check input { width: 18px; height: 18px; accent-color: var(--green); }
+  .hint { color: var(--soft); font-size: .82rem; }
+
+  /* ---------- header ---------- */
+  header { display: flex; align-items: center; gap: 1.2rem; padding: .7rem 1.2rem; background: var(--paper); border-bottom: var(--line); }
+  header h1 { font-size: 1.45rem; }
+  header h1 i { font-style: normal; display: inline-block; }
+  header h1 i:nth-child(1) { color: var(--red); transform: rotate(-6deg); }
+  header h1 i:nth-child(2) { color: var(--blue); transform: rotate(4deg); }
+  header h1 i:nth-child(3) { color: var(--green); transform: rotate(-3deg); }
+  .tabs { display: flex; gap: .4rem; }
+  .tabs button { border: var(--line); border-bottom-width: 2.5px; background: var(--desk); padding: .35rem 1rem; border-radius: 12px; font-family: var(--display); font-size: 1.05rem; cursor: pointer; }
+  .tabs button.on { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+  .tally { margin-left: auto; font-size: .85rem; color: var(--soft); text-align: right; }
+  .tally b { color: var(--ink); }
+  .fake { background: var(--pink); border: 2px solid var(--ink); border-radius: 8px; padding: .1rem .5rem; font-size: .75rem; font-weight: 700; }
+
+  main { flex: 1; min-height: 0; display: flex; }
+  .hide { display: none !important; }
+
+  /* ---------- pages tab ---------- */
+  .rail { width: 250px; flex: none; overflow-y: auto; border-right: var(--line); background: var(--paper); padding: .8rem; }
+  .rail h3 { font-size: .95rem; margin: 1.2rem 0 .4rem; }
+  .rail h3:first-child { margin-top: 0; }
+  .pg { display: flex; align-items: center; gap: .6rem; padding: .35rem; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
+  .pg:hover { background: var(--desk); }
+  .pg.on { border-color: var(--ink); background: var(--yellow); }
+  .pg .th { width: 36px; height: 48px; flex: none; border: 2px solid var(--ink); border-radius: 4px; background: #fff center / cover; }
+  .pg .th.empty { border-style: dashed; border-color: var(--rule); }
+  .pg .t { font-weight: 600; font-size: .9rem; line-height: 1.15; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pg .s { font-size: .72rem; color: var(--soft); font-weight: 500; display: block; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); flex: none; background: #fff; }
+  .dot.pick { background: var(--yellow); } .dot.in { background: var(--blue); } .dot.done { background: var(--green); }
+  .dot.busy { border-color: var(--red); border-top-color: transparent; animation: spin .8s linear infinite; background: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cast { display: flex; align-items: center; gap: .5rem; padding: .22rem .35rem; border-radius: 8px; cursor: pointer; font-size: .85rem; }
+  .cast:hover { background: var(--desk); }
+  .cast img, .cast .noimg { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink); object-fit: cover; flex: none; background: var(--desk); }
+  .cast .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cast .c { color: var(--soft); font-size: .72rem; }
+  .cast .plus { font-weight: 800; color: var(--blue); }
+
+  .work { flex: 1; min-width: 0; overflow-y: auto; padding: 1.3rem 1.6rem 4rem; }
+  .sheetcard { background: var(--paper); border: var(--line); border-radius: 16px; box-shadow: var(--pop); padding: 1.1rem 1.3rem 1.3rem; max-width: 1100px; }
+  .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.4rem; }
+  @media (max-width: 1000px) { .brief-grid { grid-template-columns: 1fr; } }
+  .titlein { font-family: var(--display); font-size: 1.5rem !important; border-color: transparent !important; background: none !important; padding-left: 0 !important; }
+  .titlein:hover, .titlein:focus { border-color: var(--ink) !important; background: #fff !important; padding-left: .6rem !important; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; border: 2px solid var(--ink); border-radius: 999px; padding: .12rem .55rem .12rem .15rem; background: #fff; font-weight: 600; font-size: .85rem; }
+  .chip img, .chip .noimg { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: var(--desk); }
+  .chip.noref { padding-left: .55rem; border-style: dashed; }
+  .chip button { border: 0; background: none; cursor: pointer; font-weight: 800; padding: 0 0 0 .15rem; color: var(--soft); }
+  .chips input { width: 11rem; border-style: dashed; padding: .25rem .6rem; border-radius: 999px; }
+  .actions { display: flex; align-items: center; gap: .8rem; margin-top: 1.1rem; flex-wrap: wrap; }
+  .stepper { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; }
+  .stepper button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; cursor: pointer; font-weight: 800; line-height: 1; }
+  details.prompt { margin-top: .8rem; font-size: .82rem; color: var(--soft); }
+  details.prompt summary { cursor: pointer; }
+  details.prompt pre { white-space: pre-wrap; background: var(--desk); border-radius: 10px; padding: .8rem; color: var(--ink); font: .78rem/1.45 ui-monospace, Menlo, monospace; }
+
+  .vhead { display: flex; align-items: baseline; gap: 1rem; margin: 1.8rem 0 .8rem; max-width: 1100px; }
+  .vhead h2 { font-size: 1.25rem; }
+  .versions { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 1.2rem; max-width: 1100px; }
+  .ver { background: var(--paper); border: var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .ver.chosen { box-shadow: 0 0 0 4px var(--blue), var(--pop); }
+  .ver .im { aspect-ratio: 3 / 4; background: #fff; cursor: zoom-in; display: block; width: 100%; object-fit: contain; border-bottom: 2px solid var(--ink); }
+  .ver .tag { position: absolute; top: 8px; left: 8px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: .72rem; padding: .1rem .45rem; border-radius: 6px; }
+  .ver .ribbon { position: absolute; top: 8px; right: -4px; background: var(--blue); color: #fff; font-weight: 700; font-size: .72rem; padding: .15rem .6rem; border: 2px solid var(--ink); border-radius: 6px 0 0 6px; }
+  .ver .meta { padding: .5rem .6rem .65rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+  .ver .from { font-size: .76rem; color: var(--soft); line-height: 1.25; }
+  .flags { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .flag { font-size: .7rem; font-weight: 700; border-radius: 6px; padding: .08rem .4rem; border: 1.5px solid var(--ink); background: #fff; }
+  .flag.warn { background: #ffe1d6; border-color: var(--red); color: #a02512; }
+  .flag.ok { background: #d9f3e6; border-color: var(--green); color: #12684a; }
+  .ver .row { display: flex; gap: .4rem; margin-top: auto; }
+  .ver.pending .im { cursor: default; display: grid; place-items: center; }
+  .scribble { width: 60%; stroke: var(--ink); fill: none; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 600; animation: draw 2.4s ease-in-out infinite alternate; }
+  @keyframes draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+  .empty { border: 2.5px dashed var(--rule); border-radius: 14px; padding: 2.2rem; text-align: center; color: var(--soft); max-width: 1100px; }
+  .drop-on { outline: 4px dashed var(--blue); outline-offset: 6px; }
+  .errbar { background: #ffe1d6; border: 2px solid var(--red); border-radius: 10px; padding: .5rem .8rem; margin: .6rem 0; max-width: 1100px; display: flex; gap: .8rem; align-items: center; font-size: .88rem; }
+  .errbar span { flex: 1; white-space: pre-wrap; }
+
+  /* ---------- viewer ---------- */
+  .viewer { position: fixed; inset: 0; background: rgba(23, 20, 15, .72); z-index: 20; display: flex; padding: 1.5rem; gap: 1.2rem; justify-content: center; }
+  .viewer .stage { height: 100%; aspect-ratio: 3 / 4; max-width: 62vw; background: #fff; border: var(--line); border-radius: 8px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+  .viewer canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .viewer .side { width: 350px; flex: none; background: var(--paper); border: var(--line); border-radius: 16px; padding: 1rem 1.1rem; overflow-y: auto; }
+  .viewer .side h2 { font-size: 1.3rem; display: flex; align-items: center; gap: .6rem; }
+  .viewer .side h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: .7rem; }
+  .stat { border: 2px solid var(--ink); border-radius: 10px; text-align: center; padding: .3rem .1rem; background: #fff; }
+  .stat b { display: block; font-family: var(--display); font-size: 1.1rem; }
+  .stat span { font-size: .64rem; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); font-weight: 700; }
+  .stat.bad { background: #ffe1d6; border-color: var(--red); }
+  .quick { display: flex; flex-wrap: wrap; gap: .3rem; margin: .45rem 0; }
+  .quick button { border: 1.5px solid var(--ink); background: #fff; border-radius: 999px; padding: .12rem .55rem; font-size: .76rem; font-weight: 600; cursor: pointer; }
+  .quick button:hover { background: var(--yellow); }
+  .crayons { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
+  .crayon { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); cursor: pointer; }
+  .crayon.on { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5.5px var(--ink); }
+  .viewer .seg { margin-top: .9rem; }
+  .viewer .tools { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+
+  /* ---------- on the printed page ---------- */
+  .laycard { margin-top: 1.4rem; }
+  .layrow { display: flex; gap: 1.6rem; align-items: flex-start; flex-wrap: wrap; }
+  .prev { position: relative; width: 300px; flex: none; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 rgba(23, 20, 15, .22); overflow: hidden; touch-action: none; user-select: none; }
+  .prev img { width: 100%; height: 100%; display: block; }
+  .hd { position: absolute; cursor: grab; border: 2px dashed transparent; border-radius: 4px; background: center / contain no-repeat; }
+  .hd.cap { z-index: 2; }
+  .hd:hover, .hd.drag { border-color: var(--blue); }
+  .hd.drag { cursor: grabbing; opacity: .6; }
+  .hd.cap.drag { background-color: rgba(46, 111, 223, .25); }
+  .layctl { flex: 1; min-width: 260px; max-width: 430px; }
+  .layctl label.f span { color: var(--ink); }
+  input[type=range] { width: 100%; accent-color: var(--blue); }
+  .seg button:disabled { opacity: .4; cursor: default; }
+
+  .x { position: fixed; top: .8rem; right: 1rem; z-index: 21; width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; padding: 0; }
+
+  /* ---------- book tab ---------- */
+  .settings { width: 330px; flex: none; overflow-y: auto; border-right: var(--line); background: var(--paper); padding: 1rem 1.1rem 3rem; }
+  .settings h3 { font-size: 1.05rem; margin: 1.4rem 0 .2rem; padding-top: 1rem; border-top: 2px dashed var(--rule); }
+  .settings h3:first-child { margin-top: 0; padding-top: 0; border: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .7rem; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 .6rem; }
+  .toggles { display: flex; flex-direction: column; gap: .5rem; margin-top: .9rem; }
+  .layout { flex: 1; min-width: 0; overflow-y: auto; padding: 1.3rem 1.6rem 4rem; }
+  .bookbar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .bookbar h2 { font-size: 1.4rem; }
+  .spreads { display: flex; flex-wrap: wrap; gap: 1.6rem 1.4rem; align-items: flex-end; }
+  .spread { display: flex; }
+  .sh { width: 190px; position: relative; }
+  .sh img, .sh .blank { width: 100%; display: block; border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 rgba(23, 20, 15, .22); }
+  .sh .blank { display: grid; place-items: center; color: var(--rule); font-size: .75rem; font-weight: 700; }
+  .spread .sh + .sh img, .spread .sh + .sh .blank { border-left-width: 1px; }
+  .sh.art { cursor: grab; }
+  .sh.over img { outline: 4px solid var(--blue); }
+  .sh.missing img { opacity: .75; }
+  .sh .no { text-align: center; font-size: .72rem; color: var(--soft); font-weight: 700; padding-top: .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .exports a { color: var(--blue); font-weight: 600; display: block; font-size: .85rem; word-break: break-all; margin-top: .3rem; }
+  .anchor-list { font-size: .85rem; }
+
+  .toast { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: .6rem 1.1rem; border-radius: 12px; font-weight: 600; z-index: 40; max-width: 80vw; }
+</style>
+</head>
+<body>
+<header>
+  <h1><i>Coloring</i> <i>Book</i> <i>Workshop</i></h1>
+  <nav class="tabs">
+    <button data-tab="pages">Pages</button>
+    <button data-tab="book">Book</button>
+  </nav>
+  <span id="fake" class="fake hide">TEST MODE — placeholder images</span>
+  <div class="tally" id="tally"></div>
+</header>
+<main>
+  <aside class="rail" id="rail"></aside>
+  <section class="work" id="work"></section>
+  <aside class="settings hide" id="settings"></aside>
+  <section class="layout hide" id="layout"></section>
+</main>
+<div id="viewer"></div>
+<datalist id="castlist"></datalist>
+
+<script>
+// ---------------------------------------------------------------------------
+// Tiny helpers
+// ---------------------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v == null) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'style') el.style.cssText = v;
+    else if (k in el && k !== 'list') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid !== false && kid != null) el.append(kid);
+  return el;
+}
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body && !(body instanceof Blob) ? { 'Content-Type': 'application/json' } : undefined,
+    body: body instanceof Blob ? body : body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    toast(data.error || `Request failed (${res.status})`);
+    throw new Error(data.error || res.statusText);
+  }
+  return data;
+}
+let toastTimer;
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
+  document.body.append(h('div', { class: 'toast' }, msg));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => document.querySelector('.toast')?.remove(), 4500);
+}
+const imgUrl = (page, v, w) => `/img/${page.id}/${v.n}?t=${encodeURIComponent(v.createdAt)}${w ? `&w=${w}` : ''}`;
+
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
+let S = null;
+const ui = {
+  tab: localStorage.cbTab || 'pages',
+  pageId: localStorage.cbPage || null,
+  viewer: null, // version number open in the viewer
+  count: 3,
+  editCount: 2,
+  formFor: null, // page id the brief form is currently built for
+  settingsBuilt: false,
+  crayon: '#ffcb3d',
+  mode: 'color', // viewer: 'color' (look, test-color, redraw) or 'adjust' (move / resize / erase by hand)
+  dragging: false,
+};
+const page = () => S.pages.find((p) => p.id === ui.pageId) || null;
+const chosen = (p) => p.versions.find((v) => v.n === p.selected) || null;
+const castById = (id) => S.cast.find((c) => c.id === id);
+const jobsFor = (id) => S.jobs.filter((j) => j.pageId === id);
+
+async function refresh() {
+  S = await (await fetch('/api/state')).json();
+  if (!page()) ui.pageId = S.pages[0]?.id || null;
+  render();
+}
+function connect() {
+  const es = new EventSource('/api/events');
+  es.addEventListener('state', refresh);
+  es.onerror = () => { es.close(); setTimeout(connect, 2000); };
+}
+
+function render() {
+  $('fake').classList.toggle('hide', !S.fake);
+  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === ui.tab));
+  const onPages = ui.tab === 'pages';
+  $('rail').classList.toggle('hide', !onPages);
+  $('work').classList.toggle('hide', !onPages);
+  $('settings').classList.toggle('hide', onPages);
+  $('layout').classList.toggle('hide', onPages);
+  const inBook = S.pages.filter(chosen).length, done = S.pages.filter((p) => p.done).length;
+  $('tally').replaceChildren(h('b', {}, `${S.pages.length}`), ` pages · `, h('b', {}, `${inBook}`), ` in the book · `, h('b', {}, `${done}`), ` finished`);
+  $('castlist').replaceChildren(...S.cast.map((c) => h('option', { value: c.name })));
+  if (onPages) { renderRail(); renderWork(); } else { renderSettings(); renderLayout(); }
+  renderViewer();
+}
+
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
+  ui.tab = localStorage.cbTab = b.dataset.tab;
+  render();
+}));
+
+function openPage(id) {
+  ui.pageId = localStorage.cbPage = id;
+  ui.tab = localStorage.cbTab = 'pages';
+  ui.viewer = null;
+  render();
+}
+
+async function newPage(init) {
+  const { id } = await api('POST', '/api/pages', init || { title: 'Untitled page' });
+  await refresh();
+  openPage(id);
+  if (!init) setTimeout(() => { const t = document.querySelector('.titlein'); t?.focus(); t?.select(); }, 30);
+}
+
+// ---------------------------------------------------------------------------
+// Pages tab: rail
+// ---------------------------------------------------------------------------
+function renderRail() {
+  const featured = new Set(S.pages.flatMap((p) => p.characters));
+  const missing = S.cast.filter((c) => !featured.has(c.id)).slice(0, 24);
+  $('rail').replaceChildren(
+    h('h3', {}, 'Pages'),
+    ...S.pages.map((p, i) => {
+      const v = chosen(p) || p.versions[p.versions.length - 1];
+      const busy = jobsFor(p.id).some((j) => j.status === 'running');
+      const status = busy ? 'busy' : p.done ? 'done' : chosen(p) ? 'in' : p.versions.length ? 'pick' : '';
+      const word = busy ? 'drawing…' : p.done ? 'finished' : chosen(p) ? 'in the book' : p.versions.length ? 'pick a version' : 'no drawings yet';
+      return h('div', { class: `pg ${p.id === ui.pageId ? 'on' : ''}`, onclick: () => openPage(p.id) },
+        h('div', { class: `th ${v ? '' : 'empty'}`, style: v ? `background-image:url("${imgUrl(p, v, 120)}")` : '' }),
+        h('div', { class: 't' }, `${i + 1}. ${p.title}`, h('span', { class: 's' }, word)),
+        h('span', { class: `dot ${status}` }));
+    }),
+    h('button', { class: 'btn go', style: 'width:100%;margin-top:.7rem', onclick: () => newPage() }, '+ New page'),
+    h('h3', {}, 'Not in the book yet'),
+    h('div', { class: 'hint', style: 'margin-bottom:.4rem' }, 'Most-told characters without a page. Click to start one.'),
+    ...missing.map((c) => h('div', { class: 'cast', title: c.description, onclick: () => newPage({ title: c.name, characters: [c.id] }) },
+      c.hasRef ? h('img', { src: `/char/${c.id}`, loading: 'lazy' }) : h('span', { class: 'noimg' }),
+      h('span', { class: 'n' }, c.name),
+      h('span', { class: 'c' }, `${c.stories}`),
+      h('span', { class: 'plus' }, '+'))),
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Pages tab: the brief + versions
+// ---------------------------------------------------------------------------
+function savePage(fields) {
+  return api('POST', `/api/pages/${ui.pageId}`, fields);
+}
+
+function renderWork() {
+  const p = page();
+  const work = $('work');
+  if (!p) {
+    ui.formFor = null;
+    work.replaceChildren(h('div', { class: 'empty' }, h('h2', {}, 'No pages yet'), h('p', {}, 'Start one from the list of characters on the left, or make a blank page.')));
+    return;
+  }
+  if (ui.formFor !== p.id) {
+    ui.formFor = p.id;
+    work.replaceChildren(h('div', { class: 'sheetcard', id: 'form' }), h('div', { id: 'errs' }), h('div', { class: 'sheetcard laycard', id: 'lay' }), h('div', { id: 'vers' }));
+    buildForm(p);
+    buildLayout();
+  }
+  syncForm(p);
+  syncLayout(p);
+  renderVersions(p);
+}
+
+const DETAILS = [['simple', 'Simple'], ['medium', 'Medium'], ['detailed', 'Detailed']];
+const BACKGROUNDS = [['none', 'None'], ['accents', 'A few accents'], ['scene', 'Simple scene']];
+
+function buildForm(p) {
+  const seg = (id, options, field) => h('div', { class: 'seg', id }, options.map(([val, label]) =>
+    h('button', { 'data-v': val, onclick: () => savePage({ [field]: val }) }, label)));
+  $('form').replaceChildren(
+    h('div', { style: 'display:flex;gap:1rem;align-items:center' },
+      h('input', { type: 'text', class: 'titlein', id: 'f-title', value: p.title, onchange: (e) => savePage({ title: e.target.value.trim() || 'Untitled page' }) }),
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'f-done', onchange: (e) => savePage({ done: e.target.checked }) }), 'Finished'),
+      h('button', { class: 'btn ghost small', onclick: async () => {
+        if (!confirm(`Remove "${p.title}" from the book? (It moves to the coloring-book .trash folder.)`)) return;
+        await api('DELETE', `/api/pages/${p.id}`);
+      } }, 'Delete page')),
+    h('div', { class: 'brief-grid' },
+      h('div', {},
+        h('label', { class: 'f' }, 'Who is in it'),
+        h('div', { class: 'chips', id: 'f-chars' }),
+        h('label', { class: 'f' }, 'What is happening'),
+        h('textarea', { id: 'f-brief', value: p.brief, placeholder: 'e.g. Standing proudly and holding up a bubbling potion bottle, sparkles drifting around.\n\nLeave empty for a simple friendly portrait.', onchange: (e) => savePage({ brief: e.target.value }) })),
+      h('div', {},
+        h('label', { class: 'f' }, 'Level of detail'),
+        seg('f-detail', DETAILS, 'detail'),
+        h('label', { class: 'f' }, 'Background'),
+        seg('f-background', BACKGROUNDS, 'background'),
+        h('div', { style: 'margin-top:.8rem' },
+          h('label', { class: 'check', title: 'Attach this page’s chosen version to every new drawing so the whole book matches its line style.' },
+            h('input', { type: 'checkbox', id: 'f-anchor', onchange: (e) => {
+              const set = new Set(S.book.styleAnchors);
+              e.target.checked ? set.add(p.id) : set.delete(p.id);
+              api('POST', '/api/book', { styleAnchors: [...set] });
+            } }), 'Use as a style guide for the book')))),
+    h('div', { class: 'actions' },
+      h('button', { class: 'btn go', id: 'f-gen', onclick: generate }, '✎ Draw it'),
+      h('span', { class: 'stepper' },
+        h('button', { onclick: () => { ui.count = Math.max(1, ui.count - 1); syncForm(page()); } }, '−'),
+        h('span', { id: 'f-count' }),
+        h('button', { onclick: () => { ui.count = Math.min(4, ui.count + 1); syncForm(page()); } }, '+')),
+      h('label', { class: 'btn small', style: 'margin-left:auto' }, 'Import a drawing…',
+        h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'hide', onchange: (e) => importFiles(e.target.files) }))),
+    h('details', { class: 'prompt', ontoggle: async (e) => {
+      if (!e.target.open) return;
+      const r = await api('GET', `/api/prompt/${p.id}`);
+      $('f-prompt').textContent = `${r.prompt}\n\n— attached: ${[...r.refs.map((n) => `${n} (character)`), ...r.anchors.map((n) => `${n} (style guide)`)].join(', ') || 'nothing'}`;
+    } }, h('summary', {}, 'See exactly what is sent to the image model'), h('pre', { id: 'f-prompt' })),
+  );
+}
+
+// Update the parts of the form that are not free-text (those would fight the cursor).
+function syncForm(p) {
+  if (document.activeElement?.id !== 'f-title') $('f-title').value = p.title;
+  $('f-done').checked = p.done;
+  $('f-count').textContent = `${ui.count} version${ui.count > 1 ? 's' : ''}`;
+  for (const [id, val] of [['f-detail', p.detail], ['f-background', p.background]]) {
+    $(id).querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === val));
+  }
+  $('f-anchor').checked = S.book.styleAnchors.includes(p.id);
+  $('f-anchor').disabled = !chosen(p);
+  if (document.activeElement?.id !== 'f-brief') $('f-brief').value = p.brief;
+  if ($('f-chars').contains(document.activeElement)) return;
+  const add = h('input', { type: 'text', list: 'castlist', placeholder: '+ add a character', onchange: (e) => {
+    const c = S.cast.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase());
+    if (!c) return toast('Pick a name from the list — or just describe them in “What is happening”.');
+    if (!p.characters.includes(c.id)) savePage({ characters: [...p.characters, c.id] });
+  } });
+  $('f-chars').replaceChildren(
+    ...p.characters.map((id) => {
+      const c = castById(id) || { name: id, hasRef: false };
+      return h('span', { class: `chip ${c.hasRef ? '' : 'noref'}`, title: c.hasRef ? 'Drawn from their reference picture' : 'No reference picture — drawn from their description. Describe their look in the brief.' },
+        c.hasRef && h('img', { src: `/char/${id}` }), c.name,
+        h('button', { title: 'Remove', onclick: () => savePage({ characters: p.characters.filter((x) => x !== id) }) }, '×'));
+    }), add);
+}
+
+// ---------------------------------------------------------------------------
+// Pages tab: where the picture and the caption sit on the printed sheet.
+// Nothing here touches the drawing — it is placement only, applied at print time.
+// ---------------------------------------------------------------------------
+const PLACES = [['below', 'Below'], ['above', 'Above'], ['over', 'On the picture'], ['none', 'None']];
+const lay = (p) => p.layout || {};
+const setLayout = (fields) => savePage({ layout: { ...lay(page()), ...fields } });
+
+function buildLayout() {
+  const slider = (id, field, min, max, step) => h('input', { type: 'range', id, min, max, step,
+    oninput: (e) => { $(`${id}-v`).textContent = `${Math.round(e.target.value * 100)}%`; },
+    onchange: (e) => setLayout({ [field]: Number(e.target.value) }) });
+  $('lay').replaceChildren(
+    h('div', { class: 'vhead', style: 'margin-top:0' }, h('h2', {}, 'On the printed page'),
+      h('span', { class: 'hint' }, 'Drag the picture or the caption. Nothing is redrawn — this only moves things on the paper.')),
+    h('div', { class: 'layrow' },
+      h('div', { class: 'prev', id: 'l-prev' },
+        h('img', { id: 'l-img', draggable: false }),
+        h('div', { class: 'hd art', id: 'l-art', title: 'Drag to move the picture' }),
+        h('div', { class: 'hd cap', id: 'l-cap', title: 'Drag to move the caption' })),
+      h('div', { class: 'layctl' },
+        h('label', { class: 'f', style: 'margin-top:0' }, 'Caption'),
+        h('input', { type: 'text', id: 'f-caption', onchange: (e) => savePage({ caption: e.target.value.trim() || null }) }),
+        h('label', { class: 'f' }, 'Caption goes'),
+        h('div', { class: 'seg', id: 'l-place' }, PLACES.map(([val, label]) =>
+          h('button', { 'data-v': val, onclick: () => setLayout({ capPlace: val, capX: 0, capY: 0 }) }, label))),
+        h('label', { class: 'f' }, 'Caption size ', h('span', { id: 'l-capsize-v' })),
+        slider('l-capsize', 'capSize', 0.5, 2.5, 0.05),
+        h('label', { class: 'f' }, 'Picture size ', h('span', { id: 'l-artscale-v' })),
+        slider('l-artscale', 'artScale', 0.4, 1.6, 0.01),
+        h('div', { style: 'margin-top:1rem' },
+          h('button', { class: 'btn small', id: 'l-reset', onclick: () => savePage({ layout: null }) }, 'Back to the standard layout')))));
+  dragHandle($('l-art'), 'artX', 'artY');
+  dragHandle($('l-cap'), 'capX', 'capY');
+}
+
+function dragHandle(el, fx, fy) {
+  el.onpointerdown = (e) => {
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+    const sx = e.clientX, sy = e.clientY, width = $('l-prev').clientWidth;
+    ui.dragging = true;
+    el.classList.add('drag');
+    if (el.dataset.ghost) el.style.backgroundImage = `url("${el.dataset.ghost}")`;
+    el.onpointermove = (m) => { el.style.transform = `translate(${m.clientX - sx}px, ${m.clientY - sy}px)`; };
+    el.onpointerup = el.onpointercancel = (u) => {
+      el.onpointermove = el.onpointerup = el.onpointercancel = null;
+      ui.dragging = false;
+      const p = page();
+      const geo = S.sheets.find((s) => s.kind === 'art' && s.pageId === p.id)?.geo;
+      const dx = u.clientX - sx, dy = u.clientY - sy;
+      if (u.type === 'pointercancel' || !geo || (Math.abs(dx) < 2 && Math.abs(dy) < 2)) return syncLayout(p);
+      // Offsets are stored as fractions of the content-box width, so they survive a change of page size.
+      setLayout({ [fx]: (lay(p)[fx] || 0) + dx / width / geo.unit, [fy]: (lay(p)[fy] || 0) + dy / width / geo.unit });
+    };
+  };
+}
+
+function syncLayout(p) {
+  if (ui.dragging) return;
+  const i = S.sheets.findIndex((s) => s.kind === 'art' && s.pageId === p.id);
+  const geo = S.sheets[i]?.geo, L = lay(p), v = chosen(p);
+  $('l-prev').style.aspectRatio = `${S.book.trimIn.w + 2 * S.book.bleedIn} / ${S.book.trimIn.h + 2 * S.book.bleedIn}`;
+  const img = $('l-img'), src = `/sheet/${i}?w=700&rev=${S.rev}`;
+  const put = (el, r) => {
+    el.classList.toggle('hide', !r);
+    if (r) el.style.cssText = `left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%`;
+  };
+  // The dragged ghost stays where it was dropped until the re-rendered preview arrives.
+  const settle = () => document.querySelectorAll('#l-prev .hd').forEach((el) => { el.classList.remove('drag'); el.style.backgroundImage = ''; });
+  const ghosts = [...document.querySelectorAll('#l-prev .hd.drag')].map((el) => [el, el.style.backgroundImage]);
+  put($('l-art'), geo && v ? geo.art : null);
+  put($('l-cap'), geo?.cap || null);
+  for (const [el, bg] of ghosts) el.style.backgroundImage = bg;
+  $('l-art').dataset.ghost = v ? imgUrl(p, v, 480) : '';
+  if (i >= 0 && img.dataset.src !== src) { img.dataset.src = src; img.onload = settle; img.src = src; } else settle();
+
+  const cap = $('f-caption'), on = S.book.captions;
+  if (document.activeElement !== cap) cap.value = p.caption ?? '';
+  cap.placeholder = on ? `${p.title} (the title)` : 'Captions are turned off in Book settings';
+  cap.disabled = !on || L.capPlace === 'none';
+  $('l-place').querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('on', on && b.dataset.v === (L.capPlace || 'below'));
+    b.disabled = !on;
+  });
+  for (const [id, val] of [['l-capsize', L.capSize ?? 1], ['l-artscale', L.artScale ?? 1]]) {
+    if (document.activeElement !== $(id)) $(id).value = val;
+    $(`${id}-v`).textContent = `${Math.round(val * 100)}%`;
+  }
+  $('l-capsize').disabled = !geo?.cap;
+  $('l-reset').disabled = !p.layout;
+}
+
+async function flushForm() {
+  // Save the brief even if the textarea has not blurred yet.
+  const b = $('f-brief');
+  if (b && b.value !== page().brief) await savePage({ brief: b.value });
+}
+async function generate() {
+  await flushForm();
+  await api('POST', `/api/pages/${ui.pageId}/generate`, { count: ui.count });
+}
+async function importFiles(files) {
+  for (const f of files) await api('POST', `/api/pages/${ui.pageId}/import`, f);
+}
+
+function flags(v) {
+  const c = v.checks;
+  return h('div', { class: 'flags' },
+    c.warnings.length ? c.warnings.map((w) => h('span', { class: 'flag warn' }, w)) : h('span', { class: 'flag ok' }, '✓ clean lines'),
+    h('span', { class: 'flag' }, `${c.regions} areas`));
+}
+
+function renderVersions(p) {
+  const jobs = jobsFor(p.id);
+  $('errs').replaceChildren(...jobs.filter((j) => j.status === 'error').map((j) =>
+    h('div', { class: 'errbar' }, h('span', {}, `Drawing failed: ${j.error}`),
+      h('button', { class: 'btn small', onclick: () => api('POST', `/api/jobs/${j.id}/dismiss`) }, 'OK'))));
+  const running = jobs.filter((j) => j.status === 'running');
+  const cards = [
+    ...running.map((j) => h('div', { class: 'ver pending' },
+      h('div', { class: 'im' }, svgScribble()),
+      h('div', { class: 'meta' }, h('b', {}, j.label), h('span', { class: 'from' }, 'Usually 20–40 seconds.')))),
+    ...[...p.versions].reverse().map((v) => {
+      const isChosen = v.n === p.selected;
+      return h('div', { class: `ver ${isChosen ? 'chosen' : ''}` },
+        h('img', { class: 'im', src: imgUrl(p, v, 480), loading: 'lazy', onclick: () => { ui.viewer = v.n; renderViewer(); } }),
+        h('span', { class: 'tag' }, `v${v.n}`),
+        isChosen && h('span', { class: 'ribbon' }, '★ in the book'),
+        h('div', { class: 'meta' },
+          v.kind === 'edit' && h('div', { class: 'from' }, `from v${v.parent}: “${v.instruction}”`),
+          v.kind === 'import' && h('div', { class: 'from' }, 'imported'),
+          v.kind === 'adjust' && h('div', { class: 'from' }, `moved by hand from v${v.parent}`),
+          flags(v),
+          h('div', { class: 'row' },
+            h('button', { class: `btn small ${isChosen ? '' : 'blue'}`, onclick: () => savePage({ selected: isChosen ? null : v.n }) }, isChosen ? 'Take out' : 'Put in book'),
+            h('button', { class: 'btn small', onclick: () => { ui.viewer = v.n; renderViewer(); } }, 'Refine'))));
+    }),
+  ];
+  const vers = $('vers');
+  vers.replaceChildren(
+    h('div', { class: 'vhead' }, h('h2', {}, 'Versions'),
+      h('span', { class: 'hint' }, p.versions.length ? 'Click a drawing to look closely, test-color it, or ask for changes.' : '')),
+    cards.length ? h('div', { class: 'versions' }, cards)
+      : h('div', { class: 'empty' }, 'No drawings yet. Describe the page above and press ', h('b', {}, 'Draw it'), ' — or drop an image here to import one you already made.'));
+  vers.ondragover = (e) => { e.preventDefault(); vers.classList.add('drop-on'); };
+  vers.ondragleave = () => vers.classList.remove('drop-on');
+  vers.ondrop = (e) => { e.preventDefault(); vers.classList.remove('drop-on'); importFiles(e.dataTransfer.files); };
+}
+
+function svgScribble() {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = '<svg class="scribble" viewBox="0 0 120 80"><path d="M8 60 C 20 10, 30 70, 42 30 S 60 70, 72 28 S 92 72, 112 20"/></svg>';
+  wrap.style.cssText = 'width:100%;display:grid;place-items:center';
+  return wrap;
+}
+
+// ---------------------------------------------------------------------------
+// Viewer: look closely, test-color, refine
+// ---------------------------------------------------------------------------
+const QUICK = [
+  ['Thicker lines', 'Make all the outlines thicker and bolder.'],
+  ['Simpler', 'Simplify the drawing: fewer small details, bigger open areas to color.'],
+  ['More to color', 'Add a few more large, simple details and patterns to color in.'],
+  ['Close the gaps', 'Close every gap in the outlines so each shape is fully enclosed.'],
+  ['No shading', 'Remove all shading, gray tones, hatching and solid black areas; leave only clean outlines.'],
+  ['No background', 'Remove the background entirely, leaving only the subject on plain white.'],
+  ['More margin', 'Make the subject slightly smaller so there is more white margin on every side and nothing touches the edges.'],
+  ['Bigger subject', 'Make the subject larger so it fills more of the page.'],
+];
+const CRAYONS = ['#ffcb3d', '#e8452c', '#f48fb1', '#9b5de5', '#2e6fdf', '#23a26b', '#a0673a', '#b8b8b8'];
+let fill = null; // { key, canvas, ctx, gray, w, h }
+let adj = null; // hand-editing state, see "Move & erase" below
+const stageKey = (p, v) => `${p.id}/${v.n}/${ui.mode}`;
+
+function renderViewer() {
+  const host = $('viewer');
+  const p = S && page();
+  const v = p && ui.viewer != null ? p.versions.find((x) => x.n === ui.viewer) : null;
+  if (!v) { ui.viewer = null; fill = null; adj = null; host.replaceChildren(); return; }
+  const key = stageKey(p, v), adjusting = ui.mode === 'adjust';
+  const f = adj?.key === key ? adj.float : null;
+  const isChosen = p.selected === v.n;
+  const c = v.checks;
+  const stat = (val, label, bad) => h('div', { class: `stat ${bad ? 'bad' : ''}` }, h('b', {}, val), h('span', {}, label));
+  const prevText = host.querySelector('#r-text')?.value;
+  const keepStage = (fill?.key === key || adj?.key === key) ? host.querySelector('.stage') : null;
+  const stage = keepStage || h('div', { class: 'stage' }, adjusting
+    ? h('canvas', { style: 'touch-action:none', onpointerdown: adjDown, onpointermove: adjMove, onpointerup: adjUp })
+    : h('canvas', { onclick: fillAt }));
+  const close = closeViewer;
+  const setMode = (mode) => {
+    if (mode === ui.mode || !leaveAdjust()) return;
+    ui.mode = mode; fill = null; adj = null;
+    renderViewer();
+  };
+
+  host.replaceChildren(h('div', { class: 'viewer', onclick: (e) => { if (e.target.classList.contains('viewer')) close(); } },
+    stage,
+    h('div', { class: 'side' },
+      h('h2', {}, `${p.title} · v${v.n}`),
+      h('div', { class: 'from hint' }, v.kind === 'edit' ? `Refined from v${v.parent}: “${v.instruction}”` : v.kind === 'import' ? 'Imported drawing' : v.kind === 'adjust' ? `Moved by hand from v${v.parent}` : 'Drawn from the brief'),
+      h('div', { style: 'margin-top:.8rem;display:flex;gap:.5rem' },
+        h('button', { class: `btn ${isChosen ? '' : 'blue'}`, onclick: () => savePage({ selected: isChosen ? null : v.n }) }, isChosen ? '★ In the book — take out' : 'Put in book'),
+        h('a', { class: 'btn', href: imgUrl(p, v), target: '_blank' }, 'Full size')),
+      h('div', { class: 'seg' },
+        h('button', { class: adjusting ? '' : 'on', onclick: () => setMode('color') }, 'Look & redraw'),
+        h('button', { class: adjusting ? 'on' : '', onclick: () => setMode('adjust') }, 'Move & erase by hand')),
+
+      ...(adjusting ? [
+      h('h3', {}, 'Move, resize or erase'),
+      h('div', { class: 'hint' }, 'Click a piece of the drawing — a star, a letter, the whole character — to pick it up, or drag a box around several things. Shift-click adds more. Then drag it into place. Every other line stays exactly as it is.'),
+      h('div', { class: 'tools' },
+        h('button', { class: 'btn small', onclick: () => adjSelect((g) => new Uint8Array(g.length).fill(1)) }, 'Pick up everything'),
+        h('button', { class: 'btn small', disabled: !adj?.undo.length, onclick: adjUndo }, '↶ Undo')),
+      h('h3', {}, f ? 'The piece you picked up' : 'Nothing picked up yet'),
+      h('div', { class: 'tools' },
+        h('button', { class: 'btn small', disabled: !f, onclick: () => adjScale(1 / 1.05) }, '− Smaller'),
+        h('button', { class: 'btn small', disabled: !f, onclick: () => adjScale(1.05) }, '+ Bigger'),
+        h('button', { class: 'btn small', disabled: !f, onclick: adjCenter }, '↔ Center'),
+        h('button', { class: 'btn small', disabled: !f, onclick: adjErase }, '✕ Erase')),
+      h('div', { class: 'hint', style: 'margin-top:.6rem' }, 'Arrow keys nudge (Shift for bigger steps), Delete erases, and clicking an empty spot lets go.'),
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn go', disabled: !adjDirty(), onclick: () => adjSave(p, v) }, 'Save as a new version')),
+      h('div', { class: 'hint', style: 'margin-top:.5rem' }, `v${v.n} is kept as it is. To add or change a caption, or to move the whole picture on the paper, use “On the printed page” instead — no new version needed.`),
+      ] : [
+      h('h3', {}, 'Is it good to color?'),
+      flags(v),
+      h('div', { class: 'stats' },
+        stat(c.regions, 'areas'), stat(c.tiny, 'tiny', c.tiny > 30), stat(`${c.ink}%`, 'ink', c.ink > 16), stat(`${c.gray}%`, 'gray', c.gray > 4.5)),
+      h('div', { class: 'hint', style: 'margin-top:.6rem' }, 'Try it: pick a crayon and click the picture. If the color leaks out of a shape, the outline has a gap.'),
+      h('div', { class: 'crayons', style: 'margin-top:.5rem' },
+        CRAYONS.map((col) => h('span', { class: `crayon ${ui.crayon === col ? 'on' : ''}`, style: `background:${col}`, onclick: () => { ui.crayon = col; renderViewer(); } })),
+        h('button', { class: 'btn small', onclick: () => loadFill(p, v, true) }, 'Erase')),
+
+      h('h3', {}, 'Refine this drawing'),
+      h('div', { class: 'hint' }, 'The image model redraws the page with your change. It follows the drawing closely but small things can shift — to only move, resize or erase something, use “Move & erase by hand”. Name a character to re-check them against their reference picture.'),
+      h('div', { class: 'quick' }, QUICK.map(([label, text]) => h('button', { onclick: () => {
+        const t = $('r-text');
+        t.value = t.value.trim() ? `${t.value.trim()} ${text}` : text;
+        t.focus();
+      } }, label))),
+      h('textarea', { id: 'r-text', placeholder: 'e.g. Make the hat taller and give her a little smile.', value: prevText ?? '' }),
+      h('div', { class: 'actions', style: 'margin-top:.6rem' },
+        h('button', { class: 'btn go', onclick: async () => {
+          const instruction = $('r-text').value.trim();
+          if (!instruction) return toast('Say what to change first.');
+          await api('POST', `/api/pages/${p.id}/edit`, { version: v.n, instruction, count: ui.editCount });
+          $('r-text').value = '';
+          close();
+        } }, '✎ Redraw with changes'),
+        h('span', { class: 'stepper' },
+          h('button', { onclick: () => { ui.editCount = Math.max(1, ui.editCount - 1); renderViewer(); } }, '−'),
+          h('span', {}, `${ui.editCount}×`),
+          h('button', { onclick: () => { ui.editCount = Math.min(4, ui.editCount + 1); renderViewer(); } }, '+'))),
+
+      v.prompt && h('details', { class: 'prompt' }, h('summary', {}, 'Prompt used'), h('pre', {}, v.prompt)),
+      ]),
+      h('div', { style: 'margin-top:1rem' }, h('button', { class: 'btn ghost small', onclick: async () => {
+        if (!confirm(`Delete v${v.n}? (It moves to the coloring-book .trash folder.)`)) return;
+        await api('DELETE', `/api/pages/${p.id}/versions/${v.n}`);
+      } }, 'Delete this version'))),
+    h('button', { class: 'btn x', onclick: close }, '✕')));
+  if (!keepStage) adjusting ? loadAdjust(p, v) : loadFill(p, v);
+}
+
+function closeViewer() {
+  if (!leaveAdjust()) return;
+  ui.viewer = null;
+  renderViewer();
+}
+
+function loadFill(p, v, reset) {
+  const canvas = $('viewer').querySelector('canvas');
+  const key = stageKey(p, v);
+  const draw = (img) => {
+    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const gray = new Uint8Array(canvas.width * canvas.height);
+    for (let i = 0; i < gray.length; i++) gray[i] = px[i * 4];
+    fill = { key, canvas, ctx, gray, w: canvas.width, h: canvas.height, img };
+  };
+  if (reset && fill?.key === key) return draw(fill.img);
+  const img = new Image();
+  img.onload = () => draw(img);
+  img.src = imgUrl(p, v, 1200);
+}
+
+// Bucket-fill the enclosed white area under the click, like a crayon that never leaves the lines.
+function fillAt(e) {
+  if (!fill) return;
+  const { canvas, ctx, gray, w, h: hh } = fill;
+  const r = canvas.getBoundingClientRect();
+  const x0 = Math.floor(((e.clientX - r.left) / r.width) * w), y0 = Math.floor(((e.clientY - r.top) / r.height) * hh);
+  const LIMIT = 150;
+  if (gray[y0 * w + x0] < LIMIT) return;
+  const [cr, cg, cb] = [1, 3, 5].map((i) => parseInt(ui.crayon.slice(i, i + 2), 16));
+  const image = ctx.getImageData(0, 0, w, hh);
+  const d = image.data;
+  const seen = new Uint8Array(w * hh);
+  const stack = [y0 * w + x0];
+  seen[stack[0]] = 1;
+  const paint = (p) => { const g = gray[p] / 255; d[p * 4] = cr * g; d[p * 4 + 1] = cg * g; d[p * 4 + 2] = cb * g; };
+  while (stack.length) {
+    const p = stack.pop();
+    paint(p);
+    const x = p % w;
+    for (const q of [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w]) {
+      if (q < 0 || q >= seen.length || seen[q]) continue;
+      seen[q] = 1;
+      if (gray[q] >= LIMIT) stack.push(q);
+      else if (gray[q] > 60) paint(q); // tint the soft edge of the line so no white halo is left
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+}
+
+// ---------------------------------------------------------------------------
+// Viewer: move, resize or erase pieces by hand. Plain pixel work on the
+// full-size drawing — no image model, so nothing else can change. The picked-up
+// piece floats above the rest (`float`) until it is let go; saving posts the
+// result as a new version.
+// ---------------------------------------------------------------------------
+const INK = 200; // darker than this is line
+const PAPER = 252; // lighter than this is blank paper
+const untouched = (f) => f.x === f.ox && f.y === f.oy && f.w === f.ow;
+const adjDirty = () => !!adj && adj.undo.length - (adj.float && untouched(adj.float) ? 1 : 0) > 0;
+const leaveAdjust = () => !adjDirty() || confirm('Throw away the changes you made by hand? (Save them as a new version first to keep them.)');
+
+function loadAdjust(p, v) {
+  const canvas = $('viewer').querySelector('canvas');
+  const key = stageKey(p, v);
+  const img = new Image();
+  img.onload = () => {
+    const w = img.naturalWidth, hh = img.naturalHeight;
+    canvas.width = w; canvas.height = hh;
+    const base = h('canvas', { width: w, height: hh });
+    const bctx = base.getContext('2d', { willReadFrequently: true });
+    bctx.drawImage(img, 0, 0);
+    adj = { key, canvas, ctx: canvas.getContext('2d'), w, h: hh, base, bctx, float: null, undo: [], drag: null };
+    paintAdjust();
+  };
+  img.src = imgUrl(p, v); // the full-size PNG, not a preview
+}
+
+function paintAdjust() {
+  const { ctx, base, float: f, w, drag } = adj;
+  ctx.drawImage(base, 0, 0);
+  ctx.save();
+  ctx.strokeStyle = '#2e6fdf'; ctx.lineWidth = w / 350; ctx.setLineDash([w / 90, w / 130]);
+  if (f) {
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(f.piece, f.x, f.y, f.w, f.h);
+    ctx.strokeRect(f.x, f.y, f.w, f.h);
+  }
+  if (drag?.kind === 'box') ctx.strokeRect(drag.sx, drag.sy, drag.x - drag.sx, drag.y - drag.sy);
+  ctx.restore();
+}
+function adjChanged() { paintAdjust(); renderViewer(); }
+
+function adjRestore(g) {
+  const { w, h: hh, bctx } = adj;
+  const im = bctx.createImageData(w, hh);
+  for (let i = 0; i < g.length; i++) { im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = g[i]; im.data[i * 4 + 3] = 255; }
+  bctx.putImageData(im, 0, 0);
+}
+
+// Let go of the floating piece: stamp it into the drawing where it now sits.
+function dropFloat() {
+  const f = adj.float;
+  if (!f) return;
+  adj.float = null;
+  if (untouched(f)) return adjRestore(adj.undo.pop()); // never moved: put it back pixel for pixel
+  adj.bctx.imageSmoothingQuality = 'high';
+  adj.bctx.drawImage(f.piece, f.x, f.y, f.w, f.h);
+}
+
+// The mask of the piece under a click: its connected outline plus everything that outline encloses.
+function inkPieceAt(g, w, hh, x0, y0) {
+  const n = w * hh;
+  let seed = -1, best = Infinity;
+  const R = Math.max(3, Math.round(w / 220));
+  for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+    const x = x0 + dx, y = y0 + dy;
+    if (x < 0 || y < 0 || x >= w || y >= hh || g[y * w + x] >= INK) continue;
+    const d = dx * dx + dy * dy;
+    if (d < best) { best = d; seed = y * w + x; }
+  }
+  if (seed < 0) {
+    // Clicked inside a shape: flood the blank area; if it is closed in, take the outline around it.
+    const seen = new Uint8Array(n), stack = [y0 * w + x0];
+    seen[stack[0]] = 1;
+    while (stack.length) {
+      const p = stack.pop(), x = p % w;
+      if (x === 0 || x === w - 1 || p < w || p >= n - w) return null; // open background
+      for (const q of [p - 1, p + 1, p - w, p + w]) {
+        if (seen[q]) continue;
+        seen[q] = 1;
+        if (g[q] >= INK) stack.push(q);
+        else if (seed < 0) seed = q;
+      }
+    }
+    if (seed < 0) return null;
+  }
+  const mask = new Uint8Array(n), st = [seed];
+  mask[seed] = 1;
+  let x1 = w, x2 = 0, y1 = hh, y2 = 0;
+  while (st.length) {
+    const p = st.pop(), x = p % w, y = (p - x) / w;
+    if (x < x1) x1 = x;
+    if (x > x2) x2 = x;
+    if (y < y1) y1 = y;
+    if (y > y2) y2 = y;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const xx = x + dx, yy = y + dy;
+      if (xx < 0 || yy < 0 || xx >= w || yy >= hh) continue;
+      const q = yy * w + xx;
+      if (!mask[q] && g[q] < INK) { mask[q] = 1; st.push(q); }
+    }
+  }
+  // Whatever the outline encloses (eyes, buttons, inner lines) travels with it: flood the
+  // outside of the bounding box (plus a 1px ring) and keep everything that flood cannot reach.
+  const bw = x2 - x1 + 3, bh = y2 - y1 + 3;
+  const out = new Uint8Array(bw * bh), os = [0];
+  out[0] = 1;
+  const DX = [-1, 1, 0, 0], DY = [0, 0, -1, 1];
+  while (os.length) {
+    const p = os.pop(), x = p % bw, y = (p - x) / bw;
+    for (let k = 0; k < 4; k++) {
+      const xx = x + DX[k], yy = y + DY[k];
+      if (xx < 0 || yy < 0 || xx >= bw || yy >= bh) continue;
+      const q = yy * bw + xx;
+      if (out[q]) continue;
+      const gx = x1 - 1 + xx, gy = y1 - 1 + yy;
+      if (gx >= 0 && gy >= 0 && gx < w && gy < hh && mask[gy * w + gx]) continue;
+      out[q] = 1;
+      os.push(q);
+    }
+  }
+  for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) if (!out[(y - y1 + 1) * bw + x - x1 + 1]) mask[y * w + x] = 1;
+  // Take the soft anti-aliased edge of the lines too, so no ghost outline stays behind.
+  for (let pass = 0; pass < 3; pass++) {
+    const add = [];
+    for (let y = Math.max(0, y1 - 4); y <= Math.min(hh - 1, y2 + 4); y++) for (let x = Math.max(0, x1 - 4); x <= Math.min(w - 1, x2 + 4); x++) {
+      const p = y * w + x;
+      if (mask[p] || g[p] >= PAPER) continue;
+      if ((x > 0 && mask[p - 1]) || (x < w - 1 && mask[p + 1]) || (y > 0 && mask[p - w]) || (y < hh - 1 && mask[p + w])) add.push(p);
+    }
+    for (const p of add) mask[p] = 1;
+  }
+  return mask;
+}
+
+// Pick up the pixels chosen by `make(gray) -> mask | null`; with `add`, on top of what is already held.
+function adjSelect(make, add) {
+  if (!adj) return;
+  const held = adj.float;
+  const prev = add && held && untouched(held) ? held.mask : null;
+  dropFloat();
+  const { w, h: hh, bctx } = adj;
+  const d = bctx.getImageData(0, 0, w, hh).data;
+  const g = new Uint8Array(w * hh);
+  for (let i = 0; i < g.length; i++) g[i] = d[i * 4];
+  let mask = make(g);
+  if (prev) {
+    if (mask) for (let i = 0; i < mask.length; i++) mask[i] |= prev[i];
+    else mask = prev;
+  }
+  if (mask) {
+    let x1 = w, x2 = -1, y1 = hh, y2 = -1;
+    for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      if (!mask[p] || g[p] >= PAPER) continue;
+      if (x < x1) x1 = x;
+      if (x > x2) x2 = x;
+      if (y < y1) y1 = y;
+      if (y > y2) y2 = y;
+    }
+    if (x2 >= x1) {
+      adj.undo.push(g);
+      if (adj.undo.length > 10) adj.undo.shift();
+      // Lift: the piece becomes ink-as-opacity on its own canvas, and leaves blank paper behind.
+      const bw = x2 - x1 + 1, bh = y2 - y1 + 1;
+      const piece = h('canvas', { width: bw, height: bh });
+      const pctx = piece.getContext('2d');
+      const ink = pctx.createImageData(bw, bh), hole = bctx.createImageData(bw, bh);
+      for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+        const p = (y1 + y) * w + x1 + x, i = (y * bw + x) * 4;
+        let val = g[p];
+        if (mask[p]) { ink.data[i + 3] = 255 - val; val = 255; }
+        hole.data[i] = hole.data[i + 1] = hole.data[i + 2] = val;
+        hole.data[i + 3] = 255;
+      }
+      pctx.putImageData(ink, 0, 0);
+      bctx.putImageData(hole, x1, y1);
+      adj.float = { piece, mask, x: x1, y: y1, w: bw, h: bh, ox: x1, oy: y1, ow: bw, oh: bh };
+    }
+  }
+  adjChanged();
+}
+
+function adjPoint(e) {
+  const r = adj.canvas.getBoundingClientRect();
+  return [((e.clientX - r.left) / r.width) * adj.w, ((e.clientY - r.top) / r.height) * adj.h];
+}
+function adjDown(e) {
+  if (!adj) return;
+  e.preventDefault();
+  adj.canvas.setPointerCapture(e.pointerId);
+  const [x, y] = adjPoint(e), f = adj.float;
+  if (f && !e.shiftKey && x >= f.x && x <= f.x + f.w && y >= f.y && y <= f.y + f.h) adj.drag = { kind: 'move', sx: x, sy: y, fx: f.x, fy: f.y };
+  else adj.drag = { kind: 'box', sx: x, sy: y, x, y, add: e.shiftKey };
+}
+function adjMove(e) {
+  const d = adj?.drag;
+  if (!d) return;
+  const [x, y] = adjPoint(e);
+  if (d.kind === 'move') { adj.float.x = Math.round(d.fx + x - d.sx); adj.float.y = Math.round(d.fy + y - d.sy); }
+  else { d.x = x; d.y = y; }
+  paintAdjust();
+}
+function adjUp() {
+  const d = adj?.drag;
+  if (!d) return;
+  adj.drag = null;
+  if (d.kind === 'move') return adjChanged();
+  const { w, h: hh } = adj;
+  if (Math.hypot(d.x - d.sx, d.y - d.sy) < w / 150) {
+    const x0 = Math.min(w - 1, Math.max(0, Math.floor(d.sx))), y0 = Math.min(hh - 1, Math.max(0, Math.floor(d.sy)));
+    return adjSelect((g) => inkPieceAt(g, w, hh, x0, y0), d.add);
+  }
+  const xa = Math.max(0, Math.floor(Math.min(d.sx, d.x))), xb = Math.min(w - 1, Math.ceil(Math.max(d.sx, d.x)));
+  const ya = Math.max(0, Math.floor(Math.min(d.sy, d.y))), yb = Math.min(hh - 1, Math.ceil(Math.max(d.sy, d.y)));
+  adjSelect((g) => {
+    const mask = new Uint8Array(g.length);
+    for (let y = ya; y <= yb; y++) mask.fill(1, y * w + xa, y * w + xb + 1);
+    return mask;
+  }, d.add);
+}
+
+function adjScale(k) {
+  const f = adj?.float;
+  if (!f) return;
+  const cx = f.x + f.w / 2, cy = f.y + f.h / 2;
+  const s = Math.min(4, Math.max(0.2, (f.w / f.ow) * k));
+  f.w = Math.max(2, Math.round(f.ow * s)); f.h = Math.max(2, Math.round(f.oh * s));
+  f.x = Math.round(cx - f.w / 2); f.y = Math.round(cy - f.h / 2);
+  adjChanged();
+}
+function adjCenter() {
+  const f = adj?.float;
+  if (!f) return;
+  f.x = Math.round((adj.w - f.w) / 2);
+  adjChanged();
+}
+function adjErase() {
+  if (!adj?.float) return;
+  adj.float = null; // the blank paper it left behind stays; Undo brings it back
+  adjChanged();
+}
+function adjUndo() {
+  if (!adj?.undo.length) return;
+  adj.float = null;
+  adjRestore(adj.undo.pop());
+  adjChanged();
+}
+async function adjSave(p, v) {
+  dropFloat();
+  paintAdjust();
+  const blob = await new Promise((done) => adj.base.toBlob(done, 'image/png'));
+  const { n } = await api('POST', `/api/pages/${p.id}/adjust?parent=${v.n}`, blob);
+  adj = null;
+  ui.viewer = n;
+  await refresh();
+  toast(`Saved as v${n}. v${v.n} is unchanged.`);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (ui.viewer == null) return;
+  if (e.key === 'Escape') return closeViewer();
+  if (ui.mode !== 'adjust' || !adj || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const f = adj.float, step = Math.round(adj.w / (e.shiftKey ? 60 : 450));
+  const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (move && f) { f.x += move[0] * step; f.y += move[1] * step; adjChanged(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && f) adjErase();
+  else if (e.key.toLowerCase() === 'z' && (e.metaKey || e.ctrlKey)) adjUndo();
+  else return;
+  e.preventDefault();
+});
+
+// ---------------------------------------------------------------------------
+// Book tab
+// ---------------------------------------------------------------------------
+const TRIMS = [['8.5 × 11 in (US Letter)', 8.5, 11], ['8 × 10 in', 8, 10], ['A4', 8.27, 11.69], ['8.5 × 8.5 in (square)', 8.5, 8.5]];
+const FONTS = ['Arial Rounded MT Bold', 'Chalkboard SE', 'Marker Felt', 'Futura', 'Avenir Next'];
+const saveBook = (fields) => api('POST', '/api/book', fields);
+
+function renderSettings() {
+  const b = S.book;
+  if (!ui.settingsBuilt) {
+    ui.settingsBuilt = true;
+    const text = (id, field, ph) => h('input', { type: 'text', id, placeholder: ph || '', onchange: (e) => saveBook({ [field]: e.target.value }) });
+    const num = (id, field, step) => h('input', { type: 'number', id, step, min: 0, onchange: (e) => saveBook({ [field]: Math.max(0, Number(e.target.value) || 0) }) });
+    const check = (id, field, label) => h('label', { class: 'check' }, h('input', { type: 'checkbox', id, onchange: (e) => saveBook({ [field]: e.target.checked }) }), label);
+    $('settings').replaceChildren(
+      h('h3', {}, 'Title page'),
+      h('label', { class: 'f' }, 'Title'), text('b-title', 'title'),
+      h('label', { class: 'f' }, 'Subtitle'), text('b-subtitle', 'subtitle', 'optional'),
+      h('label', { class: 'f' }, 'This book belongs to'), text('b-belongs', 'belongsTo', 'leave empty for a line to write on'),
+      h('div', { class: 'toggles' }, check('b-titlepage', 'titlePage', 'Include the title page')),
+
+      h('h3', {}, 'Printing'),
+      h('label', { class: 'f' }, 'Page size'),
+      h('select', { id: 'b-trim', onchange: (e) => { const t = TRIMS[e.target.value]; saveBook({ trimIn: { w: t[1], h: t[2] } }); } },
+        TRIMS.map((t, i) => h('option', { value: i }, t[0]))),
+      h('div', { class: 'three' },
+        h('div', {}, h('label', { class: 'f' }, 'Margin (in)'), num('b-margin', 'marginIn', 0.05)),
+        h('div', {}, h('label', { class: 'f' }, 'Gutter (in)'), num('b-gutter', 'gutterIn', 0.05)),
+        h('div', {}, h('label', { class: 'f' }, 'Bleed (in)'), num('b-bleed', 'bleedIn', 0.125))),
+      h('div', { class: 'hint', style: 'margin-top:.4rem' }, 'Gutter is extra room on the binding edge. Leave bleed at 0 unless your printer asks for it (usually 0.125).'),
+      h('div', { class: 'toggles' },
+        check('b-single', 'singleSided', 'One picture per sheet (blank backs)'),
+        check('b-captions', 'captions', 'Captions under the pictures')),
+      h('label', { class: 'f' }, 'Lettering'),
+      h('select', { id: 'b-font', onchange: (e) => saveBook({ font: e.target.value }) }, FONTS.map((f) => h('option', { value: f }, f))),
+
+      h('h3', {}, 'House style'),
+      h('div', { class: 'hint' }, 'Sent with every new drawing, so the whole book stays consistent. Changing it affects future drawings only.'),
+      h('textarea', { id: 'b-style', style: 'min-height:15rem;margin-top:.5rem;font-size:.85rem', onchange: (e) => saveBook({ style: e.target.value }) }),
+      h('label', { class: 'f' }, 'Style guides'),
+      h('div', { class: 'anchor-list', id: 'b-anchors' }),
+      h('label', { class: 'f' }, 'Drawing size'),
+      h('select', { id: 'b-size', onchange: (e) => saveBook({ imageSize: e.target.value }) },
+        h('option', { value: '2K' }, '2K — fast; sharpened up to 300 dpi for print'),
+        h('option', { value: '4K' }, '4K — native print resolution, slower and pricier')),
+    );
+  }
+  const set = (id, val) => { const el = $(id); if (document.activeElement !== el) el.value = val; };
+  set('b-title', b.title); set('b-subtitle', b.subtitle); set('b-belongs', b.belongsTo);
+  set('b-margin', b.marginIn); set('b-gutter', b.gutterIn); set('b-bleed', b.bleedIn);
+  set('b-style', b.style); set('b-font', b.font); set('b-size', b.imageSize);
+  set('b-trim', Math.max(0, TRIMS.findIndex((t) => t[1] === b.trimIn.w && t[2] === b.trimIn.h)));
+  $('b-titlepage').checked = b.titlePage; $('b-single').checked = b.singleSided; $('b-captions').checked = b.captions;
+  const anchors = b.styleAnchors.map((id) => S.pages.find((p) => p.id === id)).filter(Boolean);
+  $('b-anchors').replaceChildren(anchors.length
+    ? h('div', {}, anchors.map((p) => h('div', {}, '📌 ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); openPage(p.id); } }, p.title), chosen(p) ? '' : ' (no version chosen — not used)')))
+    : h('span', { class: 'hint' }, 'None yet. On a page you love, tick “Use as a style guide for the book” and new drawings will match its line style. One or two is plenty.'));
+}
+
+let dragId = null;
+function renderLayout() {
+  const sheets = S.sheets;
+  const ratio = `${S.book.trimIn.w + 2 * S.book.bleedIn} / ${S.book.trimIn.h + 2 * S.book.bleedIn}`;
+  const exportJob = S.jobs.find((j) => j.kind === 'export');
+  const missing = S.pages.filter((p) => !chosen(p));
+
+  const sheetEl = (s, i) => {
+    if (s.kind === 'blank') return h('div', { class: 'sh' }, h('div', { class: 'blank', style: `aspect-ratio:${ratio}` }, 'blank'), h('div', { class: 'no' }, `${i + 1}`));
+    const art = s.kind === 'art';
+    const el = h('div', { class: `sh ${art ? 'art' : ''} ${s.missing ? 'missing' : ''}`, draggable: art, title: art ? 'Drag to reorder · click to open' : '' },
+      h('img', { src: `/sheet/${i}?w=380&rev=${S.rev}`, style: `aspect-ratio:${ratio}`, loading: 'lazy', draggable: false }),
+      h('div', { class: 'no' }, s.kind === 'title' ? `${i + 1} · title page` : `${i + 1} · ${s.title}`));
+    if (art) {
+      el.onclick = () => openPage(s.pageId);
+      el.ondragstart = (e) => { dragId = s.pageId; e.dataTransfer.effectAllowed = 'move'; };
+      el.ondragover = (e) => { if (dragId && dragId !== s.pageId) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = (e) => {
+        e.preventDefault();
+        const order = S.pages.map((p) => p.id);
+        const from = order.indexOf(dragId), to = order.indexOf(s.pageId);
+        if (from < 0 || to < 0) return;
+        order.splice(to, 0, order.splice(from, 1)[0]);
+        dragId = null;
+        saveBook({ pages: order });
+      };
+    }
+    return el;
+  };
+
+  // Blank backs are implied when single-sided; otherwise show true spreads (sheet 0 is a right-hand page).
+  let spreads;
+  if (S.book.singleSided) spreads = sheets.map((s, i) => (s.kind === 'blank' ? null : h('div', { class: 'spread' }, sheetEl(s, i)))).filter(Boolean);
+  else {
+    spreads = [];
+    for (let i = -1; i < sheets.length; i += 2) {
+      spreads.push(h('div', { class: 'spread' }, i >= 0 ? sheetEl(sheets[i], i) : h('div', { class: 'sh' }), sheets[i + 1] ? sheetEl(sheets[i + 1], i + 1) : null));
+    }
+  }
+
+  $('layout').replaceChildren(...[
+    h('div', { class: 'bookbar' },
+      h('h2', {}, S.book.title),
+      h('span', { class: 'hint' }, `${sheets.length} printed pages${S.book.singleSided ? ' (pictures on the right, backs blank)' : ''}`),
+      h('button', { class: 'btn go', style: 'margin-left:auto', disabled: exportJob?.status === 'running', onclick: () => api('POST', '/api/export') },
+        exportJob?.status === 'running' ? exportJob.label : '⬇ Export print PDF')),
+    exportJob?.status === 'error' && h('div', { class: 'errbar' }, h('span', {}, `Export failed: ${exportJob.error}`),
+      h('button', { class: 'btn small', onclick: () => api('POST', `/api/jobs/${exportJob.id}/dismiss`) }, 'OK')),
+    exportJob?.status === 'done' && h('div', { class: 'errbar', style: 'background:#d9f3e6;border-color:var(--green)' },
+      h('span', {}, `PDF ready: ${exportJob.result.artPages} pictures, ${exportJob.result.sheets} pages at 300 dpi.` +
+        (exportJob.result.skipped.length ? `\nLeft out (no version chosen): ${exportJob.result.skipped.join(', ')}` : '')),
+      h('a', { class: 'btn small blue', href: `/exports/${exportJob.result.file}`, target: '_blank' }, 'Open PDF'),
+      h('button', { class: 'btn small', onclick: () => api('POST', `/api/jobs/${exportJob.id}/dismiss`) }, 'OK')),
+    missing.length && sheets.length ? h('div', { class: 'hint', style: 'margin-bottom:1rem' }, `${missing.length} page${missing.length > 1 ? 's have' : ' has'} no version chosen yet (shown dashed) and will be left out of the PDF.`) : null,
+    sheets.length ? h('div', { class: 'spreads' }, spreads) : h('div', { class: 'empty' }, 'The book is empty. Make some pages first.'),
+    S.exports.length ? h('div', { class: 'exports', style: 'margin-top:2rem' }, h('h3', {}, 'Recent PDFs'),
+      h('div', { class: 'hint' }, 'Saved in content/coloring-book/exports/'),
+      S.exports.map((f) => h('a', { href: `/exports/${f}`, target: '_blank' }, f))) : null,
+  ].filter(Boolean));
+}
+
+refresh().then(connect);
+</script>
+</body>
+</html>

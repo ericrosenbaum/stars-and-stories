@@ -1,0 +1,70 @@
+{
+  "id": "untitled-page",
+  "title": "Silver",
+  "characters": [
+    "MfFxZFePC8S3GBYAt5MS"
+  ],
+  "brief": "",
+  "detail": "simple",
+  "background": "none",
+  "done": false,
+  "selected": 3,
+  "nextVersion": 4,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "generate",
+      "prompt": "Character references — image 1: Silver. Wherever the text says \"(as in the image reference)\", draw that character faithfully from their own reference — the same body shape, face, features, clothing and markings (a toy stays that kind of toy) — but redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the reference photos, and never blend two characters together.\n\nDraw: A friendly full-body portrait of Silver (as in the image reference).\n\nCharacters in the picture:\n- Silver (as in the image reference)\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: rich — plenty of patterns and small features to color, but every area still clearly enclosed and big enough for a colored pencil.\n\nBackground: none at all — plain white behind the subject.",
+      "createdAt": "2026-11-24T21:32:59.168Z",
+      "checks": {
+        "ink": 5.9,
+        "gray": 2.6,
+        "solid": 0.1,
+        "regions": 51,
+        "tiny": 14,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Character references — image 1: Silver. Wherever the text says \"(as in the image reference)\", draw that character faithfully from their own reference — the same body shape, face, features, clothing and markings (a toy stays that kind of toy) — but redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the reference photos, and never blend two characters together.\n\nDraw: A friendly full-body portrait of Silver (as in the image reference).\n\nCharacters in the picture:\n- Silver (as in the image reference)\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "createdAt": "2026-11-24T21:33:35.559Z",
+      "checks": {
+        "ink": 5.9,
+        "gray": 2.5,
+        "solid": 0,
+        "regions": 45,
+        "tiny": 17,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "generate",
+      "prompt": "Character references — image 1: Silver. Wherever the text says \"(as in the image reference)\", draw that character faithfully from their own reference — the same body shape, face, features, clothing and markings (a toy stays that kind of toy) — but redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the reference photos, and never blend two characters together.\n\nDraw: A friendly full-body portrait of Silver (as in the image reference).\n\nCharacters in the picture:\n- Silver (as in the image reference)\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: very simple, for a young child — big chunky shapes, few lines, no small fiddly areas.\n\nBackground: none at all — plain white behind the subject.",
+      "createdAt": "2026-11-24T21:34:02.992Z",
+      "checks": {
+        "ink": 5.4,
+        "gray": 1.2,
+        "solid": 0.1,
+        "regions": 21,
+        "tiny": 2,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    }
+  ],
+  "caption": "Silver",
+  "layout": {
+    "capSize": 1.4
+  }
+}

@@ -34,6 +34,11 @@ content/bakeoff/
 # source.png (the derived site/public/media/forest/landscape.webp is committed).
 content/forest-map/landscape.png
 content/forest-map/candidates/
+# Coloring book (npm run coloring-book): book.json and each page.json ARE
+# committed; the drawings, exported PDFs and the trash stay local.
+content/coloring-book/pages/**/*.png
+content/coloring-book/exports/
+content/coloring-book/.trash/
 
 # Reference-only originals (the AI Studio app + the raw data exports).
 # These are not part of the new project; keep them locally as a backup.

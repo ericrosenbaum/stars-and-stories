@@ -189,6 +189,38 @@ captions/quotes live in `content/stories/<slug>/storyboard/storyboard.json`. If
 the user dislikes specific frames, regenerate those scenes rather than
 re-running the whole storyboard (a new plan replaces the entire storyboard).
 
+## The coloring book (print project)
+
+`cd tools && npm run coloring-book` serves the Coloring Book Workshop at
+http://localhost:4322/ (`tools/coloring-book.ts`, `tools/lib/coloring.ts`,
+UI in `tools/coloring/index.html`), a local design tool for a printed coloring
+book of the archive's characters. State lives in `content/coloring-book/`:
+`book.json` (title, trim, margins, house style, page order) and
+`pages/<id>/page.json` (brief, characters, caption, version history) are
+committed; the drawings (`pages/<id>/v-<n>.png`), `exports/*.pdf` and `.trash/`
+are gitignored. Each page keeps every generated/refined/imported version, and
+`page.selected` — the version that prints — is set ONLY by the user in the UI
+("Put in book"); never set it yourself, and never hard-delete a version (the
+tool moves deletions to `.trash/`). The coloring house style (bold uniform black
+outlines on white, no shading or gray, large closed regions) is `book.style`,
+edited in the Book tab — it is separate from the pen-and-ink header style above,
+but the reference-image tag and no-copyrighted-names rules apply to page briefs
+unchanged. You can help by drafting page briefs (write `page.json` via
+`createPage` in the lib or let the user paste them); generation costs Gemini
+image calls, so let the user trigger it. `FAKE_GEMINI=1` stubs generation.
+
+Captions and positioning are NEVER done with the image model (it redraws the
+whole picture). Two deterministic paths instead: (1) the caption and the
+picture's place on the sheet are `page.caption` + `page.layout` (caption
+below/above/over/none, caption size and offset, picture scale and offset),
+applied at render time by `placeSheet` — no new version, the drawing is
+untouched; (2) moving, resizing or erasing a single piece of a drawing
+(including text baked into an imported one) is the viewer's "Move & erase by
+hand" mode, a pixel edit in the browser saved as a new version of kind
+`adjust` (`POST /api/pages/<id>/adjust?parent=<n>`), with the parent kept and
+nothing auto-selected. Use a refine instruction only when the drawing itself
+should change.
+
 ## The forest map (image-based landscape)
 
 The `#/forest` map is a painted Tolkien-style landscape (a raster) with clickable

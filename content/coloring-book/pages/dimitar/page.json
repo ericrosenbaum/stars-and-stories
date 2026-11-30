@@ -1,0 +1,57 @@
+{
+  "id": "dimitar",
+  "title": "Dimitar",
+  "characters": [
+    "LifAA3sbn1hjOS5sC7WI"
+  ],
+  "brief": "move dimitar up a bit so the whole thing is more centered vertically",
+  "detail": "medium",
+  "background": "accents",
+  "done": true,
+  "selected": 1,
+  "nextVersion": 3,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "import",
+      "prompt": "",
+      "createdAt": "2026-11-24T15:31:44.322Z",
+      "checks": {
+        "ink": 8.5,
+        "gray": 1.7,
+        "solid": 0.1,
+        "regions": 63,
+        "tiny": 25,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Character references — image 1: Dimitar. Wherever the text says \"(as in the image reference)\", draw that character faithfully from their own reference — the same body shape, face, features, clothing and markings (a toy stays that kind of toy) — but redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the reference photos, and never blend two characters together.\n\nDraw: move dimitar up a bit so the whole thing is more centered vertically\n\nCharacters in the picture:\n- Dimitar (as in the image reference)\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "createdAt": "2026-11-24T15:52:53.444Z",
+      "checks": {
+        "ink": 8.9,
+        "gray": 1.7,
+        "solid": 0.2,
+        "regions": 81,
+        "tiny": 31,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "31 tiny areas"
+        ]
+      }
+    }
+  ],
+  "caption": "Dimitar",
+  "layout": {
+    "capSize": 1.4,
+    "artX": -0.0245,
+    "artY": -0.0831
+  }
+}

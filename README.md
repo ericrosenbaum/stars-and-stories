@@ -312,6 +312,38 @@ The plan lives in `content/stories/<slug>/storyboard/storyboard.json`
 (committed); frames are `scene-NN.png` next to it (gitignored) with served webps
 under `site/public/media/<slug>/storyboard/` (committed).
 
+### The coloring book workshop
+
+A local design tool for a printed coloring book of the archive's characters:
+
+```bash
+cd tools
+npm run coloring-book        # → http://localhost:4322/  (COLORING_PORT to change)
+```
+
+- **Pages** — one page per drawing: pick the characters (reference images are
+  attached automatically), describe what's happening, choose detail and
+  background levels, and draw 1–4 versions. Every version is kept; open one to
+  test-color it with a flood fill, read its colorability checks (gray shading,
+  solid black, tiny regions, lines touching the edge), refine it with an
+  instruction, and "Put in book" the one that prints. Existing drawings can be
+  imported.
+- **Caption and placement, without redrawing** — the "On the printed page"
+  card sets the caption (below, above, on the picture, or none; size; drag to
+  position) and the picture's size and position on the sheet. These are layout
+  settings applied when the sheet is rendered: no image model, no new version.
+- **Move & erase by hand** — in the viewer, click a piece of the drawing (or
+  drag a box) to move, resize, center or erase just that piece; everything
+  else stays pixel-identical. Saving makes a new version and keeps the
+  original.
+- **Book** — title page, trim size, margins/gutter/bleed, single-sided printing
+  (blank backs), caption font, the shared house style, style-guide pages, and
+  drag-to-reorder sheet previews. "Export print PDF" writes a 300 dpi grayscale
+  PDF to `content/coloring-book/exports/`.
+
+`content/coloring-book/book.json` and `pages/<id>/page.json` are committed; the
+drawings, exports and `.trash/` (deleted pages/versions) are gitignored.
+
 ### The "World DNA" essay
 
 `content/world-dna.md` is hand-authored (its quotes are verified against the

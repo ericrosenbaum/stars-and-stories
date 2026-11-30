@@ -11,6 +11,7 @@
     "add": "tsx add-story.ts",
     "finalize": "tsx finalize-story.ts",
     "studio": "tsx studio.ts",
+    "coloring-book": "tsx coloring-book.ts",
     "bakeoff": "tsx bakeoff.ts",
     "retranscribe": "tsx retranscribe.ts",
     "regen-image": "tsx regen-image.ts",

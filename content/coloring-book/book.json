@@ -1,0 +1,27 @@
+{
+  "title": "Stars & Stories",
+  "subtitle": "",
+  "belongsTo": "",
+  "titlePage": true,
+  "trimIn": {
+    "w": 8.5,
+    "h": 11
+  },
+  "marginIn": 0.5,
+  "gutterIn": 0.25,
+  "bleedIn": 0,
+  "singleSided": false,
+  "captions": true,
+  "font": "Arial Rounded MT Bold",
+  "imageSize": "2K",
+  "style": "A page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.",
+  "styleAnchors": [],
+  "pages": [
+    "seeker",
+    "hattie-the-mouse",
+    "dimitar",
+    "wobbly-whiskers",
+    "uncle-bill",
+    "untitled-page"
+  ]
+}

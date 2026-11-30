@@ -1,0 +1,35 @@
+{
+  "id": "wobbly-whiskers",
+  "title": "Wobbly Whiskers",
+  "characters": [
+    "JuCyySSWo7fn6YvKkV9g"
+  ],
+  "brief": "",
+  "detail": "medium",
+  "background": "accents",
+  "done": false,
+  "selected": 1,
+  "nextVersion": 2,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "import",
+      "prompt": "",
+      "createdAt": "2026-11-24T15:31:44.376Z",
+      "checks": {
+        "ink": 4.3,
+        "gray": 0.8,
+        "solid": 0.1,
+        "regions": 14,
+        "tiny": 6,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    }
+  ],
+  "layout": {
+    "capSize": 1.4
+  }
+}
