@@ -352,7 +352,8 @@
       "No_Thunderstorms_in_Seeker_s_Castle",
       "Two_Seekers_and_the_Star_Lantern",
       "The_Gem_That_Fell_Through_the_Roof",
-      "Snurbert_and_the_Accidental_Sandstorm"
+      "Snurbert_and_the_Accidental_Sandstorm",
+      "The_Woozle_Wizard_Has_No_Feet"
     ],
     "firstAppearanceStoryId": "Expedition_to_the_Deep-Deep_Dark",
     "aliases": [
@@ -2917,7 +2918,8 @@
       "No_Thunderstorms_in_Seeker_s_Castle",
       "Two_Seekers_and_the_Star_Lantern",
       "The_Gem_That_Fell_Through_the_Roof",
-      "Snurbert_and_the_Accidental_Sandstorm"
+      "Snurbert_and_the_Accidental_Sandstorm",
+      "The_Woozle_Wizard_Has_No_Feet"
     ],
     "firstAppearanceStoryId": "The_Mischief_Moles_and_the_Plane_of_Fire",
     "aliases": [
@@ -7142,7 +7144,8 @@
       "Frankar_and_the_Spinning_Lantern",
       "No_Thunderstorms_in_Seeker_s_Castle",
       "Two_Seekers_and_the_Star_Lantern",
-      "The_Gem_That_Fell_Through_the_Roof"
+      "The_Gem_That_Fell_Through_the_Roof",
+      "The_Woozle_Wizard_Has_No_Feet"
     ],
     "firstAppearanceStoryId": "Frankar_and_the_Spinning_Lantern"
   },
@@ -7187,7 +7190,8 @@
     "name": "Duke",
     "description": "The leader of the alley cats, a fast and fierce cat who drives cranes and excavators to smash up the forest because he is tired of being pushed aside and eating out of the trash.",
     "storyIds": [
-      "The_Gem_That_Fell_Through_the_Roof"
+      "The_Gem_That_Fell_Through_the_Roof",
+      "The_Woozle_Wizard_Has_No_Feet"
     ],
     "firstAppearanceStoryId": "The_Gem_That_Fell_Through_the_Roof"
   },
@@ -7196,7 +7200,8 @@
     "name": "The Alley Cats",
     "description": "Duke's mischievous, speedy crew of alley cats, who set out to take over the forest until Isabella builds them a house of their own and fills it with fish and treats.",
     "storyIds": [
-      "The_Gem_That_Fell_Through_the_Roof"
+      "The_Gem_That_Fell_Through_the_Roof",
+      "The_Woozle_Wizard_Has_No_Feet"
     ],
     "firstAppearanceStoryId": "The_Gem_That_Fell_Through_the_Roof"
   },
@@ -7235,5 +7240,14 @@
       "Snurbert_and_the_Accidental_Sandstorm"
     ],
     "firstAppearanceStoryId": "Snurbert_and_the_Accidental_Sandstorm"
+  },
+  {
+    "id": "a8373991e9044cfdb982",
+    "name": "The Woozle Wizard",
+    "description": "A pretend wizard from an old song who lost his feet in a blizzard, flies instead of walking and has no eyes; Duke the alley cat dresses up as him to break into Seeker's potion closet.",
+    "storyIds": [
+      "The_Woozle_Wizard_Has_No_Feet"
+    ],
+    "firstAppearanceStoryId": "The_Woozle_Wizard_Has_No_Feet"
   }
 ]

@@ -80,7 +80,8 @@
       "The_Adventures_of_Pumpkin_and_the_Potion_Closet",
       "Blemus_The_Gravity_Goldfish_Is_Coming",
       "The_Gem_That_Fell_Through_the_Roof",
-      "Snurbert_and_the_Accidental_Sandstorm"
+      "Snurbert_and_the_Accidental_Sandstorm",
+      "The_Woozle_Wizard_Has_No_Feet"
     ],
     "firstAppearanceStoryId": "A_Sticky_Adventure_to_the_Castle_of_Slime"
   },
@@ -4264,7 +4265,8 @@
       "Frankar_and_the_Spinning_Lantern",
       "No_Thunderstorms_in_Seeker_s_Castle",
       "Two_Seekers_and_the_Star_Lantern",
-      "Snurbert_and_the_Accidental_Sandstorm"
+      "Snurbert_and_the_Accidental_Sandstorm",
+      "The_Woozle_Wizard_Has_No_Feet"
     ],
     "firstAppearanceStoryId": "A_Sticky_Adventure_to_the_Castle_of_Slime"
   },
@@ -5416,7 +5418,8 @@
     "name": "The Potion Factory",
     "description": "A brand-new factory across the street from Seeker's Castle, with ingredient stalls, the potion-heating Hotter-a-Totter machine and a mysterious surprise level downstairs.",
     "storyIds": [
-      "The_Potion_Factory_and_the_Journey_to_Bead_World"
+      "The_Potion_Factory_and_the_Journey_to_Bead_World",
+      "The_Woozle_Wizard_Has_No_Feet"
     ],
     "firstAppearanceStoryId": "The_Potion_Factory_and_the_Journey_to_Bead_World"
   },
