@@ -35,8 +35,9 @@ content/bakeoff/
 content/forest-map/landscape.png
 content/forest-map/candidates/
 # Coloring book (npm run coloring-book): book.json and each page.json ARE
-# committed; the drawings, exported PDFs and the trash stay local.
+# committed; the drawings, reference photos, exported PDFs and the trash stay local.
 content/coloring-book/pages/**/*.png
+content/coloring-book/pages/**/ref-*.jpg
 content/coloring-book/exports/
 content/coloring-book/.trash/
 

@@ -7,6 +7,7 @@
  *   book.json                 settings + page order (committed)
  *   pages/<id>/page.json      one page: brief, characters, version history (committed)
  *   pages/<id>/v-<n>.png      every generated / edited / imported version (gitignored)
+ *   pages/<id>/ref-*.jpg      reference photos added to the page (gitignored)
  *   exports/*.pdf             print-ready PDFs (gitignored)
  *   .trash/                   deleted pages and versions (gitignored; nothing is hard-deleted)
  *
@@ -26,6 +27,10 @@ export const CB_PAGES_DIR = path.join(CB_DIR, 'pages');
 export const CB_EXPORTS_DIR = path.join(CB_DIR, 'exports');
 const CB_TRASH_DIR = path.join(CB_DIR, '.trash');
 const BOOK_JSON = path.join(CB_DIR, 'book.json');
+
+/** The coloring book ALWAYS draws with this model, whatever GEMINI_IMAGE_MODEL says. */
+export const COLORING_MODEL = 'gemini-nano-banana-3';
+export const COLORING_MODEL_NAME = 'Nano Banana 3';
 
 // ---------------------------------------------------------------------------
 // Model
@@ -87,8 +92,20 @@ export interface Version {
   prompt: string;
   instruction?: string;
   parent?: number;
+  /** The images sent with the prompt, in the order the prompt numbers them. */
+  attached?: string[];
+  model?: string;
   createdAt: string;
   checks: Checks;
+}
+
+/** A reference picture (usually a photo) the user added to a page. */
+export interface PageRef {
+  file: string;
+  /** What it shows / how to use it; goes into the prompt. */
+  note: string;
+  /** Sent with new drawings of the page. */
+  use: boolean;
 }
 
 export type CaptionPlace = 'below' | 'above' | 'over' | 'none';
@@ -139,6 +156,9 @@ export interface Page {
   brief: string;
   detail: Detail;
   background: Background;
+  refs?: PageRef[];
+  /** A prompt written by hand: when set it is sent as is, instead of the one composed from the brief. */
+  customPrompt?: string;
   done: boolean;
   /** The version that goes in the book — only ever set by the user. */
   selected: number | null;
@@ -250,6 +270,47 @@ export function deletePage(id: string): void {
   saveBook(book);
 }
 
+const REF_FILE = /^ref-[a-z0-9]+\.jpg$/;
+export const refPath = (id: string, file: string) => path.join(pageDir(id), file);
+
+async function readablePhoto(image: Buffer): Promise<Buffer> {
+  try {
+    return await sharp(image).rotate().resize(2048, 2048, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fff' }).jpeg({ quality: 90 }).toBuffer();
+  } catch {
+    throw new Error('That photo could not be read (iPhone HEIC photos often cannot). Export it as a JPEG or PNG and add it again.');
+  }
+}
+
+/** Add a reference picture to a page (stored upright, as a JPEG no larger than the model needs). */
+export async function addRef(pageId: string, image: Buffer): Promise<PageRef> {
+  const jpeg = await readablePhoto(image);
+  const page = loadPage(pageId);
+  if (!page) throw new Error(`No page "${pageId}"`);
+  const ref: PageRef = { file: `ref-${crypto.randomUUID().replace(/-/g, '').slice(0, 10)}.jpg`, note: '', use: true };
+  fs.writeFileSync(refPath(pageId, ref.file), jpeg);
+  page.refs = [...(page.refs ?? []), ref];
+  savePage(page);
+  return ref;
+}
+
+export function updateRef(pageId: string, file: string, fields: { note?: unknown; use?: unknown }): void {
+  const page = loadPage(pageId);
+  const ref = page?.refs?.find((r) => r.file === file);
+  if (!page || !ref) throw new Error(`No reference "${file}" on page "${pageId}"`);
+  if (fields.note !== undefined) ref.note = String(fields.note).trim();
+  if (fields.use !== undefined) ref.use = !!fields.use;
+  savePage(page);
+}
+
+export function deleteRef(pageId: string, file: string): void {
+  const page = loadPage(pageId);
+  if (!page || !REF_FILE.test(file) || !page.refs?.some((r) => r.file === file)) throw new Error(`No reference "${file}" on page "${pageId}"`);
+  trash(refPath(pageId, file), `${pageId}_${file}`);
+  page.refs = page.refs.filter((r) => r.file !== file);
+  if (!page.refs.length) delete page.refs;
+  savePage(page);
+}
+
 export function deleteVersion(id: string, n: number): Page {
   const page = loadPage(id);
   const v = page?.versions.find((x) => x.n === n);
@@ -311,7 +372,10 @@ function firstSentence(s: string, max = 220): string {
 interface Composed {
   prompt: string;
   refs: RefImage[];
+  /** Style-guide pages, then the page's reference photos: sent after the character references. */
   anchors: FrameRef[];
+  /** Every image sent, in order, described for the user. */
+  attached: string[];
 }
 
 function loadRefs(members: CastMember[]): RefImage[] {
@@ -332,7 +396,22 @@ function loadAnchors(book: Book, exceptPage: string): FrameRef[] {
   });
 }
 
-function attachmentNotes(refs: RefImage[], anchors: FrameRef[], offset: number): string[] {
+/** The page's reference photos that are switched on. */
+function loadPhotos(page: Page): FrameRef[] {
+  return (page.refs ?? []).flatMap((r) => {
+    const file = refPath(page.id, r.file);
+    if (!r.use || !fs.existsSync(file)) return [];
+    return [{ data: fs.readFileSync(file).toString('base64'), mimeType: 'image/jpeg', label: r.note }];
+  });
+}
+
+const describeAttached = (refs: RefImage[], anchors: FrameRef[], photos: FrameRef[]) => [
+  ...refs.map((r) => `${r.name} (character picture)`),
+  ...anchors.map((a) => `${a.label} (style guide page)`),
+  ...photos.map((p) => `Reference photo${p.label ? `: ${p.label}` : ''}`),
+];
+
+function attachmentNotes(refs: RefImage[], anchors: FrameRef[], photos: FrameRef[], offset: number): string[] {
   const out: string[] = [];
   const ord = (i: number) => `image ${i + 1}`;
   if (refs.length) {
@@ -347,46 +426,64 @@ function attachmentNotes(refs: RefImage[], anchors: FrameRef[], offset: number):
         'Match their line weight, level of detail and drawing style exactly, so the pages belong together. Do NOT copy their subject, pose or composition.',
     );
   }
+  if (photos.length) {
+    out.push(
+      `Reference photos — ${photos.map((p, i) => `${ord(offset + refs.length + anchors.length + i)}${p.label ? `: ${sanitizeNames(p.label)}` : ''}`).join('; ')}. ` +
+        'Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.',
+    );
+  }
   return out;
 }
 
-/** The full prompt (and attachments) for a fresh version of a page. */
+/** The automatic prompt (and attachments) for a fresh version of a page, composed from its brief. */
 export function composePrompt(book: Book, page: Page): Composed {
   const cast = loadCast();
   const members = page.characters.map((id) => cast.find((c) => c.id === id)).filter((c): c is CastMember => !!c);
   const refs = loadRefs(members);
   const anchors = loadAnchors(book, page.id);
+  const photos = loadPhotos(page);
   const names = members.map((c) => (c.hasRef ? `${c.name} (as in the image reference)` : c.name));
   const subject = page.brief.trim() || (names.length ? `A friendly full-body portrait of ${names.join(' and ')}.` : page.title);
   const who = members.map((c) =>
     c.hasRef ? `- ${c.name} (as in the image reference)` : `- ${c.name}: ${firstSentence(c.description) || 'invent a charming design'}`,
   );
   const prompt = [
-    ...attachmentNotes(refs, anchors, 0),
+    ...attachmentNotes(refs, anchors, photos, 0),
     `Draw: ${subject}`,
     ...(who.length ? ['Characters in the picture:', ...who] : []),
     book.style.trim(),
     DETAIL_TEXT[page.detail],
     BACKGROUND_TEXT[page.background],
   ].join('\n\n').replace(/\n\n- /g, '\n- ');
-  return { prompt: sanitizeNames(prompt), refs, anchors };
+  return { prompt: sanitizeNames(prompt), refs, anchors: [...anchors, ...photos], attached: describeAttached(refs, anchors, photos) };
 }
 
-/** The prompt for editing an existing version (attached first, as the base image). */
-function composeEdit(book: Book, page: Page, instruction: string): Composed & { preamble: string } {
+export interface EditOptions {
+  /** Send the instruction as the whole prompt, with nothing added around it. */
+  exact?: boolean;
+  /** Also attach the page's character pictures. */
+  chars?: boolean;
+  /** Also attach the page's reference photos. */
+  photos?: boolean;
+}
+
+/**
+ * The prompt for changing version `n` (always attached first, as image 1).
+ * `preamble` + `prompt` is the full text sent; `exact` leaves the preamble empty.
+ */
+export function composeEdit(page: Page, n: number, instruction: string, opts: EditOptions = {}): Composed & { preamble: string } {
   const cast = loadCast();
-  const lower = instruction.toLowerCase();
-  // As with header edits: only characters the instruction names get their reference attached.
-  const members = page.characters
-    .map((id) => cast.find((c) => c.id === id))
-    .filter((c): c is CastMember => !!c && c.hasRef && lower.includes(c.name.toLowerCase().split(' ')[0]));
+  const members = opts.chars ? page.characters.map((id) => cast.find((c) => c.id === id)).filter((c): c is CastMember => !!c && c.hasRef) : [];
   const refs = loadRefs(members);
+  const photos = opts.photos ? loadPhotos(page) : [];
+  const attached = [`v${n} of this page (the drawing being changed)`, ...describeAttached(refs, [], photos)];
+  if (opts.exact) return { prompt: sanitizeNames(instruction.trim()), preamble: '', refs, anchors: photos, attached };
   const preamble = [
     'Image 1 is an existing coloring-book page. EDIT it: reproduce it exactly — the same subject, pose, composition, framing and line style — and change ONLY what the instruction below asks for.',
-    ...attachmentNotes(refs, [], 1),
+    ...attachmentNotes(refs, [], photos, 1),
     'The result must stay a clean coloring page: bold black outlines on pure white, every shape closed, no shading, no gray, no color, no text.',
   ].join('\n\n');
-  return { prompt: sanitizeNames(`Instruction: ${instruction.trim()}`), preamble: sanitizeNames(preamble), refs, anchors: [] };
+  return { prompt: sanitizeNames(`Instruction: ${instruction.trim()}`), preamble: sanitizeNames(preamble), refs, anchors: photos, attached };
 }
 
 // ---------------------------------------------------------------------------
@@ -482,8 +579,10 @@ export async function analyze(input: Buffer): Promise<Checks> {
 // Versions
 // ---------------------------------------------------------------------------
 
+type VersionMeta = Pick<Version, 'kind' | 'prompt' | 'instruction' | 'parent' | 'attached' | 'model'>;
+
 /** Save an image as a new version of a page. Never changes page.selected, except for a user's own import onto an empty page. */
-export async function addVersion(pageId: string, image: Buffer, meta: Pick<Version, 'kind' | 'prompt' | 'instruction' | 'parent'>): Promise<Version> {
+export async function addVersion(pageId: string, image: Buffer, meta: VersionMeta): Promise<Version> {
   const checks = await analyze(image);
   // Coloring pages are strictly grayscale, whatever the model drew.
   const tmp = path.join(pageDir(pageId), `.tmp-${crypto.randomUUID()}.png`);
@@ -505,50 +604,64 @@ export async function addVersion(pageId: string, image: Buffer, meta: Pick<Versi
 
 const dataUrlToBuffer = (d: string) => Buffer.from(d.split(',')[1], 'base64');
 
-async function generateInto(pageId: string, count: number, make: () => Promise<string | null>, meta: Pick<Version, 'kind' | 'prompt' | 'instruction' | 'parent'>): Promise<Version[]> {
+/** The image API's own explanation of a failure (its errors arrive as a JSON string). */
+function apiReason(e: any): string {
+  let msg = String(e?.error?.message || e?.message || e || '');
+  try {
+    msg = JSON.parse(msg)?.error?.message || msg;
+  } catch {}
+  msg = msg.trim();
+  if (/credits are depleted|RESOURCE_EXHAUSTED|quota/i.test(String(e?.message || '') + msg)) return `The Gemini account cannot pay for this drawing: ${msg}`;
+  return msg ? `The image model refused: ${msg}` : '';
+}
+
+async function generateInto(pageId: string, count: number, make: () => Promise<string | null>, meta: VersionMeta): Promise<Version[]> {
+  let reason = '';
   const results = await Promise.all(
     Array.from({ length: count }, () =>
       make().catch((e) => {
         console.warn(`  version failed: ${e?.message || e}`);
+        reason = apiReason(e);
         return null;
       }),
     ),
   );
   const images = results.filter((r): r is string => !!r);
-  if (!images.length) throw new Error('The image model returned nothing. Try again.');
+  if (!images.length) throw new Error(reason || 'The image model returned nothing. Try again.');
   const out: Version[] = [];
   for (const img of images) out.push(await addVersion(pageId, dataUrlToBuffer(img), meta));
   return out;
 }
 
-/** Generate `count` fresh versions of a page from its brief. */
+/** Generate `count` fresh versions of a page: from its hand-written prompt when it has one, else from its brief. */
 export async function generateVersions(pageId: string, count: number): Promise<Version[]> {
   const book = loadBook();
   const page = loadPage(pageId);
   if (!page) throw new Error(`No page "${pageId}"`);
-  const { prompt, refs, anchors } = composePrompt(book, page);
+  const { prompt: auto, refs, anchors, attached } = composePrompt(book, page);
+  const prompt = page.customPrompt?.trim() ? sanitizeNames(page.customPrompt.trim()) : auto;
   return generateInto(
     pageId,
     count,
-    () => generateImageFromPrompt(prompt, refs, 1, anchors, { aspectRatio: '3:4', imageSize: book.imageSize, plainPrompt: true }),
-    { kind: 'generate', prompt },
+    () => generateImageFromPrompt(prompt, refs, 1, anchors, { aspectRatio: '3:4', imageSize: book.imageSize, plainPrompt: true, model: COLORING_MODEL }),
+    { kind: 'generate', prompt, attached, model: COLORING_MODEL },
   );
 }
 
-/** Generate `count` edits of version `n`: the drawing is kept, only the instruction changes. */
-export async function editVersion(pageId: string, n: number, instruction: string, count: number): Promise<Version[]> {
+/** Generate `count` edits of version `n`: the drawing is attached and the instruction says what to change. */
+export async function editVersion(pageId: string, n: number, instruction: string, count: number, opts: EditOptions = {}): Promise<Version[]> {
   const book = loadBook();
   const page = loadPage(pageId);
   const base = page?.versions.find((v) => v.n === n);
   if (!page || !base) throw new Error(`No version ${n} on page "${pageId}"`);
   if (!instruction.trim()) throw new Error('Say what to change.');
-  const { prompt, preamble, refs } = composeEdit(book, page, instruction);
+  const { prompt, preamble, refs, anchors, attached } = composeEdit(page, n, instruction, opts);
   const conditionImage = { data: fs.readFileSync(versionPath(pageId, base)).toString('base64'), mimeType: 'image/png', instruction: preamble };
   return generateInto(
     pageId,
     count,
-    () => generateImageFromPrompt(prompt, refs, 1, [], { aspectRatio: '3:4', imageSize: book.imageSize, plainPrompt: true, conditionImage }),
-    { kind: 'edit', prompt: `${preamble}\n\n${prompt}`, instruction: instruction.trim(), parent: n },
+    () => generateImageFromPrompt(prompt, refs, 1, anchors, { aspectRatio: '3:4', imageSize: book.imageSize, plainPrompt: true, conditionImage, model: COLORING_MODEL }),
+    { kind: 'edit', prompt: preamble ? `${preamble}\n\n${prompt}` : prompt, instruction: instruction.trim(), parent: n, attached, model: COLORING_MODEL },
   );
 }
 

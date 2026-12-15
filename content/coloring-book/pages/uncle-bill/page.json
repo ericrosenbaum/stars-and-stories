@@ -7,9 +7,9 @@
   "brief": "",
   "detail": "medium",
   "background": "accents",
-  "done": false,
-  "selected": 1,
-  "nextVersion": 2,
+  "done": true,
+  "selected": 2,
+  "nextVersion": 3,
   "versions": [
     {
       "n": 1,
@@ -27,9 +27,35 @@
         "edgeLine": false,
         "warnings": []
       }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "edit",
+      "prompt": "remove the horiztonal line behind his feet, and remove the black fill in the sunglasses. make no other changes.",
+      "instruction": "remove the horiztonal line behind his feet, and remove the black fill in the sunglasses. make no other changes.",
+      "parent": 1,
+      "attached": [
+        "v1 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:20:36.565Z",
+      "checks": {
+        "ink": 6,
+        "gray": 1.2,
+        "solid": 0.1,
+        "regions": 68,
+        "tiny": 7,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
     }
   ],
   "layout": {
-    "capSize": 1.4
+    "capSize": 1.4,
+    "artScale": 1.24,
+    "artX": -0.0012,
+    "artY": -0.0719
   }
 }

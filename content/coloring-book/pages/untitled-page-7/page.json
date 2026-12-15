@@ -1,0 +1,86 @@
+{
+  "id": "untitled-page-7",
+  "title": "Pixie",
+  "characters": [],
+  "brief": "",
+  "detail": "medium",
+  "background": "none",
+  "done": true,
+  "selected": 3,
+  "nextVersion": 4,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Untitled page\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:33:08.731Z",
+      "checks": {
+        "ink": 4.8,
+        "gray": 0.8,
+        "solid": 0.2,
+        "regions": 13,
+        "tiny": 4,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Untitled page\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:33:08.830Z",
+      "checks": {
+        "ink": 4.7,
+        "gray": 0.8,
+        "solid": 0.2,
+        "regions": 15,
+        "tiny": 4,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Untitled page\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:33:08.930Z",
+      "checks": {
+        "ink": 5.2,
+        "gray": 0.9,
+        "solid": 0.1,
+        "regions": 14,
+        "tiny": 2,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    }
+  ],
+  "refs": [
+    {
+      "file": "ref-39c11d136f.jpg",
+      "note": "",
+      "use": true
+    }
+  ],
+  "layout": {
+    "capSize": 1.4
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "untitled-page-9",
+  "title": "Ginger",
+  "characters": [],
+  "brief": "cat stuffie",
+  "detail": "medium",
+  "background": "none",
+  "done": false,
+  "selected": null,
+  "nextVersion": 1,
+  "versions": [],
+  "refs": [
+    {
+      "file": "ref-cda6e642af.jpg",
+      "note": "cat stuffie",
+      "use": true
+    }
+  ]
+}

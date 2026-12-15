@@ -70,6 +70,8 @@ export interface ImageGenOptions {
   /** A single conditioning image (e.g. a layout sketch) attached first, with an
    *  instruction prepended to the prompt describing how to use it. */
   conditionImage?: { data: string; mimeType: string; instruction: string };
+  /** Use this model instead of the archive default (`imageModel()`). */
+  model?: string;
 }
 
 /** Fake-mode dimensions derived from aspect ratio + size (largest dimension). */
@@ -121,7 +123,7 @@ They are for CONTINUITY ONLY: keep recurring characters, props, art style, and s
 
 `
     : '';
-  const condInstruction = opts.conditionImage ? `${opts.conditionImage.instruction}\n\n` : '';
+  const condInstruction = opts.conditionImage?.instruction ? `${opts.conditionImage.instruction}\n\n` : '';
   const text = opts.plainPrompt
     ? `${condInstruction}${prompt}`
     : `${condInstruction}${referenceMapping}${frameMapping}${prompt}
@@ -129,7 +131,7 @@ They are for CONTINUITY ONLY: keep recurring characters, props, art style, and s
             Avoid: Any violence, adult themes, complex/realistic human faces, overly busy or densely cluttered backgrounds, or specific copyrighted characters (like Mickey or Minnie Mouse).`;
   try {
     const response = await ai.models.generateContent({
-      model: imageModel(),
+      model: opts.model || imageModel(),
       contents: {
         parts: [...condParts, ...imageParts, ...frameParts, { text }],
       },

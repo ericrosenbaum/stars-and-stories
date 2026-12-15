@@ -1,0 +1,121 @@
+{
+  "id": "untitled-page-3",
+  "title": "Buddy & Tot",
+  "characters": [],
+  "brief": "two mice sit at a table covered with food items",
+  "detail": "medium",
+  "background": "none",
+  "done": true,
+  "selected": 4,
+  "nextVersion": 5,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: two mice sit at a table covered with food items\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:38:30.919Z",
+      "checks": {
+        "ink": 5.6,
+        "gray": 1.8,
+        "solid": 0,
+        "regions": 196,
+        "tiny": 112,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "112 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: two mice sit at a table covered with food items\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:38:31.031Z",
+      "checks": {
+        "ink": 5.5,
+        "gray": 2.1,
+        "solid": 0,
+        "regions": 218,
+        "tiny": 129,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "129 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: two mice sit at a table covered with food items\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:38:31.143Z",
+      "checks": {
+        "ink": 5.9,
+        "gray": 1.9,
+        "solid": 0,
+        "regions": 220,
+        "tiny": 137,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "137 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "file": "v-4.png",
+      "kind": "edit",
+      "prompt": "add in shapes showing the background in the reference photo",
+      "instruction": "add in shapes showing the background in the reference photo",
+      "parent": 3,
+      "attached": [
+        "v3 of this page (the drawing being changed)",
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:40:45.041Z",
+      "checks": {
+        "ink": 7.2,
+        "gray": 2.4,
+        "solid": 0,
+        "regions": 233,
+        "tiny": 134,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "134 tiny areas"
+        ]
+      }
+    }
+  ],
+  "refs": [
+    {
+      "file": "ref-4958c26173.jpg",
+      "note": "",
+      "use": true
+    }
+  ],
+  "layout": {
+    "capSize": 1.4,
+    "artScale": 1.17,
+    "artX": -0.0267,
+    "artY": -0.0079
+  }
+}

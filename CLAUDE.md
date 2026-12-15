@@ -209,6 +209,21 @@ unchanged. You can help by drafting page briefs (write `page.json` via
 `createPage` in the lib or let the user paste them); generation costs Gemini
 image calls, so let the user trigger it. `FAKE_GEMINI=1` stubs generation.
 
+The coloring book ALWAYS draws with Nano Banana 3 (`COLORING_MODEL` =
+`gemini-nano-banana-3` in `tools/lib/coloring.ts`), whatever
+`GEMINI_IMAGE_MODEL` says; headers, storyboards and the forest map keep the
+archive default in `tools/lib/gemini.ts`. The user has explicit control of what
+is sent: a page can carry reference photos (`page.refs`, files
+`pages/<id>/ref-*.jpg`, gitignored — usually personal photos, never commit
+them), the prompt box shows the whole prompt and the images sent with it, and
+editing it saves `page.customPrompt`, which is then sent verbatim instead of the
+prompt composed from the brief. Changing a version is either "Guided" (the
+instruction wrapped in keep-everything-else text) or "My exact prompt" (the
+text sent as written with the drawing as image 1); character pictures and
+reference photos are attached to a change only when the user ticks them. Each
+version records its `prompt`, `attached` images and `model`. Never set or clear
+`customPrompt` yourself.
+
 Captions and positioning are NEVER done with the image model (it redraws the
 whole picture). Two deterministic paths instead: (1) the caption and the
 picture's place on the sheet are `page.caption` + `page.layout` (caption

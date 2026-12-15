@@ -2,8 +2,9 @@
  * Coloring-book workshop: a local web GUI for designing the printed coloring book.
  *   npm run coloring-book        then open http://localhost:4322/
  *
- * Pages tab: write a brief, pick characters, generate versions, refine one with
- * an edit instruction or move / resize / erase pieces by hand, test-color it,
+ * Pages tab: write a brief, pick characters, add reference photos, see or
+ * rewrite the exact prompt, generate versions, change one with a prompt of your
+ * own or move / resize / erase pieces by hand, test-color it,
  * place the picture and caption on the sheet, and choose the version that goes
  * in the book. Book tab: order the pages, set trim/margins/captions and the house
  * style, preview the print layout, export a print-ready PDF.
@@ -24,9 +25,10 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 import { TOOLS_DIR, SITE_MEDIA_CHARACTERS_DIR } from './lib/paths.ts';
 import {
-  CB_EXPORTS_DIR,
+  CB_EXPORTS_DIR, COLORING_MODEL_NAME,
   loadBook, saveBook, loadPage, loadPages, savePage, createPage, deletePage, deleteVersion,
-  loadCast, composePrompt, addVersion, generateVersions, editVersion, versionPath,
+  loadCast, composePrompt, composeEdit, addVersion, generateVersions, editVersion, versionPath,
+  addRef, updateRef, deleteRef, refPath,
   buildSheets, renderSheet, sheetGeometry, cleanLayout, exportPdf,
   type Book, type Page,
 } from './lib/coloring.ts';
@@ -139,11 +141,12 @@ function state() {
       ? fs.readdirSync(CB_EXPORTS_DIR).filter((f) => f.endsWith('.pdf')).sort().reverse().slice(0, 5)
       : [],
     fake: !!process.env.FAKE_GEMINI && process.env.FAKE_GEMINI !== '0',
+    model: COLORING_MODEL_NAME,
   };
 }
 
 const BOOK_FIELDS: (keyof Book)[] = ['title', 'subtitle', 'belongsTo', 'titlePage', 'trimIn', 'marginIn', 'gutterIn', 'bleedIn', 'singleSided', 'captions', 'font', 'imageSize', 'style', 'styleAnchors', 'pages'];
-const PAGE_FIELDS: (keyof Page)[] = ['title', 'caption', 'characters', 'brief', 'detail', 'background', 'done', 'selected'];
+const PAGE_FIELDS: (keyof Page)[] = ['title', 'caption', 'characters', 'brief', 'detail', 'background', 'customPrompt', 'done', 'selected'];
 
 function patch<T extends object>(target: T, body: any, fields: (keyof T)[]): void {
   for (const f of fields) if (body[f] !== undefined) (target as any)[f] = body[f];
@@ -184,6 +187,15 @@ const server = http.createServer(async (req, res) => {
       if (w > 0) return sendImage(res, await sharp(file).resize(Math.min(w, 1200)).webp({ quality: 80 }).toBuffer(), 'image/webp');
       return sendImage(res, fs.readFileSync(file), 'image/png');
     }
+    // A page's reference photo: /ref/<pageId>/<file>[?w=<thumb width>]
+    if (m === 'GET' && seg[0] === 'ref' && seg.length === 3) {
+      const ref = loadPage(seg[1])?.refs?.find((r) => r.file === seg[2]);
+      if (!ref) return sendJson(res, 404, { error: 'Not found' });
+      const w = Number(url.searchParams.get('w'));
+      const file = refPath(seg[1], ref.file);
+      if (w > 0) return sendImage(res, await sharp(file).resize(Math.min(w, 1200)).webp({ quality: 80 }).toBuffer(), 'image/webp');
+      return sendImage(res, fs.readFileSync(file), 'image/jpeg');
+    }
     // Character portrait (the site's optimized webp).
     if (m === 'GET' && seg[0] === 'char' && seg.length === 2 && /^[A-Za-z0-9_-]+$/.test(seg[1])) {
       const file = path.join(SITE_MEDIA_CHARACTERS_DIR, `${seg[1]}.webp`);
@@ -218,8 +230,8 @@ const server = http.createServer(async (req, res) => {
     if (m === 'GET' && seg[0] === 'api' && seg[1] === 'prompt' && seg.length === 3) {
       const page = loadPage(seg[2]);
       if (!page) return sendJson(res, 404, { error: 'Not found' });
-      const { prompt, refs, anchors } = composePrompt(loadBook(), page);
-      return sendJson(res, 200, { prompt, refs: refs.map((r) => r.name), anchors: anchors.map((a) => a.label) });
+      const { prompt, attached } = composePrompt(loadBook(), page);
+      return sendJson(res, 200, { prompt, attached });
     }
 
     if (m === 'POST' && p === '/api/book') {
@@ -266,6 +278,7 @@ const server = http.createServer(async (req, res) => {
         patch(page, body, PAGE_FIELDS);
         if (body.layout !== undefined) page.layout = cleanLayout(body.layout);
         if (!page.caption) delete page.caption; // cleared: fall back to the title
+        if (typeof page.customPrompt !== 'string' || !page.customPrompt.trim()) delete page.customPrompt; // cleared: back to the automatic prompt
         savePage(page);
         changed();
         return sendJson(res, 200, {});
@@ -287,8 +300,32 @@ const server = http.createServer(async (req, res) => {
         if (!page.versions.some((v) => v.n === n)) return sendJson(res, 400, { error: `No version ${body.version}` });
         if (!instruction) return sendJson(res, 400, { error: 'Say what to change.' });
         const count = clampCount(body.count);
-        const job = startJob('edit', page.id, `Refining v${n}…`, () => editVersion(page.id, n, instruction, count));
+        const opts = { exact: !!body.exact, chars: !!body.chars, photos: !!body.photos };
+        const job = startJob('edit', page.id, `Redrawing v${n}…`, () => editVersion(page.id, n, instruction, count, opts));
         return sendJson(res, 202, { jobId: job.id });
+      }
+      // What an edit would send, without sending it.
+      if (m === 'POST' && action === 'edit-prompt') {
+        const body = await readJson(req);
+        const n = Number(body.version);
+        if (!page.versions.some((v) => v.n === n)) return sendJson(res, 400, { error: `No version ${body.version}` });
+        const c = composeEdit(page, n, String(body.instruction || ''), { exact: !!body.exact, chars: !!body.chars, photos: !!body.photos });
+        return sendJson(res, 200, { prompt: c.preamble ? `${c.preamble}\n\n${c.prompt}` : c.prompt, attached: c.attached });
+      }
+      if (m === 'POST' && action === 'refs' && !seg[4]) {
+        const ref = await addRef(page.id, await readBody(req, 40 * 1024 * 1024));
+        changed();
+        return sendJson(res, 200, { file: ref.file });
+      }
+      if (m === 'POST' && action === 'refs' && seg[4]) {
+        updateRef(page.id, seg[4], await readJson(req));
+        changed();
+        return sendJson(res, 200, {});
+      }
+      if (m === 'DELETE' && action === 'refs' && seg[4]) {
+        deleteRef(page.id, seg[4]);
+        changed();
+        return sendJson(res, 200, {});
       }
       if (m === 'POST' && action === 'import') {
         const image = await readBody(req, 40 * 1024 * 1024);

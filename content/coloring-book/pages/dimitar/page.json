@@ -8,8 +8,8 @@
   "detail": "medium",
   "background": "accents",
   "done": true,
-  "selected": 1,
-  "nextVersion": 3,
+  "selected": 3,
+  "nextVersion": 4,
   "versions": [
     {
       "n": 1,
@@ -44,6 +44,31 @@
         "edgeLine": false,
         "warnings": [
           "31 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "edit",
+      "prompt": "add a tiny plate with a single fish on it, at the bottom left. make no other changes.",
+      "instruction": "add a tiny plate with a single fish on it, at the bottom left. make no other changes.",
+      "parent": 1,
+      "attached": [
+        "v1 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:18:29.463Z",
+      "checks": {
+        "ink": 9,
+        "gray": 1.9,
+        "solid": 0.1,
+        "regions": 73,
+        "tiny": 32,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "32 tiny areas"
         ]
       }
     }

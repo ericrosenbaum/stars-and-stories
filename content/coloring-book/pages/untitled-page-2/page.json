@@ -1,0 +1,94 @@
+{
+  "id": "untitled-page-2",
+  "title": "Floofer",
+  "characters": [],
+  "brief": "Draw the exact creature in the reference image, sitting on a tiny cloud, with a couple other clouds floating nearby",
+  "detail": "medium",
+  "background": "accents",
+  "done": true,
+  "selected": 1,
+  "nextVersion": 4,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Draw the exact creature in the reference image, sitting on a tiny cloud, with a couple other clouds floating nearby\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:35:31.612Z",
+      "checks": {
+        "ink": 9.5,
+        "gray": 1.6,
+        "solid": 1.2,
+        "regions": 62,
+        "tiny": 14,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "Solid black areas"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Draw the exact creature in the reference image, sitting on a tiny cloud, with a couple other clouds floating nearby\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:35:31.723Z",
+      "checks": {
+        "ink": 9,
+        "gray": 2,
+        "solid": 1.5,
+        "regions": 181,
+        "tiny": 94,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "Solid black areas",
+          "94 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Draw the exact creature in the reference image, sitting on a tiny cloud, with a couple other clouds floating nearby\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:35:31.843Z",
+      "checks": {
+        "ink": 10.7,
+        "gray": 1.9,
+        "solid": 2.1,
+        "regions": 160,
+        "tiny": 91,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "Solid black areas",
+          "91 tiny areas"
+        ]
+      }
+    }
+  ],
+  "refs": [
+    {
+      "file": "ref-4cd378baac.jpg",
+      "note": "",
+      "use": true
+    }
+  ],
+  "layout": {
+    "capSize": 1.4
+  }
+}

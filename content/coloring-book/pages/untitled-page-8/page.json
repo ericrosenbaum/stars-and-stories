@@ -1,0 +1,164 @@
+{
+  "id": "untitled-page-8",
+  "title": "title page",
+  "characters": [],
+  "brief": "Make a title page with a pattern of star and moon shapes exactly matching what's shown in the reference image, but add \"Stars & Stories\" as a large title",
+  "detail": "medium",
+  "background": "none",
+  "done": true,
+  "selected": 5,
+  "nextVersion": 7,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Untitled page\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:38:43.970Z",
+      "checks": {
+        "ink": 7.7,
+        "gray": 2,
+        "solid": 0.1,
+        "regions": 140,
+        "tiny": 84,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "84 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Untitled page\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:38:44.084Z",
+      "checks": {
+        "ink": 8.3,
+        "gray": 2.1,
+        "solid": 0.1,
+        "regions": 138,
+        "tiny": 72,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "72 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Untitled page\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:38:44.194Z",
+      "checks": {
+        "ink": 8.3,
+        "gray": 1.8,
+        "solid": 0.2,
+        "regions": 128,
+        "tiny": 75,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "75 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "file": "v-4.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make a title page with a pattern of star and moon shapes exactly matching what's shown in the reference image, but add \"Stars & Stories\" as a large title\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:40:28.180Z",
+      "checks": {
+        "ink": 12,
+        "gray": 2.6,
+        "solid": 0,
+        "regions": 118,
+        "tiny": 44,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "44 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "file": "v-5.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make a title page with a pattern of star and moon shapes exactly matching what's shown in the reference image, but add \"Stars & Stories\" as a large title\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:40:28.305Z",
+      "checks": {
+        "ink": 13,
+        "gray": 2.5,
+        "solid": 0,
+        "regions": 125,
+        "tiny": 49,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "49 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "file": "v-6.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make a title page with a pattern of star and moon shapes exactly matching what's shown in the reference image, but add \"Stars & Stories\" as a large title\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:40:28.430Z",
+      "checks": {
+        "ink": 11.9,
+        "gray": 2.5,
+        "solid": 0,
+        "regions": 131,
+        "tiny": 62,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "62 tiny areas"
+        ]
+      }
+    }
+  ],
+  "refs": [
+    {
+      "file": "ref-c2282d64b0.jpg",
+      "note": "",
+      "use": true
+    }
+  ],
+  "layout": {
+    "capPlace": "none",
+    "capSize": 0.95,
+    "artScale": 1.12,
+    "artY": -0.0024
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "id": "untitled-page-4",
+  "title": "Sarana & the Flower Castle",
+  "characters": [],
+  "brief": "The scene shows a garden with about a dozen flowers, in the foreground and background, exactly matching the flowers in the reference photo. Sarana the cat sits on one of the flowers.",
+  "detail": "medium",
+  "background": "accents",
+  "done": true,
+  "selected": 7,
+  "nextVersion": 8,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1: Flowers; image 2: Sarana - draw this exact toy. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Sarana the cat sits on one of the flowers\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo: Flowers",
+        "Reference photo: Sarana - draw this exact toy"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:44:24.921Z",
+      "checks": {
+        "ink": 11.2,
+        "gray": 2.3,
+        "solid": 0.1,
+        "regions": 114,
+        "tiny": 24,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1: Flowers; image 2: Sarana - draw this exact toy. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Sarana the cat sits on one of the flowers\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo: Flowers",
+        "Reference photo: Sarana - draw this exact toy"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:44:25.036Z",
+      "checks": {
+        "ink": 10.1,
+        "gray": 1.7,
+        "solid": 0.2,
+        "regions": 45,
+        "tiny": 9,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1: Flowers; image 2: Sarana - draw this exact toy. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Sarana the cat sits on one of the flowers\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo: Flowers",
+        "Reference photo: Sarana - draw this exact toy"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:44:25.146Z",
+      "checks": {
+        "ink": 8.2,
+        "gray": 1.6,
+        "solid": 0.1,
+        "regions": 78,
+        "tiny": 22,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 4,
+      "file": "v-4.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1: Flowers; image 2: Sarana - draw this exact toy. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: The scene shows a garden with about a dozen flowers, in the foreground and background, exactly matching the flowers in the reference photo. Sarana the cat sits on one of the flowers.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo: Flowers",
+        "Reference photo: Sarana - draw this exact toy"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:45:32.031Z",
+      "checks": {
+        "ink": 11.2,
+        "gray": 2.8,
+        "solid": 0,
+        "regions": 144,
+        "tiny": 50,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "50 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "file": "v-5.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1: Flowers; image 2: Sarana - draw this exact toy. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: The scene shows a garden with about a dozen flowers, in the foreground and background, exactly matching the flowers in the reference photo. Sarana the cat sits on one of the flowers.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo: Flowers",
+        "Reference photo: Sarana - draw this exact toy"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:45:32.159Z",
+      "checks": {
+        "ink": 11.4,
+        "gray": 3.3,
+        "solid": 0,
+        "regions": 187,
+        "tiny": 44,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "44 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "file": "v-6.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1: Flowers; image 2: Sarana - draw this exact toy. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: The scene shows a garden with about a dozen flowers, in the foreground and background, exactly matching the flowers in the reference photo. Sarana the cat sits on one of the flowers.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo: Flowers",
+        "Reference photo: Sarana - draw this exact toy"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:45:32.285Z",
+      "checks": {
+        "ink": 11.3,
+        "gray": 2.9,
+        "solid": 0,
+        "regions": 157,
+        "tiny": 23,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 7,
+      "file": "v-7.png",
+      "kind": "edit",
+      "prompt": "Image 1 is an existing coloring-book page. EDIT it: reproduce it exactly — the same subject, pose, composition, framing and line style — and change ONLY what the instruction below asks for.\n\nThe result must stay a clean coloring page: bold black outlines on pure white, every shape closed, no shading, no gray, no color, no text.\n\nInstruction: just remove the additional details floating around the top (stars and circles) and the bottom (grass bits)",
+      "instruction": "just remove the additional details floating around the top (stars and circles) and the bottom (grass bits)",
+      "parent": 6,
+      "attached": [
+        "v6 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:46:56.319Z",
+      "checks": {
+        "ink": 11.1,
+        "gray": 2.8,
+        "solid": 0,
+        "regions": 154,
+        "tiny": 23,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    }
+  ],
+  "refs": [
+    {
+      "file": "ref-ff725fafad.jpg",
+      "note": "Flowers",
+      "use": true
+    },
+    {
+      "file": "ref-d8c9b2c5e7.jpg",
+      "note": "Sarana - draw this exact toy",
+      "use": true
+    }
+  ],
+  "layout": {
+    "capSize": 1.4
+  }
+}

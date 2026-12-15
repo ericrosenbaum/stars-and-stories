@@ -328,6 +328,13 @@ npm run coloring-book        # → http://localhost:4322/  (COLORING_PORT to cha
   solid black, tiny regions, lines touching the edge), refine it with an
   instruction, and "Put in book" the one that prints. Existing drawings can be
   imported.
+- **Reference photos and the exact prompt** — add photos to a page (a toy, a
+  pet, a person) and the drawing is based on them. "The prompt" box shows the
+  whole prompt and the images sent with it; edit it and the page keeps your
+  hand-written prompt. To change a version, write a guided instruction or your
+  own exact prompt, and tick which reference pictures go with it. Every
+  version shows the prompt, images and model that made it. The coloring book
+  always draws with Nano Banana 3 (`gemini-nano-banana-3`).
 - **Caption and placement, without redrawing** — the "On the printed page"
   card sets the caption (below, above, on the picture, or none; size; drag to
   position) and the picture's size and position on the sheet. These are layout

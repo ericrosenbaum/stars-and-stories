@@ -1,13 +1,11 @@
 {
   "id": "untitled-page",
   "title": "Silver",
-  "characters": [
-    "MfFxZFePC8S3GBYAt5MS"
-  ],
+  "characters": [],
   "brief": "",
   "detail": "simple",
   "background": "none",
-  "done": false,
+  "done": true,
   "selected": 3,
   "nextVersion": 4,
   "versions": [

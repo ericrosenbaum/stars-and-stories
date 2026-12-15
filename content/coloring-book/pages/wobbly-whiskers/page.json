@@ -7,9 +7,9 @@
   "brief": "",
   "detail": "medium",
   "background": "accents",
-  "done": false,
-  "selected": 1,
-  "nextVersion": 2,
+  "done": true,
+  "selected": 2,
+  "nextVersion": 3,
   "versions": [
     {
       "n": 1,
@@ -27,9 +27,34 @@
         "edgeLine": false,
         "warnings": []
       }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "edit",
+      "prompt": "remove the horiztonal line behind the cat and make no other changes",
+      "instruction": "remove the horiztonal line behind the cat and make no other changes",
+      "parent": 1,
+      "attached": [
+        "v1 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T18:19:34.386Z",
+      "checks": {
+        "ink": 4.2,
+        "gray": 0.7,
+        "solid": 0.1,
+        "regions": 13,
+        "tiny": 6,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
     }
   ],
   "layout": {
-    "capSize": 1.4
+    "capSize": 1.4,
+    "artScale": 1.2,
+    "artY": 0.0389
   }
 }

@@ -1,0 +1,195 @@
+{
+  "id": "untitled-page-6",
+  "title": "Crystal Mountain Caretaker",
+  "characters": [],
+  "brief": "Make an image showing only the pink character on the left in the reference image. match its outlines and features exactly. ",
+  "detail": "medium",
+  "background": "none",
+  "done": true,
+  "selected": 7,
+  "nextVersion": 9,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make an image showing only the pink character on the left in the reference image.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:24:15.747Z",
+      "checks": {
+        "ink": 7.8,
+        "gray": 1.1,
+        "solid": 0.1,
+        "regions": 23,
+        "tiny": 4,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make an image showing only the pink character on the left in the reference image.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:24:15.850Z",
+      "checks": {
+        "ink": 7.8,
+        "gray": 1,
+        "solid": 0.4,
+        "regions": 24,
+        "tiny": 5,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make an image showing only the pink character on the left in the reference image.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: plain white, with only a few simple floating accents around the subject (such as outlined stars, sparkles or bubbles) and at most a single ground line.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:24:15.953Z",
+      "checks": {
+        "ink": 6.7,
+        "gray": 1,
+        "solid": 0.1,
+        "regions": 22,
+        "tiny": 4,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 4,
+      "file": "v-4.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make an image showing only the pink character on the left in the reference image. match its outlines and features exactly.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:28:17.236Z",
+      "checks": {
+        "ink": 6.1,
+        "gray": 1.1,
+        "solid": 0.1,
+        "regions": 21,
+        "tiny": 3,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 5,
+      "file": "v-5.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make an image showing only the pink character on the left in the reference image. match its outlines and features exactly.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:28:17.343Z",
+      "checks": {
+        "ink": 7,
+        "gray": 1,
+        "solid": 0.3,
+        "regions": 18,
+        "tiny": 3,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 6,
+      "file": "v-6.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: Make an image showing only the pink character on the left in the reference image. match its outlines and features exactly.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:28:17.468Z",
+      "checks": {
+        "ink": 8.5,
+        "gray": 0.9,
+        "solid": 0.4,
+        "regions": 15,
+        "tiny": 2,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 7,
+      "file": "v-7.png",
+      "kind": "edit",
+      "prompt": "keep the character the same but add three giant crystals behind him",
+      "instruction": "keep the character the same but add three giant crystals behind him",
+      "parent": 5,
+      "attached": [
+        "v5 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:30:49.896Z",
+      "checks": {
+        "ink": 11.1,
+        "gray": 1.8,
+        "solid": 0.3,
+        "regions": 80,
+        "tiny": 8,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 8,
+      "file": "v-8.png",
+      "kind": "edit",
+      "prompt": "keep the character the same but add three giant crystals behind him",
+      "instruction": "keep the character the same but add three giant crystals behind him",
+      "parent": 5,
+      "attached": [
+        "v5 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T04:30:50.009Z",
+      "checks": {
+        "ink": 9,
+        "gray": 1.8,
+        "solid": 0.1,
+        "regions": 77,
+        "tiny": 7,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    }
+  ],
+  "refs": [
+    {
+      "file": "ref-e8cdd39ae4.jpg",
+      "note": "",
+      "use": true
+    }
+  ],
+  "layout": {
+    "capSize": 1.4
+  }
+}

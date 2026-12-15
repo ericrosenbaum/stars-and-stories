@@ -8,8 +8,8 @@
   "detail": "medium",
   "background": "none",
   "done": true,
-  "selected": 1,
-  "nextVersion": 3,
+  "selected": 3,
+  "nextVersion": 4,
   "versions": [
     {
       "n": 1,
@@ -46,12 +46,32 @@
           "70 tiny areas"
         ]
       }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "edit",
+      "prompt": "Image 1 is an existing coloring-book page. EDIT it: reproduce it exactly — the same subject, pose, composition, framing and line style — and change ONLY what the instruction below asks for.\n\nThe result must stay a clean coloring page: bold black outlines on pure white, every shape closed, no shading, no gray, no color, no text.\n\nInstruction: remove the line showing the ground, and make no other changes",
+      "instruction": "remove the line showing the ground, and make no other changes",
+      "parent": 1,
+      "attached": [
+        "v1 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-11T16:56:56.466Z",
+      "checks": {
+        "ink": 8.1,
+        "gray": 1.4,
+        "solid": 0.1,
+        "regions": 32,
+        "tiny": 5,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
     }
   ],
   "layout": {
-    "capSize": 1.4,
-    "artScale": 1.03,
-    "artX": -0.0023,
-    "artY": -0.0263
+    "capSize": 1.4
   }
 }

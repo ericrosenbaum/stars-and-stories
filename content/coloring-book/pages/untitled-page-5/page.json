@@ -1,0 +1,139 @@
+{
+  "id": "untitled-page-5",
+  "title": "Disco & Thisco",
+  "characters": [],
+  "brief": "keep the two two moles from the reference image exactly the same, and keep their chairs, but make the table between them smaller. ",
+  "detail": "medium",
+  "background": "none",
+  "done": true,
+  "selected": 4,
+  "nextVersion": 6,
+  "versions": [
+    {
+      "n": 1,
+      "file": "v-1.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: keep the two two moles from the reference image exactly the same, and keep their chairs, but make the table between them smaller.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T03:52:42.168Z",
+      "checks": {
+        "ink": 4.5,
+        "gray": 1.1,
+        "solid": 0,
+        "regions": 50,
+        "tiny": 14,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 2,
+      "file": "v-2.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: keep the two two moles from the reference image exactly the same, and keep their chairs, but make the table between them smaller.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T03:52:42.286Z",
+      "checks": {
+        "ink": 4.6,
+        "gray": 1,
+        "solid": 0,
+        "regions": 53,
+        "tiny": 10,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 3,
+      "file": "v-3.png",
+      "kind": "generate",
+      "prompt": "Reference photos — image 1. Use them for what the subject really looks like — its shape, proportions, features and distinguishing details — redrawn as clean coloring-book outlines. Ignore the colors, shading, lighting and background of the photos unless the text asks for them.\n\nDraw: keep the two two moles from the reference image exactly the same, and keep their chairs, but make the table between them smaller.\n\nA page from a children's coloring book: black line art on a pure white background. Bold, clean, smooth outlines of even weight, like a thick marker. Every shape is fully closed so it can be colored in, with large open areas of white. Friendly, rounded, cute cartoon drawing with big expressive eyes. No shading, no gray tones, no hatching or cross-hatching, no textures, no solid black areas except tiny details like pupils. No color. No text, letters, numbers, signature, border or frame. Portrait page with one clear subject, centered and large, the whole figure visible with a comfortable white margin on every side.\n\nLevel of detail: moderate — clear large shapes with a handful of smaller details (buttons, whiskers, a pattern or two) to make it fun to color.\n\nBackground: none at all — plain white behind the subject.",
+      "attached": [
+        "Reference photo"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T03:52:42.431Z",
+      "checks": {
+        "ink": 4.6,
+        "gray": 0.9,
+        "solid": 0,
+        "regions": 50,
+        "tiny": 13,
+        "color": false,
+        "edgeLine": false,
+        "warnings": []
+      }
+    },
+    {
+      "n": 4,
+      "file": "v-4.png",
+      "kind": "edit",
+      "prompt": "remove the objects on the table and replace them with a bowl of worms",
+      "instruction": "remove the objects on the table and replace them with a bowl of worms",
+      "parent": 3,
+      "attached": [
+        "v3 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T03:59:41.712Z",
+      "checks": {
+        "ink": 4.9,
+        "gray": 1,
+        "solid": 0,
+        "regions": 96,
+        "tiny": 60,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "60 tiny areas"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "file": "v-5.png",
+      "kind": "edit",
+      "prompt": "remove the objects on the table and replace them with a bowl of worms",
+      "instruction": "remove the objects on the table and replace them with a bowl of worms",
+      "parent": 3,
+      "attached": [
+        "v3 of this page (the drawing being changed)"
+      ],
+      "model": "gemini-nano-banana-3",
+      "createdAt": "2026-12-12T03:59:41.817Z",
+      "checks": {
+        "ink": 4.9,
+        "gray": 1.1,
+        "solid": 0,
+        "regions": 100,
+        "tiny": 63,
+        "color": false,
+        "edgeLine": false,
+        "warnings": [
+          "63 tiny areas"
+        ]
+      }
+    }
+  ],
+  "refs": [
+    {
+      "file": "ref-901415fa14.jpg",
+      "note": "",
+      "use": true
+    }
+  ],
+  "layout": {
+    "capSize": 1.4,
+    "artScale": 1.23,
+    "artX": -0.0107,
+    "artY": 0.001
+  }
+}

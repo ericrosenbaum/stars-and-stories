@@ -108,6 +108,18 @@
   .stepper button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; cursor: pointer; font-weight: 800; line-height: 1; }
   details.prompt { margin-top: .8rem; font-size: .82rem; color: var(--soft); }
   details.prompt summary { cursor: pointer; }
+  details.prompt textarea { min-height: 15rem; margin-top: .5rem; font: .78rem/1.45 ui-monospace, Menlo, monospace; }
+  details.prompt .sent { margin: .5rem 0 0; padding-left: 1.3rem; color: var(--ink); }
+  .refs { display: flex; flex-direction: column; gap: .5rem; }
+  .ref { display: flex; gap: .6rem; align-items: flex-start; }
+  .ref img { width: 64px; height: 64px; object-fit: cover; border: 2px solid var(--ink); border-radius: 8px; display: block; background: var(--desk); }
+  .ref.off img { opacity: .4; }
+  .ref .rb { flex: 1; min-width: 0; }
+  .ref .rr { display: flex; align-items: center; gap: .8rem; margin-top: .25rem; }
+  .ref .check { font-size: .8rem; font-weight: 500; }
+  .custom { background: #dfeaff; border: 2px solid var(--blue); border-radius: 10px; padding: .4rem .7rem; margin-top: .8rem; font-size: .85rem; display: flex; gap: .8rem; align-items: center; }
+  .custom span { flex: 1; }
+  .attach { display: flex; flex-direction: column; gap: .3rem; margin-top: .6rem; }
   details.prompt pre { white-space: pre-wrap; background: var(--desk); border-radius: 10px; padding: .8rem; color: var(--ink); font: .78rem/1.45 ui-monospace, Menlo, monospace; }
 
   .vhead { display: flex; align-items: baseline; gap: 1rem; margin: 1.8rem 0 .8rem; max-width: 1100px; }
@@ -266,6 +278,12 @@ const ui = {
   viewer: null, // version number open in the viewer
   count: 3,
   editCount: 2,
+  editExact: false, // viewer: send the change prompt as written, with nothing added around it
+  editChars: false, // viewer: attach the page's character pictures to a change
+  editPhotos: false, // viewer: attach the page's reference photos to a change
+  editPreview: false, // viewer: the "what is sent" box is open
+  promptOpen: false, // brief form: the prompt box is open
+  autoPrompt: null, // the automatic prompt last shown in the prompt box
   formFor: null, // page id the brief form is currently built for
   settingsBuilt: false,
   crayon: '#ffcb3d',
@@ -395,6 +413,10 @@ function buildForm(p) {
       h('div', {},
         h('label', { class: 'f' }, 'Who is in it'),
         h('div', { class: 'chips', id: 'f-chars' }),
+        h('label', { class: 'f' }, 'Reference photos'),
+        h('div', { class: 'refs', id: 'f-refs' }),
+        h('label', { class: 'btn small', style: 'margin-top:.5rem;display:inline-block' }, '+ Add a photo…',
+          h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'hide', onchange: (e) => { addRefs(e.target.files); e.target.value = ''; } })),
         h('label', { class: 'f' }, 'What is happening'),
         h('textarea', { id: 'f-brief', value: p.brief, placeholder: 'e.g. Standing proudly and holding up a bubbling potion bottle, sparkles drifting around.\n\nLeave empty for a simple friendly portrait.', onchange: (e) => savePage({ brief: e.target.value }) })),
       h('div', {},
@@ -417,11 +439,14 @@ function buildForm(p) {
         h('button', { onclick: () => { ui.count = Math.min(4, ui.count + 1); syncForm(page()); } }, '+')),
       h('label', { class: 'btn small', style: 'margin-left:auto' }, 'Import a drawing…',
         h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'hide', onchange: (e) => importFiles(e.target.files) }))),
-    h('details', { class: 'prompt', ontoggle: async (e) => {
-      if (!e.target.open) return;
-      const r = await api('GET', `/api/prompt/${p.id}`);
-      $('f-prompt').textContent = `${r.prompt}\n\n— attached: ${[...r.refs.map((n) => `${n} (character)`), ...r.anchors.map((n) => `${n} (style guide)`)].join(', ') || 'nothing'}`;
-    } }, h('summary', {}, 'See exactly what is sent to the image model'), h('pre', { id: 'f-prompt' })),
+    h('div', { class: 'custom hide', id: 'f-custom' },
+      h('span', {}, h('b', {}, 'Drawing from your hand-written prompt. '), 'The brief, detail and background above are not sent until you go back to the automatic prompt.'),
+      h('button', { class: 'btn small', onclick: () => savePage({ customPrompt: null }) }, 'Back to automatic')),
+    h('details', { class: 'prompt', id: 'f-pd', open: ui.promptOpen, ontoggle: (e) => { ui.promptOpen = e.target.open; syncPrompt(page()); } },
+      h('summary', {}, 'The prompt — see or edit exactly what is sent to ', h('b', { id: 'f-model' })),
+      h('textarea', { id: 'f-prompt', spellcheck: false, onchange: savePrompt }),
+      h('div', { class: 'hint', style: 'margin-top:.4rem' }, 'This is the whole prompt, sent as written. Edit it and it becomes this page’s own prompt (saved with the page). Images sent with it, in the order the prompt numbers them:'),
+      h('ol', { class: 'sent', id: 'f-sent' })),
   );
 }
 
@@ -436,6 +461,21 @@ function syncForm(p) {
   $('f-anchor').checked = S.book.styleAnchors.includes(p.id);
   $('f-anchor').disabled = !chosen(p);
   if (document.activeElement?.id !== 'f-brief') $('f-brief').value = p.brief;
+  $('f-model').textContent = S.model;
+  $('f-custom').classList.toggle('hide', !p.customPrompt);
+  syncPrompt(p);
+  if (!$('f-refs').contains(document.activeElement)) {
+    $('f-refs').replaceChildren(...(p.refs || []).map((r) => {
+      const url = `/api/pages/${p.id}/refs/${r.file}`;
+      return h('div', { class: `ref ${r.use ? '' : 'off'}` },
+        h('a', { href: `/ref/${p.id}/${r.file}`, target: '_blank', title: 'Open full size' }, h('img', { src: `/ref/${p.id}/${r.file}?w=160` })),
+        h('div', { class: 'rb' },
+          h('input', { type: 'text', value: r.note, placeholder: 'What is it? e.g. Izzy’s toy rabbit — draw this exact toy', onchange: (e) => api('POST', url, { note: e.target.value }) }),
+          h('div', { class: 'rr' },
+            h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.use, onchange: (e) => api('POST', url, { use: e.target.checked }) }), 'Send with new drawings'),
+            h('button', { class: 'btn ghost small', onclick: () => confirm('Remove this photo from the page? (It moves to the coloring-book .trash folder.)') && api('DELETE', url) }, 'Remove'))));
+    }), ...((p.refs || []).length ? [] : [h('div', { class: 'hint' }, 'None. Add a photo of a toy, a pet, a person or a place and the drawing is based on it.')]));
+  }
   if ($('f-chars').contains(document.activeElement)) return;
   const add = h('input', { type: 'text', list: 'castlist', placeholder: '+ add a character', onchange: (e) => {
     const c = S.cast.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase());
@@ -548,6 +588,33 @@ async function flushForm() {
   // Save the brief even if the textarea has not blurred yet.
   const b = $('f-brief');
   if (b && b.value !== page().brief) await savePage({ brief: b.value });
+  await savePrompt();
+}
+
+// The prompt box: the automatic prompt until it is edited, then the page's own.
+async function syncPrompt(p) {
+  if (!ui.promptOpen) return;
+  const r = await api('GET', `/api/prompt/${p.id}`);
+  if (ui.pageId !== p.id || !$('f-prompt')) return;
+  const t = $('f-prompt'), cur = page();
+  // Keep an edit in progress; otherwise follow the brief (or the saved hand-written prompt).
+  const pristine = t.dataset.page !== p.id || t.value === (ui.autoPrompt ?? '') || t.value === (t.dataset.saved ?? '');
+  ui.autoPrompt = r.prompt;
+  if (document.activeElement !== t && pristine) t.value = cur.customPrompt ?? r.prompt;
+  t.dataset.page = p.id;
+  t.dataset.saved = cur.customPrompt ?? '';
+  $('f-sent').replaceChildren(...(r.attached.length ? r.attached.map((a) => h('li', {}, a)) : [h('li', { style: 'list-style:none;margin-left:-1.3rem' }, 'No images — text only.')]));
+}
+async function savePrompt() {
+  const t = $('f-prompt'), p = page();
+  if (!t || !ui.promptOpen || ui.autoPrompt == null || t.dataset.page !== p.id) return;
+  const custom = t.value.trim() && t.value.trim() !== ui.autoPrompt.trim() ? t.value : null;
+  if ((p.customPrompt ?? null) === custom) return;
+  await savePage({ customPrompt: custom });
+  await refresh();
+}
+async function addRefs(files) {
+  for (const f of files) await api('POST', `/api/pages/${ui.pageId}/refs`, f);
 }
 async function generate() {
   await flushForm();
@@ -581,13 +648,13 @@ function renderVersions(p) {
         h('span', { class: 'tag' }, `v${v.n}`),
         isChosen && h('span', { class: 'ribbon' }, '★ in the book'),
         h('div', { class: 'meta' },
-          v.kind === 'edit' && h('div', { class: 'from' }, `from v${v.parent}: “${v.instruction}”`),
+          v.kind === 'edit' && h('div', { class: 'from', title: v.instruction }, `from v${v.parent}: “${v.instruction.length > 90 ? `${v.instruction.slice(0, 90)}…` : v.instruction}”`),
           v.kind === 'import' && h('div', { class: 'from' }, 'imported'),
           v.kind === 'adjust' && h('div', { class: 'from' }, `moved by hand from v${v.parent}`),
           flags(v),
           h('div', { class: 'row' },
             h('button', { class: `btn small ${isChosen ? '' : 'blue'}`, onclick: () => savePage({ selected: isChosen ? null : v.n }) }, isChosen ? 'Take out' : 'Put in book'),
-            h('button', { class: 'btn small', onclick: () => { ui.viewer = v.n; renderViewer(); } }, 'Refine'))));
+            h('button', { class: 'btn small', onclick: () => { ui.viewer = v.n; renderViewer(); } }, 'Change'))));
     }),
   ];
   const vers = $('vers');
@@ -637,6 +704,19 @@ function renderViewer() {
   const c = v.checks;
   const stat = (val, label, bad) => h('div', { class: `stat ${bad ? 'bad' : ''}` }, h('b', {}, val), h('span', {}, label));
   const prevText = host.querySelector('#r-text')?.value;
+  const withRef = p.characters.map(castById).filter((c) => c?.hasRef);
+  const photos = (p.refs || []).filter((r) => r.use);
+  const editBody = () => ({ version: v.n, instruction: $('r-text').value.trim(), count: ui.editCount, exact: ui.editExact, chars: ui.editChars && withRef.length > 0, photos: ui.editPhotos && photos.length > 0 });
+  const preview = async () => {
+    if (!ui.editPreview) return;
+    const r = await api('POST', `/api/pages/${p.id}/edit-prompt`, editBody());
+    if (!$('r-full')) return;
+    $('r-full').textContent = r.prompt || '(nothing yet — write your prompt above)';
+    $('r-sent').replaceChildren(...r.attached.map((a) => h('li', {}, a)));
+  };
+  let previewTimer;
+  const toggle = (field, label, disabled) => h('label', { class: 'check', style: disabled ? 'opacity:.45' : '' },
+    h('input', { type: 'checkbox', checked: ui[field] && !disabled, disabled, onchange: (e) => { ui[field] = e.target.checked; renderViewer(); } }), label);
   const keepStage = (fill?.key === key || adj?.key === key) ? host.querySelector('.stage') : null;
   const stage = keepStage || h('div', { class: 'stage' }, adjusting
     ? h('canvas', { style: 'touch-action:none', onpointerdown: adjDown, onpointermove: adjMove, onpointerup: adjUp })
@@ -652,7 +732,7 @@ function renderViewer() {
     stage,
     h('div', { class: 'side' },
       h('h2', {}, `${p.title} · v${v.n}`),
-      h('div', { class: 'from hint' }, v.kind === 'edit' ? `Refined from v${v.parent}: “${v.instruction}”` : v.kind === 'import' ? 'Imported drawing' : v.kind === 'adjust' ? `Moved by hand from v${v.parent}` : 'Drawn from the brief'),
+      h('div', { class: 'from hint' }, v.kind === 'edit' ? `Changed from v${v.parent}: “${v.instruction}”` : v.kind === 'import' ? 'Imported drawing' : v.kind === 'adjust' ? `Moved by hand from v${v.parent}` : 'Drawn from the brief'),
       h('div', { style: 'margin-top:.8rem;display:flex;gap:.5rem' },
         h('button', { class: `btn ${isChosen ? '' : 'blue'}`, onclick: () => savePage({ selected: isChosen ? null : v.n }) }, isChosen ? '★ In the book — take out' : 'Put in book'),
         h('a', { class: 'btn', href: imgUrl(p, v), target: '_blank' }, 'Full size')),
@@ -686,19 +766,28 @@ function renderViewer() {
         CRAYONS.map((col) => h('span', { class: `crayon ${ui.crayon === col ? 'on' : ''}`, style: `background:${col}`, onclick: () => { ui.crayon = col; renderViewer(); } })),
         h('button', { class: 'btn small', onclick: () => loadFill(p, v, true) }, 'Erase')),
 
-      h('h3', {}, 'Refine this drawing'),
-      h('div', { class: 'hint' }, 'The image model redraws the page with your change. It follows the drawing closely but small things can shift — to only move, resize or erase something, use “Move & erase by hand”. Name a character to re-check them against their reference picture.'),
+      h('h3', {}, 'Change this drawing'),
+      h('div', { class: 'seg', style: 'margin-top:0' },
+        h('button', { class: ui.editExact ? '' : 'on', onclick: () => { ui.editExact = false; renderViewer(); } }, 'Guided'),
+        h('button', { class: ui.editExact ? 'on' : '', onclick: () => { ui.editExact = true; renderViewer(); } }, 'My exact prompt')),
+      h('div', { class: 'hint', style: 'margin-top:.5rem' }, ui.editExact
+        ? `Your text is the whole prompt: it is sent to ${S.model} as written, with this drawing as image 1 and nothing added. Say what to keep as well as what to change.`
+        : `Say what to change. ${S.model} is told to keep everything else and stay a clean coloring page, but small things can still shift — to only move, resize or erase something, use “Move & erase by hand”.`),
       h('div', { class: 'quick' }, QUICK.map(([label, text]) => h('button', { onclick: () => {
         const t = $('r-text');
         t.value = t.value.trim() ? `${t.value.trim()} ${text}` : text;
         t.focus();
+        preview();
       } }, label))),
-      h('textarea', { id: 'r-text', placeholder: 'e.g. Make the hat taller and give her a little smile.', value: prevText ?? '' }),
+      h('textarea', { id: 'r-text', placeholder: ui.editExact ? 'e.g. Redraw image 1 exactly, but with the hat from image 2. Keep bold black outlines on white, no shading.' : 'e.g. Make the hat taller and give her a little smile.', value: prevText ?? '',
+        oninput: () => { clearTimeout(previewTimer); previewTimer = setTimeout(preview, 350); } }),
+      h('div', { class: 'attach' },
+        toggle('editPhotos', photos.length ? `Also send the reference photo${photos.length > 1 ? `s (${photos.length})` : ''}` : 'Also send reference photos (this page has none switched on)', !photos.length),
+        toggle('editChars', withRef.length ? `Also send the character picture${withRef.length > 1 ? 's' : ''} (${withRef.map((c) => c.name).join(', ')})` : 'Also send character pictures (none on this page)', !withRef.length)),
       h('div', { class: 'actions', style: 'margin-top:.6rem' },
         h('button', { class: 'btn go', onclick: async () => {
-          const instruction = $('r-text').value.trim();
-          if (!instruction) return toast('Say what to change first.');
-          await api('POST', `/api/pages/${p.id}/edit`, { version: v.n, instruction, count: ui.editCount });
+          if (!$('r-text').value.trim()) return toast('Say what to change first.');
+          await api('POST', `/api/pages/${p.id}/edit`, editBody());
           $('r-text').value = '';
           close();
         } }, '✎ Redraw with changes'),
@@ -706,8 +795,25 @@ function renderViewer() {
           h('button', { onclick: () => { ui.editCount = Math.max(1, ui.editCount - 1); renderViewer(); } }, '−'),
           h('span', {}, `${ui.editCount}×`),
           h('button', { onclick: () => { ui.editCount = Math.min(4, ui.editCount + 1); renderViewer(); } }, '+'))),
+      h('details', { class: 'prompt', open: ui.editPreview, ontoggle: (e) => { ui.editPreview = e.target.open; preview(); } },
+        h('summary', {}, 'See exactly what will be sent'),
+        h('pre', { id: 'r-full' }),
+        h('div', { class: 'hint' }, 'Images sent, in order:'),
+        h('ol', { class: 'sent', id: 'r-sent' })),
 
-      v.prompt && h('details', { class: 'prompt' }, h('summary', {}, 'Prompt used'), h('pre', {}, v.prompt)),
+      v.prompt && h('details', { class: 'prompt' },
+        h('summary', {}, `The prompt that made v${v.n}`),
+        h('pre', {}, v.prompt),
+        v.attached && h('div', { class: 'hint' }, v.attached.length ? 'Images sent with it, in order:' : 'No images were sent with it.'),
+        v.attached?.length ? h('ol', { class: 'sent' }, v.attached.map((a) => h('li', {}, a))) : null,
+        v.model && h('div', { class: 'hint', style: 'margin-top:.4rem' }, `Model: ${v.model}`),
+        v.kind === 'generate' && h('button', { class: 'btn small', style: 'margin-top:.6rem', onclick: async () => {
+          await savePage({ customPrompt: v.prompt });
+          ui.promptOpen = true; ui.formFor = null;
+          close();
+          render();
+          toast('Loaded as this page’s prompt — edit it, then press Draw it.');
+        } }, 'Use this prompt for new drawings')),
       ]),
       h('div', { style: 'margin-top:1rem' }, h('button', { class: 'btn ghost small', onclick: async () => {
         if (!confirm(`Delete v${v.n}? (It moves to the coloring-book .trash folder.)`)) return;
@@ -715,6 +821,7 @@ function renderViewer() {
       } }, 'Delete this version'))),
     h('button', { class: 'btn x', onclick: close }, '✕')));
   if (!keepStage) adjusting ? loadAdjust(p, v) : loadFill(p, v);
+  if (!adjusting) preview();
 }
 
 function closeViewer() {
