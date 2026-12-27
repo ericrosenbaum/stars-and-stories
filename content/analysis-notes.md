@@ -80,3 +80,28 @@ Working notes behind `content/world-dna.md` (the essay published on the site's
 
 "Star Wars stories" = Stars and Stories; "Yoda" = the Yoto player; "square
 roots" = square-its; Thisco/Disco are confused; Catasory/Catasorry vary.
+
+## Vocabulary counts (section 4 of the essay)
+
+Method: tokens are `[a-z]+('[a-z]+)?` from Izzy and Dad lines, cut-off fragments
+("s-") dropped; the three excluded recordings above left out. Frequencies are
+Zipf values from the Python `wordfreq` library; "rarer" = Zipf below 4.0 (under
+about 10 per million), a dictionary word, not a character/place name. Root words
+strip `'s`, plural, `-ed`, `-ing` when the stem is itself a known word (rough).
+
+- Izzy 102,571 tokens, 4,687 forms, ~2,550 roots; Dad 215,778 tokens, 5,959
+  forms, ~3,350 roots; shared ~2,020; Izzy only ~520; Dad only ~1,330.
+- Izzy forms said once: 1,652; in 3+ stories: 1,768.
+- Cumulative roots: 770 (2;6), 1,110, 1,447, 1,764, 2,005, 2,112, 2,475,
+  2,546 (4;3). New roots per 1,000 of her tokens by band: 118, 39, 34, 25, 17,
+  17, 14, 11.
+- Forms per random 3,000-token sample (mean of 20 draws), Izzy / Dad by band:
+  603/628, 741/735, 705/746, 783/771, 769/775, 751/729, 765/774, 757/751.
+- Rarer-word share of tokens, Izzy / Dad by band (%): 4.1/3.6, 5.2/4.4, 7.3/5.6,
+  5.4/4.4, 4.9/4.3, 6.1/4.9, 5.0/5.0, 5.1/4.9.
+- Izzy's 1,549 rarer forms by first speaker on tape: only Izzy 553; Izzy before
+  Dad 536; Dad first 460 (95 of these taken up within the same story; median
+  lag 99 days).
+- Word groups per 1,000 of her tokens, first → last band: mind 6.9 → 13.0;
+  time 3.4 → 9.5; feelings 1.1 → 0.8; number/amount 23.6 → 17.2.
+- About 300 of her forms are in no frequency table (errors, names, spell-words).

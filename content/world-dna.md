@@ -2,11 +2,12 @@ This is the second long look at the archive, and it asks harder questions than t
 
 Every transcript was read in full for this essay, and every quotation below was checked by machine against the transcript it comes from. The counts were made with simple scripts over the same transcripts. The research literature is a different matter: see the note on sources at the end for how far each reference could be checked.
 
-The short version of the four answers:
+The short version of the five answers:
 
 - **Paracosm.** Not by the strict definition. By a broader one, yes, and it is a shared one. It is really two worlds stacked together: Dad's fantasy apparatus and Izzy's neighbourhood. Her share of the ownership has grown every year.
 - **Craft.** Dad's best habit is turning Izzy's objections into plot. His worst is the quiz question. Izzy's best habit is the odd, exact detail. Her worst is solving every problem the moment it appears.
 - **Language.** Her grammar follows the textbook order closely, with a few places where the story genre pulled things forward.
+- **Vocabulary.** About 2,550 different root words on tape so far, and still about eight new ones in a typical story. Most of her unusual words come from outside the stories, and Dad does not out-word her inside them.
 - **Everything else.** The child is the realist and the adult is the fantasist. The stories run on formulas for the same reason oral epics do. And the two tellers have been quietly trading jobs.
 
 ---
@@ -178,7 +179,7 @@ One measurable thing has not changed in a year. Izzy's share of the words rose f
 *For both:*
 
 - **Try the story spine out loud for a week**: "Once upon a time… Every day… But one day… Because of that… Until finally…". She already has the first part, and at 3;6 she ran half of it unprompted: [*"Once upon a time, Beaker were falling asleep, but they had one problem"*](#/story/The_Sleepy-Time_Science_Experiment?line=19).
-- **Keep the formulas.** The doorbell, the three sips and the rhyme are how improvised stories get built at all. Section 4 explains why.
+- **Keep the formulas.** The doorbell, the three sips and the rhyme are how improvised stories get built at all. Section 5 explains why.
 - **End below the climax.** A bedtime story has two jobs, and the second is sleep. Olrik's law of closing and the family timer agree.
 
 ---
@@ -260,7 +261,93 @@ By Rowe's account, improvised stories about absent, imaginary things are the kin
 
 ---
 
-### 4. WHAT ELSE THE ARCHIVE SHOWS
+### 4. HER WORDS
+
+Section 3 was about grammar. This one is about vocabulary: how many different words Izzy uses, how unusual they are, where they came from and what she does with them.
+
+**How the counting was done.** Each speaker's words were counted two ways. A *word form* is any distinct spelling, so "mouse", "mice" and "mouse's" are three. A *root word* collapses those into one, and here it also leaves out character and place names and anything not found in a large English word list. How common a word is was taken from published frequency tables for general English. A "rarer word" below means one that turns up fewer than about ten times in a million words of ordinary English. "Galoshes", "lantern" and "hypothesis" are rarer words by this measure. "Flower" and "kitchen" are not.
+
+**How many words.** Across the archive Izzy says about 102,600 words, made up of 4,687 different word forms. That comes to about 2,550 root words. Dad says about 215,800 words and about 3,350 root words. They share about 2,020 of those roots. About 520 are hers alone, and about 1,330 are his alone.
+
+| By age | Root words she had used on tape so far | New root words per 1,000 words she spoke in the months before |
+|---|---|---|
+| 2;6 | 770 | 118 |
+| 2;9 | 1,110 | 39 |
+| 3;0 | 1,447 | 34 |
+| 3;3 | 1,764 | 25 |
+| 3;6 | 2,005 | 17 |
+| 3;9 | 2,112 | 17 |
+| 4;0 | 2,475 | 14 |
+| 4;3 | 2,546 | 11 |
+
+This table needs careful reading. The left column is not her vocabulary size. It is the number of words she happened to say during bedtime stories that were recorded. It is a floor, and a low one. About a third of her word forms appear exactly once in two years, which means many more words she knows never came up at all. The right column falls for a mechanical reason as well. In any growing body of text, new words arrive more slowly as the total grows. Linguists call this Heaps' law, and it holds for adults too. So the falling rate does not show that her learning is slowing.
+
+The number worth keeping is the last one. At four, after two years and 100,000 words, she still produces a root word that has never been recorded before about once in every 90 words she speaks. That is about eight new words in a typical story.
+
+**How varied her words are.** A fairer measure takes the same amount of talk from each age and counts the different word forms in it. In any 3,000 words of her speech there were about 600 different forms before 2;6, and between 740 and 780 at every age since. Dad's figure is almost the same as hers at every age: about 630 early on, then 730 to 775.
+
+That is a surprising result. Inside these stories Dad does not use a wider range of words than a three-year-old does. Hayes and Ahrens (1988) found something related. Adults talking with children did not adjust their choice of words to the child's age in the way they adjust their grammar. Here the two speakers are also building the same story, so they are drawing on the same pool of things to name. (Section 3 used a different measure, taken over much shorter stretches of talk. On that one Dad pulls slightly ahead after she turns three. Both measures agree that the gap is small.)
+
+**How unusual her words are.** Weizman and Snow (2001) studied mothers talking with five-year-olds and found that about 99% of what the mothers said came from the 3,000 commonest words. The small remainder mattered a great deal. How densely a child heard sophisticated words predicted that child's vocabulary years later, better than the sheer amount of talk did.
+
+In this archive, rarer words make up about 5% of Izzy's words and about 4.5% of Dad's. Her share is at least as high as his at every age. That figure is not comparable with Weizman and Snow's, because the cut-off is different. But it points the same way as everything else in this section. These stories are dense with unusual words, and she contributes her full share. A bedtime story about potions, moles and dragonets needs words that breakfast does not.
+
+**Where her unusual words come from.** Izzy used 1,549 different rarer word forms. For each one, the transcripts show who said it first on a recording:
+
+| Who said it first on tape | Word forms | Share |
+|---|---|---|
+| Only Izzy ever says it | 553 | 36% |
+| Izzy said it before Dad did | 536 | 35% |
+| Dad said it first | 460 | 30% |
+
+So about 70% of her unusual words did not come from Dad in these stories. They came from the rest of her life: books, preschool, television, the doctor's office, Mama, her grandparents. At 2;7, eleven months before Dad says the word on any recording: [*"No short-sleeve shirt. That's uncomfortable. That makes me cold."*](#/story/Hattie_the_Mouse_and_the_Backyard_Cleanup?line=17) At 3;1: [*"That, those things would be mischievous."*](#/story/Disco_and_Thisco_The_Great_Bookcase_Mischief?line=49) At 3;6, playing doctor with a word Dad never says at all: [*"Need to look at her with otoscope and medicine and these"*](#/story/Doctor_Izzy_s_Busy_Hospital_Day?line=4). At 3;10: [*"I am considering that I do have shrew-like snacks."*](#/story/Prehistoric_Potion_Adventures?line=166)
+
+The bedtime story is where these words get used. It is mostly not where she first meets them.
+
+**The 30% that do come from Dad.** When Dad does say a word first, the gap before she uses it is long. The middle case is about three months. But for 95 of the 460 words she picks it up inside the same story, often on her very next turn. Carey and Bartlett (1978) named this "fast mapping". A child can attach a rough meaning to a new word after hearing it once. Carey also stressed that the meaning is filled in slowly afterwards.
+
+The archive shows both halves. At 3;3 Dad mentions being weightless, and six lines later Izzy asks: [*"Uncle Grisco, why are we weightless in space?"*](#/story/The_Solar_Expedition_of_Stars_and_Snories?line=91) At 3;10 Dad reads "discoloration" from a list of mermaid ailments, and she answers at once: [*"Discoloration is what Green Mergirl needs, 'cause her green has been mixed with brown and light green."*](#/story/The_Tale_of_the_Discolored_Mergirl_and_the_Magic_Bubble_Bath?line=96) She has the meaning right, a colour gone wrong. She has not yet worked out that it is the problem and not the cure. At 3;3 Dad offers to "embiggen" a character. One line later she has turned his made-up verb into a passive: [*"Seeker, do you mind getting embiggened?"*](#/story/The_Giant_Rescue_on_Volcano_Island?line=168)
+
+It runs the other way as well. At 4;0 Dad offers bathwater that is cool, warm or hot, and she supplies the word he was missing: [*"Lukewarm."*](#/story/The_Sparkly_Rock_That_Woke_Up?line=32)
+
+**Words only one of them says.** The words Dad uses often and Izzy never uses are mostly not hard nouns. They are small adverbs and connecting words: "perhaps" (47 times), "moment", "especially", "normally", "exactly", "somehow". Two feeling words are on the list as well: "nervous" and "calm". She knows what these mean. They belong to the narrator's voice, and she has not started using that voice herself.
+
+Her own list is concrete: "seesaw", "sleigh", "beluga", "wrench", "leopard", "headphones", "bouquet", "sleepover". But it also includes "original" and "interrupted". At 3;10: [*"Until the doorbell interrupted. Ding-dong."*](#/story/The_Tale_of_the_Discolored_Mergirl_and_the_Magic_Bubble_Bath?line=28)
+
+**What kinds of words are growing.** Some small groups of words were followed across the eight age bands. The figures are uses per 1,000 of her words.
+
+| Kind of word | At 2;6–2;9 | At 4;0–4;3 |
+|---|---|---|
+| Thinking and knowing (think, know, remember, guess, decide, mean…) | 5.6 | 13.0 |
+| Time (tomorrow, later, until, always, already…) | 6.3 | 9.5 |
+| Feelings (sad, scared, excited, grumpy…) | 1.2 | 0.8 |
+| Numbers and amounts | 21.5 | 17.2 |
+
+Words about minds more than doubled, which fits the mental-state findings in section 3. Feeling words stayed flat and scarce, at about one in a thousand. That fits the observation in section 5 that her feeling talk arrives as whole phrases and not as single words. It also fits Dad's "nervous" and "calm" being his alone.
+
+**Long words.** The first words of eleven letters or more appear in clusters: "thermometer", "screwdriver", "decorations" and "imagination" at 2;6 to 2;7; "ingredients" and "combinations" at 2;11; "mischievous" and "instructions" at 3;1 to 3;2; "investigate" at 3;4; "electricity" at 3;6; "information" and "conversation" at 3;8 to 3;9; "competition" and "experiments" at 3;11; "unfortunately", "headquarters" and "teleportation" from 4;0. The early ones are names of things. The later ones are abstract.
+
+**Building words.** By four she is not only collecting words. She is taking them apart. Eve Clark's work predicts that children coin with the most regular patterns first, and the archive shows three of them in steady use.
+
+*The un- prefix.* It starts on a word learned whole ("uncomfortable", 2;7) and then becomes a tool: "unload" at 3;1, "unwrap" at 3;4, "unscrew" at 3;6, "unfreeze" at 3;8, "unsafe" at 4;2.
+
+*The -y ending for making adjectives.* "Stripey" (2;10), "crawly" and "yellowy" (3;1 to 3;2), "spinny" and "balloony" (3;6), "painty" and "floaty" (3;10).
+
+*Turning nouns into verbs.* At 2;6 a dinosaur was [*"Velociraptorning."*](#/story/Oscar_Mouse_and_the_Musical_Wolf_Cub?line=24) At 3;1 a list of holiday activities includes "exampling". At 4;0 one of her superpowers is [*"crystallating powers"*](#/story/The_Super_Mouse_Crew_and_the_Wizard_s_Lost_Hat?line=109). A week later she works backwards from "coronation" to the verb that ought to exist, and finds that it really does: [*"to coronate and, like, to do some coronating"*](#/story/The_Grand_Coronation_and_Wedding_at_the_Darkness_Party?line=102).
+
+At 4;3 she uses two prefixes on one root within four lines of dialogue, as a problem and its solution: [*"But Seeker needs those, and you disorganized them."*](#/story/Snurbert_and_the_Accidental_Sandstorm?line=22) and then [*"Oh, just by, um, reorganizing them."*](#/story/Snurbert_and_the_Accidental_Sandstorm?line=24) Neither word is ever said by Dad.
+
+**Invented words.** About 300 of her word forms are in no dictionary. Some are errors of the useful kind already described. Most are names and spell-words, and they come in rhyming families that follow rules: the mole names ending in -isco, the potion words ending in -iska, the later run ending in -ime. This is vocabulary in a real sense. She is practising what makes a possible word, which is a different skill from knowing actual ones.
+
+She also defines her inventions when asked. At 4;0, challenged on a phrase: [*"You know what that word, it, it means out of my headquarters."*](#/story/The_Great_Bee_Escape_From_Sprinkle_Honey_to_the_Mariana_Trench?line=56) The definition is wrong and the habit is right. She expects every word to have a meaning that can be stated, and she is prepared to state it.
+
+**What to take from this.** Three things stand out. Most of her unusual words come from outside the stories, so the stories work as a place to use words more than as a place to learn them. Dad does not out-word her within the stories. What he has that she lacks is the narrator's small vocabulary of "perhaps" and "somehow". And the clearest growth is not in how many words she has but in what she does to them. She takes them apart, rebuilds them and defines them.
+
+One practical suggestion follows. When a rarer word comes up, use it again a few minutes later and again the next night. Fast mapping gets a word in the door. Repetition in new sentences is what the research says makes it stay.
+
+---
+
+### 5. WHAT ELSE THE ARCHIVE SHOWS
 
 **The child is the realist.** The usual picture has the imaginative child and the sensible adult. The transcripts show the reverse, and so does the research. Weisberg and colleagues (2013) found that preschoolers asked to continue a story choose realistic events over fantastical ones. Shtulman and Carey (2007) found that young children judge merely unlikely things to be impossible. In the archive Dad proposes the moon, the robots and the magic. Izzy proposes snacks, stairs, galoshes and bedtime, and vetoes: [*"Birds don't wear hats."*](#/story/Tigger_s_Quest_for_the_Wizard_s_Magic_Wand?line=84) [*"Gluten-free broccoli doesn't talk."*](#/story/The_Tale_of_the_Talking_Gluten-Free_Broccoli?line=38) Her world-building runs on ordinary logistics, such as who lives where, what they ate, and whether they packed provisions. By four she has accepted the magic, but only once it had rules. That fits Weisberg and Gopnik's argument that pretending is practice in reasoning from a false premise by strict laws.
 
@@ -300,8 +387,8 @@ The archive is also a record of a relationship. The numbers show two people adju
 
 ---
 
-**A note on sources and method.** *Transcripts.* All 223 were read in full. Three recordings are not father-and-daughter stories, or are mislabelled in large part. They are in the totals and the age table but were left out of the question, formula and within-story counts. A few passages where another family member is labelled as a speaker were avoided. Quotations are exact and were machine-checked against single transcript lines. An ellipsis is never used inside a quotation to join separate lines. Counts come from pattern-matching and are approximate. "First heard" means first recorded, not first said. "Who named a character first" means who said the name first on a recording.
+**A note on sources and method.** *Transcripts.* All 223 were read in full. Three recordings are not father-and-daughter stories, or are mislabelled in large part. They are in the totals and the age table but were left out of the question, formula and within-story counts. A few passages where another family member is labelled as a speaker were avoided. Quotations are exact and were machine-checked against single transcript lines. An ellipsis is never used inside a quotation to join separate lines. Counts come from pattern-matching and are approximate. "First heard" means first recorded, not first said. "Who named a character first" means who said the name first on a recording. Root words in section 4 were found by stripping common endings automatically, which is rough, and by checking each word against general English frequency tables.
 
 *Research.* Most scholarly publishers could not be reached while this was written. Only Aristotle's *Poetics* and Shedlock's *The Art of the Story-Teller* were read in full text, and direct quotations from the literature are limited to those two, to Parry's definition of the formula and to Baker's rule, both confirmed from reference pages. Every other source was confirmed only from abstracts, search excerpts or reference pages, or is cited from general knowledge of the field, and is paraphrased for that reason. Two items in particular should be checked against the originals before being relied on: the exact wording of Silvey and MacKeith's criteria, and the proportion of shared paracosms in Taylor and colleagues (2020).
 
-**Sources.** *Paracosm:* Silvey & MacKeith (1988), in Morrison (ed.), *Organizing Early Experience*; MacKeith (1983), *Imagination, Cognition and Personality*; Cohen & MacKeith (1991), *The Development of Imagination*; Root-Bernstein & Root-Bernstein (2006), *Creativity Research Journal*; Root-Bernstein (2014), *Inventing Imaginary Worlds*; Taylor, Mottweiler, Aguiar, Naylor & Levernier (2020), *Child Development*; Vygotsky (1933/1967); Sawyer (1997), *Pretend Play as Improvisation*. *Craft:* Aristotle, *Poetics* (trans. Butcher); Johnstone (1979), *Impro*, and (1999), *Impro for Storytellers*; Spolin (1963), *Improvisation for the Theater*; Halpern, Close & Johnson (1994), *Truth in Comedy*; Forster (1927), *Aspects of the Novel*; Adams (2007), *How to Improvise a Full-Length Play*; Le Guin (1998), *Steering the Craft*; Shedlock (1915), *The Art of the Story-Teller*; Lord (1960), *The Singer of Tales*; Olrik (1909), "Epic Laws of Folk Narrative"; Baker (2004), *Dogs in the Vineyard*; Baker & Baker (2010), *Apocalypse World*; Reese, Haden & Fivush (1993), *Cognitive Development*; McCabe & Peterson (1991), in *Developing Narrative Structure*; Peterson, Jesso & McCabe (1999), *Journal of Child Language*; Rowe, Leech & Cabrera (2017), *Cognitive Science*. *Language:* Brown (1973), *A First Language*; Marcus et al. (1992), *Monographs of the SRCD*; Klima & Bellugi (1966); Bloom, Lahey, Hood, Lifter & Fiess (1980), *Journal of Child Language*; Bartsch & Wellman (1995), *Children Talk About the Mind*; Shatz, Wellman & Silber (1983), *Cognition*; Wellman, Cross & Watson (2001), *Child Development*; Applebee (1978), *The Child's Concept of Story*; Peterson & McCabe (1983), *Developmental Psycholinguistics*; Sutton-Smith (1981), *The Folkstories of Children*; Ely & McCabe (1993), *Journal of Child Language*; Clark (1993), *The Lexicon in Acquisition*; Clark & Andersen (1979); Bryant, Bradley, Maclean & Crossland (1989), *Journal of Child Language*; Gleason (1975); Rowe (2012), *Child Development*; Romeo et al. (2018), *Psychological Science*. *Other:* Weisberg, Sobel, Goodstein & Bloom (2013), *Journal of Cognition and Culture*; Shtulman & Carey (2007), *Child Development*; Weisberg & Gopnik (2013), *Cognitive Science*; Volling (2012), *Psychological Bulletin*; Dundes (1991), *Journal of American Folklore*; Bretherton, Ridgeway & Cassidy (1990); Riedl, Jensen, Call & Tomasello (2015), *Current Biology*; Bateson (1955); Giffin (1984); Peterson, Warren & Short (2011), *Child Development*; Nelson & Fivush (2004), *Psychological Review*; Lillard et al. (2013), *Psychological Bulletin*; Hale, Berger, LeBourgeois & Brooks-Gunn (2011), *Journal of Family Psychology*.
+**Sources.** *Paracosm:* Silvey & MacKeith (1988), in Morrison (ed.), *Organizing Early Experience*; MacKeith (1983), *Imagination, Cognition and Personality*; Cohen & MacKeith (1991), *The Development of Imagination*; Root-Bernstein & Root-Bernstein (2006), *Creativity Research Journal*; Root-Bernstein (2014), *Inventing Imaginary Worlds*; Taylor, Mottweiler, Aguiar, Naylor & Levernier (2020), *Child Development*; Vygotsky (1933/1967); Sawyer (1997), *Pretend Play as Improvisation*. *Craft:* Aristotle, *Poetics* (trans. Butcher); Johnstone (1979), *Impro*, and (1999), *Impro for Storytellers*; Spolin (1963), *Improvisation for the Theater*; Halpern, Close & Johnson (1994), *Truth in Comedy*; Forster (1927), *Aspects of the Novel*; Adams (2007), *How to Improvise a Full-Length Play*; Le Guin (1998), *Steering the Craft*; Shedlock (1915), *The Art of the Story-Teller*; Lord (1960), *The Singer of Tales*; Olrik (1909), "Epic Laws of Folk Narrative"; Baker (2004), *Dogs in the Vineyard*; Baker & Baker (2010), *Apocalypse World*; Reese, Haden & Fivush (1993), *Cognitive Development*; McCabe & Peterson (1991), in *Developing Narrative Structure*; Peterson, Jesso & McCabe (1999), *Journal of Child Language*; Rowe, Leech & Cabrera (2017), *Cognitive Science*. *Language:* Brown (1973), *A First Language*; Marcus et al. (1992), *Monographs of the SRCD*; Klima & Bellugi (1966); Bloom, Lahey, Hood, Lifter & Fiess (1980), *Journal of Child Language*; Bartsch & Wellman (1995), *Children Talk About the Mind*; Shatz, Wellman & Silber (1983), *Cognition*; Wellman, Cross & Watson (2001), *Child Development*; Applebee (1978), *The Child's Concept of Story*; Peterson & McCabe (1983), *Developmental Psycholinguistics*; Sutton-Smith (1981), *The Folkstories of Children*; Ely & McCabe (1993), *Journal of Child Language*; Clark (1993), *The Lexicon in Acquisition*; Clark & Andersen (1979); Bryant, Bradley, Maclean & Crossland (1989), *Journal of Child Language*; Gleason (1975); Rowe (2012), *Child Development*; Romeo et al. (2018), *Psychological Science*. *Vocabulary:* Weizman & Snow (2001), *Developmental Psychology*; Hayes & Ahrens (1988), *Journal of Child Language*; Carey & Bartlett (1978), *Papers and Reports on Child Language Development*; Clark (1993); word frequencies from the `wordfreq` library (Speer). *Other:* Weisberg, Sobel, Goodstein & Bloom (2013), *Journal of Cognition and Culture*; Shtulman & Carey (2007), *Child Development*; Weisberg & Gopnik (2013), *Cognitive Science*; Volling (2012), *Psychological Bulletin*; Dundes (1991), *Journal of American Folklore*; Bretherton, Ridgeway & Cassidy (1990); Riedl, Jensen, Call & Tomasello (2015), *Current Biology*; Bateson (1955); Giffin (1984); Peterson, Warren & Short (2011), *Child Development*; Nelson & Fivush (2004), *Psychological Review*; Lillard et al. (2013), *Psychological Bulletin*; Hale, Berger, LeBourgeois & Brooks-Gunn (2011), *Journal of Family Psychology*.
