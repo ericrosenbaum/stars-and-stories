@@ -17,6 +17,20 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { motion } from 'motion/react';
 import { StoryIndexItem, CanonicalEntity } from '../data';
+import EssayChart, { EssayChartSpec } from './EssayChart';
+
+// A fenced ```chart block in the essay holds a JSON chart spec.
+function EssayPre({ children, ...rest }: any) {
+  const code = React.Children.toArray(children)[0] as any;
+  if (code?.props?.className === 'language-chart') {
+    try {
+      return <EssayChart spec={JSON.parse(String(code.props.children)) as EssayChartSpec} />;
+    } catch {
+      return null;
+    }
+  }
+  return <pre {...rest}>{children}</pre>;
+}
 
 export default function StoryAnalysis({
   stories: rawStories,
@@ -282,7 +296,7 @@ export default function StoryAnalysis({
         {worldDna ? (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="prose prose-brand dark:prose-invert max-w-none">
             <div className="text-lg leading-relaxed text-foreground/90 font-serif markdown-body">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{worldDna}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ pre: EssayPre }}>{worldDna}</ReactMarkdown>
             </div>
           </motion.div>
         ) : (

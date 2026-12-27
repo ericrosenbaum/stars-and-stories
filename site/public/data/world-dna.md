@@ -265,9 +265,13 @@ By Rowe's account, improvised stories about absent, imaginary things are the kin
 
 Section 3 was about grammar. This one is about vocabulary: how many different words Izzy uses, how unusual they are, where they came from and what she does with them.
 
-**How the counting was done.** Each speaker's words were counted two ways. A *word form* is any distinct spelling, so "mouse", "mice" and "mouse's" are three. A *root word* collapses those into one, and here it also leaves out character and place names and anything not found in a large English word list. How common a word is was taken from published frequency tables for general English. A "rarer word" below means one that turns up fewer than about ten times in a million words of ordinary English. "Galoshes", "lantern" and "hypothesis" are rarer words by this measure. "Flower" and "kitchen" are not.
+**How the counting was done.** Each speaker's words were counted two ways. A *word form* is any distinct spelling, so "mouse", "mice" and "mouse's" are three. A *root word* collapses those into one, and here it also leaves out character and place names and anything not found in a large English word list. How common a word is comes from published frequency tables for general English. A "rarer word" below means one that turns up fewer than about ten times in a million words of ordinary English. "Galoshes", "lantern" and "hypothesis" are rarer words by this measure. "Flower" and "kitchen" are not.
 
 **How many words.** Across the archive Izzy says about 102,600 words, made up of 4,687 different word forms. That comes to about 2,550 root words. Dad says about 215,800 words and about 3,350 root words. They share about 2,020 of those roots. About 520 are hers alone, and about 1,330 are his alone.
+
+```chart
+{"type": "line", "title": "Root words Izzy has used on the recordings so far", "subtitle": "Running total of different root words, by age at recording", "x": "age", "xLabel": "Age", "ticks": ["2;0", "2;6", "3;0", "3;6", "4;0"], "series": [{"key": "roots", "name": "Root words so far", "color": "izzy"}], "data": [{"age": "2;0", "roots": 32}, {"age": "2;1", "roots": 37}, {"age": "2;2", "roots": 37}, {"age": "2;3", "roots": 37}, {"age": "2;4", "roots": 347}, {"age": "2;5", "roots": 409}, {"age": "2;6", "roots": 770}, {"age": "2;7", "roots": 1094}, {"age": "2;8", "roots": 1107}, {"age": "2;9", "roots": 1110}, {"age": "2;10", "roots": 1124}, {"age": "2;11", "roots": 1267}, {"age": "3;0", "roots": 1447}, {"age": "3;1", "roots": 1593}, {"age": "3;2", "roots": 1673}, {"age": "3;3", "roots": 1764}, {"age": "3;4", "roots": 1824}, {"age": "3;5", "roots": 1882}, {"age": "3;6", "roots": 2005}, {"age": "3;7", "roots": 2047}, {"age": "3;8", "roots": 2079}, {"age": "3;9", "roots": 2112}, {"age": "3;10", "roots": 2264}, {"age": "3;11", "roots": 2402}, {"age": "4;0", "roots": 2475}, {"age": "4;1", "roots": 2498}, {"age": "4;2", "roots": 2534}, {"age": "4;3", "roots": 2546}], "note": "No recordings at 2;2 or 2;3."}
+```
 
 | By age | Root words she had used on tape so far | New root words per 1,000 words she spoke in the months before |
 |---|---|---|
@@ -286,19 +290,25 @@ The number worth keeping is the last one. At four, after two years and 100,000 w
 
 **How varied her words are.** A fairer measure takes the same amount of talk from each age and counts the different word forms in it. In any 3,000 words of her speech there were about 600 different forms before 2;6, and between 740 and 780 at every age since. Dad's figure is almost the same as hers at every age: about 630 early on, then 730 to 775.
 
+```chart
+{"type": "line", "title": "Variety of words in equal-sized samples", "subtitle": "Different word forms in a 3,000-word sample of each speaker's talk", "x": "age", "xLabel": "Age", "yMin": 500, "series": [{"key": "izzy", "name": "Izzy", "color": "izzy"}, {"key": "dad", "name": "Dad", "color": "dad"}], "data": [{"age": "2;0–2;6", "izzy": 603, "dad": 628}, {"age": "2;6–2;9", "izzy": 741, "dad": 735}, {"age": "2;9–3;0", "izzy": 705, "dad": 746}, {"age": "3;0–3;3", "izzy": 783, "dad": 771}, {"age": "3;3–3;6", "izzy": 769, "dad": 775}, {"age": "3;6–3;9", "izzy": 751, "dad": 729}, {"age": "3;9–4;0", "izzy": 765, "dad": 774}, {"age": "4;0–4;3", "izzy": 757, "dad": 751}], "note": "The vertical scale does not start at zero."}
+```
+
 That is a surprising result. Inside these stories Dad does not use a wider range of words than a three-year-old does. Hayes and Ahrens (1988) found something related. Adults talking with children did not adjust their choice of words to the child's age in the way they adjust their grammar. Here the two speakers are also building the same story, so they are drawing on the same pool of things to name. (Section 3 used a different measure, taken over much shorter stretches of talk. On that one Dad pulls slightly ahead after she turns three. Both measures agree that the gap is small.)
 
 **How unusual her words are.** Weizman and Snow (2001) studied mothers talking with five-year-olds and found that about 99% of what the mothers said came from the 3,000 commonest words. The small remainder mattered a great deal. How densely a child heard sophisticated words predicted that child's vocabulary years later, better than the sheer amount of talk did.
 
 In this archive, rarer words make up about 5% of Izzy's words and about 4.5% of Dad's. Her share is at least as high as his at every age. That figure is not comparable with Weizman and Snow's, because the cut-off is different. But it points the same way as everything else in this section. These stories are dense with unusual words, and she contributes her full share. A bedtime story about potions, moles and dragonets needs words that breakfast does not.
 
+```chart
+{"type": "line", "title": "How much of each speaker's talk is rarer words", "subtitle": "Share of words that are rarer than about 10 per million in general English", "x": "age", "xLabel": "Age", "unit": "%", "series": [{"key": "izzy", "name": "Izzy", "color": "izzy"}, {"key": "dad", "name": "Dad", "color": "dad"}], "data": [{"age": "2;0–2;6", "izzy": 4.1, "dad": 3.6}, {"age": "2;6–2;9", "izzy": 5.2, "dad": 4.4}, {"age": "2;9–3;0", "izzy": 7.3, "dad": 5.6}, {"age": "3;0–3;3", "izzy": 5.4, "dad": 4.4}, {"age": "3;3–3;6", "izzy": 4.9, "dad": 4.3}, {"age": "3;6–3;9", "izzy": 6.1, "dad": 4.9}, {"age": "3;9–4;0", "izzy": 5.0, "dad": 5.0}, {"age": "4;0–4;3", "izzy": 5.1, "dad": 4.9}], "note": "The 2;9–3;0 band is the smallest sample, about 4,700 of her words."}
+```
+
 **Where her unusual words come from.** Izzy used 1,549 different rarer word forms. For each one, the transcripts show who said it first on a recording:
 
-| Who said it first on tape | Word forms | Share |
-|---|---|---|
-| Only Izzy ever says it | 553 | 36% |
-| Izzy said it before Dad did | 536 | 35% |
-| Dad said it first | 460 | 30% |
+```chart
+{"type": "bar", "title": "Who said each of Izzy's rarer words first", "subtitle": "Her 1,549 rarer word forms, by first speaker on the recordings", "x": "who", "series": [{"key": "n", "name": "Word forms", "color": "izzy"}], "data": [{"who": "Only Izzy ever says it", "n": 553}, {"who": "Izzy before Dad", "n": 536}, {"who": "Dad first", "n": 460}]}
+```
 
 So about 70% of her unusual words did not come from Dad in these stories. They came from the rest of her life: books, preschool, television, the doctor's office, Mama, her grandparents. At 2;7, eleven months before Dad says the word on any recording: [*"No short-sleeve shirt. That's uncomfortable. That makes me cold."*](#/story/Hattie_the_Mouse_and_the_Backyard_Cleanup?line=17) At 3;1: [*"That, those things would be mischievous."*](#/story/Disco_and_Thisco_The_Great_Bookcase_Mischief?line=49) At 3;6, playing doctor with a word Dad never says at all: [*"Need to look at her with otoscope and medicine and these"*](#/story/Doctor_Izzy_s_Busy_Hospital_Day?line=4). At 3;10: [*"I am considering that I do have shrew-like snacks."*](#/story/Prehistoric_Potion_Adventures?line=166)
 
@@ -315,6 +325,10 @@ It runs the other way as well. At 4;0 Dad offers bathwater that is cool, warm or
 Her own list is concrete: "seesaw", "sleigh", "beluga", "wrench", "leopard", "headphones", "bouquet", "sleepover". But it also includes "original" and "interrupted". At 3;10: [*"Until the doorbell interrupted. Ding-dong."*](#/story/The_Tale_of_the_Discolored_Mergirl_and_the_Magic_Bubble_Bath?line=28)
 
 **What kinds of words are growing.** Some small groups of words were followed across the eight age bands. The figures are uses per 1,000 of her words.
+
+```chart
+{"type": "line", "title": "Three kinds of word in Izzy's talk", "subtitle": "Uses per 1,000 of her words", "x": "age", "xLabel": "Age", "series": [{"key": "mind", "name": "Thinking and knowing", "color": "1"}, {"key": "time", "name": "Time", "color": "2"}, {"key": "feel", "name": "Feelings", "color": "3"}], "data": [{"age": "2;0–2;6", "mind": 6.9, "time": 3.4, "feel": 1.1}, {"age": "2;6–2;9", "mind": 5.6, "time": 6.3, "feel": 1.2}, {"age": "2;9–3;0", "mind": 9.1, "time": 3.2, "feel": 0.8}, {"age": "3;0–3;3", "mind": 8.6, "time": 6.3, "feel": 0.4}, {"age": "3;3–3;6", "mind": 6.5, "time": 6.4, "feel": 0.9}, {"age": "3;6–3;9", "mind": 8.5, "time": 5.9, "feel": 0.6}, {"age": "3;9–4;0", "mind": 11.1, "time": 6.5, "feel": 0.7}, {"age": "4;0–4;3", "mind": 13.0, "time": 9.5, "feel": 0.8}]}
+```
 
 | Kind of word | At 2;6–2;9 | At 4;0–4;3 |
 |---|---|---|

@@ -362,6 +362,10 @@ Each transcript quotation in the essay links to its line on the story page:
 to that line and highlights it. Re-transcribing a story can shift its line
 numbers, so re-check the essay's links to that story afterwards.
 
+Charts in the essay are fenced `chart` code blocks holding a JSON spec (type
+`line` or `bar`, title, series, data), drawn by `site/src/components/EssayChart.tsx`.
+The numbers are written into the markdown by hand; nothing recomputes them.
+
 ## Deploying
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds `site/`
