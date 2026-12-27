@@ -1,47 +1,307 @@
-Between September 2024 and July 2026 — from age two years and one month to three years and ten — Izzy and her dad recorded 193 improvised bedtime stories: roughly 219,000 words of trains, mice, moles, potions, and puking cats, told in the dark under a star projector. That happens to be the exact window in which developmental science says a storyteller is born. So we read every word of every transcript, counted everything countable, and took seven questions from the researchers who study how children learn to tell stories. Here is what the universe said back.
+This is the second long look at the archive, and it asks harder questions than the first. It covers **223 recordings and about 328,000 words**, made between September 2024 and December 2026, while Izzy went from just two years old to four and a quarter. Ages are written the way child-language researchers write them: 2;7 means two years and seven months.
+
+Every transcript was read in full for this essay, and every quotation below was checked by machine against the transcript it comes from. The counts were made with simple scripts over the same transcripts. The research literature is a different matter: see the note on sources at the end for how far each reference could be checked.
+
+The short version of the four answers:
+
+- **Paracosm.** Not by the strict definition. By a broader one, yes, and it is a shared one. It is really two worlds stacked together: Dad's fantasy apparatus and Izzy's neighbourhood. Her share of the ownership has grown every year.
+- **Craft.** Dad's best habit is turning Izzy's objections into plot. His worst is the quiz question. Izzy's best habit is the odd, exact detail. Her worst is solving every problem the moment it appears.
+- **Language.** Her grammar follows the textbook order closely, with a few places where the story genre pulled things forward.
+- **Everything else.** The child is the realist and the adult is the fantasist. The stories run on formulas for the same reason oral epics do. And the two tellers have been quietly trading jobs.
 
 ---
 
-### 1. WHO'S DRIVING THIS STORY?
+### 1. IS THIS A PARACOSM?
 
-Ever since psychologists Wood, Bruner, and Ross coined the term **scaffolding** in 1976, the definition has come to include the dismantling: support only counts as scaffolding if it fades and hands responsibility over as competence grows. The corpus is a time-lapse film of exactly that. At 2;1, Dad asks every question and Izzy fills the slots ("*It was driving to Monica.*" — "To Monica? Who's that?" — "*No... Nana's house.*"). By 2;7 she has invented her signature power move, deployed across eighteen separate stories: "*Keep telling the story and then you'll find out*" — a way to hold the steering wheel without having to know the road. At 3;7 the handover is total, and hilarious: "*Once upon a time. Now repeat.*" She dictates; Dad recites. By 3;9 she can even explain the casting: "*Actually, I think you are the one because you're very good at Seeker and I'm not very good because I have a life of stuff you know.*" And here's the twist the research predicts (Haden, Haine & Fivush, 1997: parents' narrative structuring *increases* across the preschool years): Dad never stops scaffolding — his support just moves up a level, from finishing her sentences to maintaining the potion closet, the going-home potions, and the physics of an entire cosmos.
+**What the word means.** "Paracosm" comes from the work of Robert Silvey and Stephen MacKeith in the 1980s. They collected accounts of 64 childhood imaginary worlds from 57 people, nearly all adults remembering. As reported in later summaries, a world counted if the child knew it was imaginary, stayed interested in it over a long time, cared that it stayed consistent, and cared about it deeply. MacKeith described such a world as spontaneous, private, maintained and elaborated. The typical starting age in their sample was about nine. The famous cases are the Brontë children's Glass Town and Angria, and C. S. Lewis's Boxen.
+
+Later researchers loosened the idea. Michele Root-Bernstein calls the behaviour "worldplay" and defines it as the repeated evocation of an imaginary place. She grades cases from strict to relaxed, and notes that some worlds were shared with one or two close companions. Marjorie Taylor and colleagues (2020) interviewed children aged 8 to 12 and found that about 17% had a paracosm. A search excerpt of that paper reports that a large minority of those children described the world as a social activity. No study we could find looks at children under eight using the children's own words, at a world co-authored with an adult, or at serial bedtime stories. So this archive is being measured against a definition built for older, solitary children. That matters for every verdict below.
+
+**The case for.** Four of the classic markers are plainly here.
+
+*She asks for the world by name, and guards it.* At 2;5: *"No, no. We are going to do the same story about Mistress Mouse."* At 2;7: *"But I don't like a story about Oscar the Robot, I like stories about Hattie."* At 2;10: *"Always about Hattie. Always about Hattie, always."*
+
+*It lasts.* The same cast has been in use for 27 months. Of 684 named characters, 141 appear in more than one story and 29 appear in ten or more. The average story at 2;0–2;6 contained 1.4 returning characters. At four it contains 6.4, and 94% of stories have at least one.
+
+*Consistency matters to her, and she enforces it.* At 2;6: *"No, it doesn't fly. It drives."* At 2;11: *"No, not blue fur. Orange fur."* At 3;2: *"They're going to Mars, not the sun."* By 3;7 she can state the rules of the magic as a definition: *"A potion is something you drink, and once you say a rhyme three times, then you'll appear in, in a world."* At 3;9 she adds the closing line of someone who owns a rulebook: *"Potions are something you drink, and you say a rhyme, and then they teleport you somewhere. That's how they work."* She audits Dad's performance against it (*"That was only one time."*) and rules on who is allowed to do what: *"Silver can't make potions."*
+
+*She remembers it better than Dad does.* Dad regularly forgets names and asks her. At 3;10 she turns this into a test: *"Yeah. But do you even remember Tot?"* and, when he says he does, *"Well, I doubt it ."* At 3;11: *"The Singing Club of Dragonets. Remember that, Stars and Stories?"*
+
+Two more things count in favour. She systematizes: street addresses (*"Which Hattie lives on Cornell Street."* at 2;9), routes, lists of planets, potion shelves sorted by colour, a naming rule for the mole family. And she has invented scraps of language with glosses, which Silvey and MacKeith treated as a hallmark. At 2;11 she explained that a word in her own invented language meant "I love you". At 4;1: *"Blemus"* *"means uh-oh in superhero language"*.
+
+The world also leaks out of bedtime. At 3;0 she described the stories as creatures: *"I trapped the stories."* *"And I put a big lid on it, and I shut it with some glue and honey."* The transcripts mention a card she made for a dragon, a dream about a story, real "potions" mixed in the daytime, a Lego castle with potion shelves and a toy Potion Factory. At 3;11 she tells Dad there is a part he is not in on: *"Yeah, but you don't know about, so I'm not gonna tell you about it."* A private corner, held back from a co-author, is the closest thing here to the classic picture.
+
+She also passes the first test easily. She knows it is pretend, and she checks the border. At 3;10: *"It's a real-life party."* At 4;1: *"Daddy, are you still being Daddy?"* At 4;2: *"I'm just the normal Isabella."*
+
+**The case against.** There are five serious objections.
+
+*It was not spontaneous.* The fantasy furniture is Dad's. The transcripts show him introducing the wizard and castle, the rule that magic works by rhyme, Hattie the Mouse, Seeker, the potions, the planes, Dimitar and the dragonets. A simple count says Izzy first spoke the names of 61 of the 86 characters who appear in three or more stories. But the five biggest characters in the archive (Isabella, Seeker, Hattie, Disco, Dimitar) were all first named by Dad. Places split evenly, and Dad brings old places back more often than she does (119 times to 79).
+
+*Part of it is an adult's world.* Dad says so on tape. At 3;11 he tells her: *"we play a game called Dungeons and Dragons. We are gonna start soon a new adventure all about dragonets, and I thought it might be fun to have you help come up with ideas for it."* At 4;2, speaking as a character, he describes a book full of people from his own game world *"just like in the stories I tell to my kids."* Seeker and several others are visitors from that world. One story at 3;2 is openly a planning session for the grown-ups' game. Izzy seems to know whose character Seeker is. At 3;8 she hands him back: *"Well, I think you are good at seeker."*
+
+*It is not private.* It is recorded, performed to stuffed animals, overheard by Mama and published. The strict definition has the child as sole proprietor.
+
+*She is too young, and the canon is too loose.* Of the 684 characters, 543 appear exactly once. Names, genders and geography drift. Dad re-supplies names she has lost. At 2;7 she sometimes declines authorship altogether: *"Dad, could you please tell the story for me? I don't have any stories about Hattie."*
+
+*Much of the cast is borrowed.* Mickey and Minnie, Pooh, Sesame Street and the Muppets, Daniel Tiger, picture-book mice, chapter-book heroines, her own stuffed animals and the family cats all walk in. Silvey and MacKeith did include worlds built from toys and family groups, so this is a weaker objection than it looks. But a good share of the population was not invented here.
+
+**The reading that fits best: two worlds, one bedtime.** The archive holds two layers with different authors.
+
+The first is the fantasy layer: wizard, castle, planes, potions, dragonets, rifts. It is Dad's by origin, and some of it is on loan from his own adult paracosm. (An adult who maintains an elaborate shared imaginary world with friends for years is doing the thing the paracosm literature describes. It is just called a D&D campaign.)
+
+The second is the domestic layer: streets and addresses, shops, a bakery, a hospital, cat schools, mothers and babies, snacks, beds, safety rules. It is Izzy's. At two she was the one keeping the fantasy out. At 2;6, when the story proposed a moon trip: *"She doesn't blast off to the moon. She drives in her tow truck."* When a story at 3;2 stayed too abstract for her, she said what her medium was: *"It can be real or in the dollhouse. It has to be in the dollhouse, not just talking about it."*
+
+What has changed over two years is who runs the joint world. She began as a guest with veto power. She became its archivist, then its rules lawyer. By 3;10 she was assigning the parts: *"You're, you're only, like, the Stars and Stories creatures."* and *"But you don't know how to be mermy, so I'm gonna be mermy."*
+
+| Marker | Verdict | Evidence |
+|---|---|---|
+| Knows it is pretend | Yes | Frame checks from 3;3 on |
+| Sustained over time | Yes | 27 months, one continuing cast |
+| Consistency matters to the child | Yes, increasingly | Corrections from 2;6; stated rules from 3;7 |
+| Matters to the child | Yes | Requests, daytime play, a dream, a kept secret |
+| Systematized (maps, lists, language) | Partly | Addresses, lists, word glosses; the documents are adult-made |
+| Spontaneous, child-originated | No | Fantasy layer introduced by Dad |
+| Private | No | Recorded, shared, published |
+| Typical age | No | Started at 2; the literature starts at about 8 |
+
+**Verdict.** By Silvey and MacKeith's strict definition this is not a child's paracosm. By Root-Bernstein's graded one it qualifies as shared worldplay, and it is honest to call it a *family* paracosm with a child whose stake keeps rising. Developmental psychology has older names for what is happening. Vygotsky described children doing with help what they will later do alone. Keith Sawyer called pretend play "collaborative emergence", a result no single player controls. Literature has a name for it too. *Alice*, *The Wind in the Willows* and Tolkien's *Roverandom* all began as serials an adult told to a particular child.
+
+The question worth watching is whether a world of her own splits off. The classic age for that is eight or nine, and the kept secret at 3;11 is the first sign of one.
 
 ---
 
-### 2. THE LADDER OF ONCE-UPON-A-TIME
+### 2. TWO STORYTELLERS
 
-Arthur Applebee mapped how children climb from "heaps" of unrelated events to true plotted narratives. Izzy climbs the whole ladder on tape. At 2;4 she discovers the load-bearing beam of all fiction: "*The problem was his bookcase was broken and it had a hole in it.*" At 2;6 she litigates story grammar itself: "*No, that's not the beginning! The beginning is she said 'Hmm, I'm going to build a tall tower.'*" And at exactly 3;0 — the very week of her birthday — "once upon a time" enters her own mouth for the first time, and out comes a complete, self-contained story: "*Once upon a time there was a mouse named Mickey. He was away from her house. She had a big adventure so she didn't have to worry. The end.*" Beginning, middle, emotional stakes, resolution — twenty-six words. The numbers climb with her: her average turn more than doubles across the corpus (about five words at two, thirteen at three and a half), and by 3;10 she deploys the professional's flourish: "*There was only one little problem.*"
+**What the experts say.** Five traditions were read for this section: improvised theatre (Keith Johnstone, Viola Spolin, Del Close), writing craft (Aristotle, E. M. Forster, the "story spine" of Kenn Adams), oral storytelling (Marie Shedlock, Albert Lord), tabletop game-mastering (Vincent Baker), and research on how adults and small children tell stories together (Robyn Fivush, Elaine Reese, Carole Peterson and Allyssa McCabe, Meredith Rowe). They agree on more than one would expect:
+
+1. **Accept and build.** Johnstone calls anything a partner contributes an *offer*. You can accept it or block it, and stories grow from acceptance. Baker's version for game-masters is "Roll dice or say yes."
+2. **Set up a normal world, then tilt it.** The story spine runs "Once upon a time… Every day… But one day…"
+3. **Link events by cause.** Aristotle called plots whose episodes follow "without probable or necessary sequence" the worst kind. Forster's version is the difference between "and then?" and "why?".
+4. **Bring things back.** Johnstone compares the improviser to someone walking backwards who gives the story shape by reusing what was left behind.
+5. **Let somebody want something and have trouble getting it.**
+6. **Don't explain.** Shedlock, writing in 1915, called over-explanation "fatal to the artistic success of any story". She compared a tacked-on moral to tying a flower onto a stalk.
+7. **Be a fan of the other player.** This is Baker's phrase for game-masters. The child-development version is the "elaborative" adult, who asks open questions, follows the child's topic and builds on the answer. In the one randomized trial in this literature (Peterson, Jesso and McCabe, 1999), preschoolers whose mothers were coached this way told better stories a year later.
+8. **End properly.** Axel Olrik's "law of closing" says a folk tale does not stop at its climax. It winds down to calm.
+
+The experts disagree on two points that matter here. Improv teachers say never block, and Shedlock warns against asking children questions mid-story because their answers lead to "unexpected bypaths". But the developmental research says open questions are one of the best things an adult can do, and that a three-year-old's "no" is a sign of growing independence, not bad manners. The sensible way to reconcile them is that the no-blocking rule binds the adult, and that the kind of question matters more than the number.
+
+**Dad: what works.**
+
+*He turns her blocks into plot.* This is his signature move, and it is the hardest skill in improv. At 2;6 Izzy objects: *"Birds don't wear hats."* A weaker partner argues. Dad makes it a story about a lost hat. When she rejects forcing a shy character, with *"So maybe let's not force him."*, he comes back with *"what if we, um, invite him instead?"*
+
+*He reincorporates.* A catchphrase of hers ends up painted on a door inside the story. A pocketful of going-home potions planted in one story pays off seven weeks later, when a character says: *"I forgot to refill my pocket full of going home potions."*
+
+*He gives characters wants and voices.* His grumpy potion-maker explains himself in six words: *"Because I'm mad about everything."*
+
+*He lets things go wrong.* Lanterns fail twice. A shark cannot hold a flashlight. These are the try-and-fail beats that writing teachers ask for.
+
+*He admits when he is stuck.* *"I wasn't sure what should happen next."* This is what game-masters call playing to find out.
+
+**Dad: the pitfalls.**
+
+*The quiz.* In the earliest stories, half of Dad's turns contain a question, and most are questions with a small answer already in mind: *"And what was the owl's name?"* Izzy's "I don't know" clusters on exactly these. A count across the whole archive shows the pattern clearly:
+
+| What Dad says just before | Izzy's typical reply | "I don't know" |
+|---|---|---|
+| A plain piece of story, no question | 6 words | — |
+| A why or how question | 6 to 8 words | 5–9% |
+| A what/who/where question | 5 to 6 words | 5–8% |
+| A yes/no question | 4 words | 2–3% |
+| "Do you know…?" / "Do you remember…?" | 1 word | 27–44% |
+
+Two things stand out. The memory-test question is the only kind that reliably shuts her down. And a plain statement of story draws as much from her as any question does. She does not need to be asked. This matches what Rowe, Leech and Cabrera (2017) found about fathers' wh-questions, with one addition: in this archive the best prompt is often no prompt.
+
+Dad has in fact moved the right way. The share of his turns containing a question fell from 57% to about 35% over the two years.
+
+*Insisting on a problem.* The house formula says every story needs one. At 2;4 Izzy disagreed, flatly: *"No, they didn't start with a problem."* Dad kept asking for one for a year. Writers such as Ursula Le Guin have argued that a story needs change, and that conflict is only one kind of change. At two, Izzy seems to have agreed.
+
+*Asking, then overriding.* Game-masters call it railroading when a player's choice is cancelled to protect a plan. In one story at 2;11, a character is crying and Izzy proposes the fix: *"Maybe Juliesta wants a hat."* The story spends several minutes making and delivering the hat. Then Dad has the character say: *"But I was not upset because I didn't have a hat."* A new problem is announced. Izzy's next line is *"All done with stars and stories now."*
+
+*The lore dump.* Dad's longest solo stretches come in the stories closest to his own game world. In one, Izzy speaks 504 of 3,459 words and then resigns: *"Well, I'm too tired of this. Let's tell a different story."* At 3;3, when a story drifted into explanation, she gave the most exact piece of criticism in the archive: *"This isn't really telling."* and then *"Tell. You're supposed to tell."* Shedlock said the same thing in 1915.
+
+*The moral.* When Dad adds a lesson at the end, Izzy tends to puncture it. After a story about a cat who learns to ask before taking things, she said: *"But she can take flies without asking."*
+
+*Promises.* "To be continued" is said far more often than anything is continued. Chekhov's rule about the gun is really a rule about promises.
+
+**Izzy: what works.**
+
+*The exact, odd detail.* Johnstone's advice to improvisers is to be obvious, on the grounds that your own obvious is original to everyone else. Izzy does this without trying. A mystery object turns out to be: *"It was a piece of nut bar."* A clue is: *"Seven footprints with a bird feather-"*
+
+*Practical solutions.* At 2;4, with a character stuck: *"Actually, there's stairs on the front you can climb up."*
+
+*Clue logic.* By 3;7 she reasons from evidence inside the story: *"Giant footprints, but they just went in circles."* and later *"So it was a mama bear and a baby bear."* At 3;6 she argues against one of Dad's plot points with a conditional: *"'Cause if it had really sharp claws, then it would break the plastic."*
+
+*Openings.* She invented the archive's standard opening, a doorbell. By 3;6 she would interrupt Dad's scene-setting with it: *"Until ding dong."* At 4;3 she starts in the middle of the action, the way thrillers do: *"One night when Seeker's sleeping, he hears a boom, crash, bang"*.
+
+*Solutions that come from values.* When a story needs a cat to be carried somewhere, she rules: *"Cats are in charge of their bodies."* The plot then has to be solved by invitation and treats.
+
+*A sense of structure.* At 3;11, about a long opening: *"That was just the introductional part."* And when Dad's side plots wander, she pulls the story back to its unpaid promise: *"But what about the call of help?"*
+
+*Honesty about being stuck.* At 3;11: *"But sometimes my imagination is out of problems, so I need help."* Most adult writers take years to be able to say that.
+
+**Izzy: the pitfalls.**
+
+*Blocking by subtraction.* Especially at 2;7 to 2;9, her answers to "what happened?" were *"Nobody."* and *"Nothing."* Johnstone would call it blocking. The research on toddlers would call it normal for the age.
+
+*The instant fix.* This is her main craft weakness now. Game designers have a rule of thumb that it is no fun when the same person invents a problem and its solution. Izzy's self-insert character does both: *"I have 300 powers now."* A snowstorm is announced, and then *"And they got there before the snowstorm started."* Johnstone lists this as "cancelling".
+
+*Lists.* Inventories, schedules and roll calls stand in for events. This is age-typical. Researchers who collect children's stories find that the youngest tellers produce beginnings and endings long before middles.
+
+*The withheld answer.* For about ten months her standard reply to any question was a version of *"Keep telling the story and then you'll find out."* It is a brilliant move the first time. It turns Dad's quiz into a cliff-hanger and hands the work back to him. As a habit it is what improvisers call wimping, which means accepting without adding. It gets its own section below.
+
+**A balanced reading.** Each teller's weakness is the mirror of the other's strength. Dad over-supplies trouble and explanation. Izzy over-supplies safety and solutions. Dad is good at "but". Izzy is good at "so". The stories are best when the jobs cross over, with Izzy introducing the trouble and Dad solving it badly.
+
+One measurable thing has not changed in a year. Izzy's share of the words rose from about 30% to about 39% by 3;6, and has stayed there. The stories then doubled in length, to nearly twenty minutes, so she now talks more than twice as much per story as she did at three. But the proportion has stalled. Dad still closes most of the stories, and she contests the ending in nearly half of the recent ones.
+
+**Suggestions.**
+
+*For Dad:*
+
+- **Retire the memory-test question.** "Do you remember…?" gets one word. Just tell the next bit and pause.
+- **Use the pause.** Shedlock's trick is to stop just before the key word: "and behind the door there was…". It asks nothing and invites everything.
+- **Treat her "no" as an offer.** You already do this better than most. Do it every time, especially when you had a plan.
+- **Ask questions you don't know the answer to.** "Why did she do that?" beats "What colour was it?" in the numbers above.
+- **Break your own fixes.** When a potion solves something, have it half-work.
+- **Cut the moral.** She hears it and argues. The story has already made the point.
+- **Keep one promise a week.** Write "to be continued" threads down and pay one off. She notices what gets dropped. At 3;2, when Dad skipped some characters: *"You forgot about them"*.
+- **Notice the Taelgar nights.** The stories nearest your own world are the ones where she talks least. Bring her one piece of it at a time, and let her break it.
+- **Let her close.** Offer her the last line before the timer, not after.
+
+*For Izzy (things to try together, as games):*
+
+- **The "uh-oh, it didn't work" game.** One player's fix must fail once before it works. This is the try-fail cycle as a game.
+- **One power only.** Isabella picks a single power at the start of the story and has to use that one.
+- **Trade jobs.** Izzy makes the problem, Dad has to solve it, and she rules on whether his solution is allowed.
+- **Three things, then something happens.** Lists are welcome, but the third item has to do something.
+- **Her nested stories are her best form.** Letters read aloud, a character telling a story inside the story. Ask for one whenever a story stalls.
+
+*For both:*
+
+- **Try the story spine out loud for a week**: "Once upon a time… Every day… But one day… Because of that… Until finally…". She already has the first part, and at 3;6 she ran half of it unprompted: *"Once upon a time, Beaker were falling asleep, but they had one problem"*.
+- **Keep the formulas.** The doorbell, the three sips and the rhyme are how improvised stories get built at all. Section 4 explains why.
+- **End below the climax.** A bedtime story has two jobs, and the second is sleep. Olrik's law of closing and the family timer agree.
 
 ---
 
-### 3. VOICES IN HER MOUTH
+### 3. HER LANGUAGE, AND WHAT THE RESEARCH PREDICTS
 
-Quoted speech is late-blooming, cognitively expensive stuff — you must hold another mind inside yours and let it talk. Izzy's first dialogue tags appear at 2;4 ("*You could! Of course! said his dad*"), and from there the corpus fills with other minds. She translates for creatures who can't speak ("*Meow meow marbel... That means I got my claw stuck*"). At 3;4 she achieves full narrative inception: as Mrs. Piggy, she tells Seeker a story about fighting with her sister — a story within a story within a bedtime, with a stated moral ("*the happy ending is when I got to play with my toy again that was broken, that my sister broke*"). By 3;10 she is narrating genealogy like a bard: "*It was about Hattie's great-great-great-great-grandmother, who was also named Hattie, but she was Ancient Hattie the Mouse. And she lived a very busy life, dodging the dinosaurs...*"
+Three cautions come first. This is one child, in one kind of talk, with an adult who models the grammar a moment before she uses it. The transcripts are made by a speech recognizer, which tends to tidy up child errors, so error counts here are floors. And a "turn" in a transcript is not the "utterance" that researchers measure, so her words-per-turn cannot be compared directly with published norms for sentence length.
+
+**The numbers.**
+
+| Age | Stories | Izzy's words per story | Her share of the words | Her words per turn | Dad's words per turn |
+|---|---|---|---|---|---|
+| 2;3–2;6 | 9 | 377 | 27% | 6.6 | 16.0 |
+| 2;6–2;9 | 47 | 384 | 29% | 7.7 | 17.3 |
+| 2;9–3;0 | 18 | 316 | 20% | 6.8 | 22.6 |
+| 3;0–3;3 | 53 | 309 | 29% | 7.8 | 17.1 |
+| 3;3–3;6 | 25 | 524 | 35% | 9.4 | 16.0 |
+| 3;6–3;9 | 27 | 495 | 39% | 8.2 | 12.9 |
+| 3;9–4;0 | 25 | 926 | 38% | 8.8 | 13.5 |
+| 4;0–4;3 | 17 | 795 | 39% | 9.0 | 13.7 |
+
+Her typical turn has been about six words since she turned three. What grew is the top end. Turns of twenty words or more went from 4% of her turns to 11%. Conversation stays short. The change is that she can now hold the floor when she wants it.
+
+**Past tense: the famous errors, at about the famous rate.** Roger Brown's classic study (1973) found that children acquire the small pieces of English grammar in a fairly fixed order. The best-known side effect is over-regularization. A child who has been saying "went" starts saying "goed", because she has worked out the rule. Marcus and colleagues (1992), analysing over eleven thousand irregular verbs from 83 children, found these errors are rarer than their fame suggests. The typical child made them on about 2.5% of irregular verbs, at a low steady rate for years.
+
+Izzy fits. At 2;4 she produced the error and the correct form inside a single turn: *"He builded it with some magnet tiles"*, and then the character's reply, "you built me a house". The errors then continue at a low rate for two years: *"She, she weared it all night."* (2;4), *"I think they choosed all of those ."* (3;1), "holded", "digged", "catched", and at 3;10 *"Some grinded up gems."* The transcripts record about 11 such errors against roughly 2,550 correct irregular pasts, or about 0.4%. That is lower than the published figure and almost certainly an undercount. But the shape is as predicted: rare, persistent, and found alongside the correct forms.
+
+At 3;10 she catches one herself: *"And she weared, and she wore hers."* Eve Clark's work on self-repair treats this as evidence that a child is monitoring her own speech against a standard she already knows.
+
+By four the errors have moved to harder ground, the perfect tense: *"He's went there a lot of times."*
+
+**Plurals, comparatives and "a/an".** These follow the same logic. At 3;0, counting: *"two sea mouses, three sea mouses"*. Dad said "sea mice" back to her, and the next day's transcript has her saying "Sea Mice". At 3;2: *"blind mice-ies"*, the rule applied on top of the exception. Double comparatives ("more sleepier", "more better") and "theirselves" appear between 3;3 and 3;11. The a/an distinction was still missing at 2;7 (*"A owl."*) and first shows up correctly a few weeks later.
+
+**Questions.** Klima and Bellugi's classic account has children first asking questions without swapping the verb and subject, and making double-marking errors as they learn to. Izzy has few such errors on record, but they are textbook ones: *"Fox, do you don't like these scissors?"* (2;11), *"What we need if there's earthquakes?"* (3;2), *"Where are they are?"* (3;10). As late as 4;0 there is *"Have you stole Peacock's"*, followed moments later by "Have you stolen it?"
+
+**Joining clauses.** Lois Bloom and colleagues (1980) found a consistent order in which children learn to connect clauses. "And" comes first. The meanings then arrive as addition, then time, then cause, then contrast. Izzy's first recorded uses follow that order closely:
+
+| First heard | Connective or frame | Research order |
+|---|---|---|
+| 2;0 | because | causal, early (see below) |
+| 2;4 | if, actually | conditional |
+| 2;6 | until, instead, "what if" | temporal, alternative |
+| 2;7 | unless | exception |
+| 2;11 | probably | epistemic |
+| 3;1 | finally | narrative sequence |
+| 3;5 | except, "one day" | contrast; story opener |
+| 3;7 | suddenly | narrative surprise |
+| 4;3 | even though | concessive, the last to arrive |
+
+Rates tell the same story. Per thousand of her words, "but" doubled between two and four, "when" nearly doubled, and "if" rose tenfold. Her first "even though" comes at the very end of the archive: *"Yeah, even though he has a house."* (4;3). Concessives are the last of these in the research too, because they need two facts held in tension.
+
+One arrival is early. "Because" turns up at 2;0, and by 2;4 it sits in a full clause: *"because it was kind of tricky."* The likely reason is the genre. A story is a string of events that need reasons, and Dad asks why.
+
+**Talking about minds.** Bartsch and Wellman (1995) found that children talk about wanting from about two and about thinking and knowing from about three. Shatz, Wellman and Silber (1983) had earlier shown that the first uses of "I think" are conversational softeners, and real references to mental states come later. The big meta-analysis by Wellman, Cross and Watson (2001) puts reliable false-belief understanding at about four.
+
+Izzy's record follows this closely. At 2;7 there is *"I think you don't know."* It is early, but it is about knowledge and ignorance, which the research says comes before belief. At 3;1 there is a character with a wrong belief: *"he thought he was in the basement"*. Soon after comes one of her own, corrected: *"I thought a little mouse lived in here."* At 3;5 she predicts another mind: *"I got you. I thought you might say that."* By 3;10 she is evaluating Dad's claims (*"Well, I doubt it ."*) and asking for his reasoning: *"But, Dad, what's your hypothesis?"* At 4;0 she reports on her own mind as an object: *"my brain kept distracting me"*.
+
+Her use of "I think", "I know" and similar frames rose twelvefold over the two years.
+
+**Story grammar.** Arthur Applebee (1978) described stages in children's stories, from "heaps" of unrelated statements, through sequences, to true narratives with a centre and a chain of events. Peterson and McCabe (1983) found that the classic complete story, one that builds to a high point and resolves, is typical at about six. Sutton-Smith found that the youngest storytellers master beginnings and endings first.
+
+Izzy at 2;0 could already report an event in the past tense: *"It was driving to Monica."* Her first complete solo story on record comes at 3;0, and it is exactly what Sutton-Smith predicts, a beginning and an end with no middle: *"She found a shark. The end."* Dad pointed out that this was a bit short. She answered, correctly: *"That's just the ending."*
+
+"Once upon a time" first appears in her own mouth at 3;0, "one day" at 3;5 and "suddenly" at 3;7: *"And suddenly, meow."* By 3;8 she separates narrator from character: *"Hazel Cat isn't in the story."* By 4;3 she is opening in the middle of the action. That is about two years ahead of Applebee's ages. But those ages come from children telling stories alone to a researcher, and she has had a scaffold every night. Vygotsky's phrase for a child in collaborative play was "a head taller than himself".
+
+A related finding from Ely and McCabe (1993) is that young children report speech by direct quotation far more than indirectly. Izzy's stories are built that way from the start. Her use of "said" and its relatives more than doubled.
+
+**Word-making.** Eve Clark showed that children coin words to fill gaps, using the most regular patterns the language offers. Izzy's coinages are a clean sample. With un- she made *"un-disappear"* (2;6). She turned a noun into a verb: *"She kaboomed it."* (2;6). She built compounds: "lamp turner-on" and "paw rail". With -able she made "losable". There is a blend, the cat school she named "Catasorry" from cat and Montessori. At 3;11 there is *"introductional"*, and at 4;0 *"Beautifuler"*. Each one is a correct use of a real rule on a word that happens not to accept it.
+
+**Sound play.** Rhyme sensitivity at three and four is one of the better predictors of later reading (Bryant and colleagues, 1989). Izzy was rhyming in strings at 2;4. At 3;5 she announced the act itself, *"I just made up a rhyme."*, and then worked the rhyme over out loud until it sat right. At 3;2 she noticed one word hiding inside another: *"There's also disco in that word."* By 3;8 she was isolating first sounds: *"They start off with s- s- s-"*. Since the magic in these stories works by rhyme, she has been doing phonological-awareness drills almost nightly for two years, as a plot requirement. Whether that caused anything cannot be known from here.
+
+**What Dad's language did.** Jean Berko Gleason proposed that fathers act as a "bridge" to the wider world by being slightly harder to talk to than mothers, with more unfamiliar words and more requests for clarification. Meredith Rowe (2012) found that the *quantity* of parental talk matters most in the second year, the *diversity* of vocabulary in the third, and talk about things beyond the here and now, including stories, pretending and explanations, in the fourth.
+
+Two measurements bear on this. First, Dad's vocabulary diversity was the same as Izzy's when she was two, and then rose steadily, while hers barely moved. He was pitching his word choice at her level and raised it as she grew. Nobody decided this. It is what researchers call fine-tuning. Second, his turns got shorter (from 16–22 words down to 13) as hers got longer.
+
+Individual words can be followed across the gap. Dad says "provisions" on 2 August 2025, and Izzy uses it on 8 August. "Medium" takes two days. "Lately" takes three weeks, then turns up twice. It goes the other way too. Dad now says "grinded up", "kaboom" and "sea mice".
+
+By Rowe's account, improvised stories about absent, imaginary things are the kind of talk that matters most at Izzy's present age. This archive is about 328,000 words of it.
 
 ---
 
-### 4. IS THIS A PARACOSM? (VERDICT: EMPHATICALLY)
+### 4. WHAT ELSE THE ARCHIVE SHOWS
 
-Cohen and MacKeith named the **paracosm** — a private imagined world with persistent characters, geography, and laws, maintained over months or years — and documented it mostly in children seven and up. This corpus shows one assembling itself at three. The laws are explicit, and Izzy states them like a physicist: "*Potions are something you drink and then you say a rhyme and then they teleport you somewhere. That's how they work.*" The canon is defended with the zeal of a copyright lawyer: "*No, not blue fur, orange fur*" (Frasgle's coloring, non-negotiable); "*No, made by Isabella. Silver Cat can't make potions*" (magical labor law). The geography splices real and imagined — the flight path to the Planet of the Mookers runs down actual Cornell Street — and the continuity is astonishing: Hattie the Mouse has now run her workshop for sixteen unbroken months, and story arcs (a kitten's lost mother) span three separate nights. Root-Bernstein's research ties exactly this kind of childhood "worldplay" to adult creativity. The file is thick and still growing.
+**The child is the realist.** The usual picture has the imaginative child and the sensible adult. The transcripts show the reverse, and so does the research. Weisberg and colleagues (2013) found that preschoolers asked to continue a story choose realistic events over fantastical ones. Shtulman and Carey (2007) found that young children judge merely unlikely things to be impossible. In the archive Dad proposes the moon, the robots and the magic. Izzy proposes snacks, stairs, galoshes and bedtime, and vetoes: *"Birds don't wear hats."* *"Gluten-free broccoli doesn't talk."* Her world-building runs on ordinary logistics, such as who lives where, what they ate, and whether they packed provisions. By four she has accepted the magic, but only once it had rules. That fits Weisberg and Gopnik's argument that pretending is practice in reasoning from a false premise by strict laws.
+
+**Why the formulas matter.** Albert Lord's study of oral epic singers showed that nobody improvises a long story from nothing. Singers compose from formulas, which are stock phrases and stock scenes. Lord's teacher Milman Parry defined a formula as "a group of words which is regularly employed under the same metrical conditions to express a given essential idea."
+
+The archive has grown its own set. There is the doorbell (*"Ding dong, Seeker."*), the potion sequence (sip, rhyme, three times), the going-home potion, and the closing line. They are scene-types in Lord's sense. Each is a slot that says what kind of thing happens next and leaves the content open. One prediction from the folklore literature fails. The rhymes themselves are almost never repeated from night to night. The frame stays fixed and the words are new each time, which suits a game whose point is making up rhymes.
+
+It matters who made which formula. The closing line is Dad's, and he says it in most stories. The doorbell is Izzy's. She invented it at 3;1, and within months it was the standard opening for both of them.
+
+**The life of a catchphrase.** *"Keep telling the story and then you'll find out."* has a history that can be traced. A first draft appears at 2;4: *"We will find out and see, Dada."* The real thing arrives at 2;7, in early April 2025, and for ten months it turns up in roughly one story in five. Her last regular use is at 3;3.
+
+What replaced it is more interesting than the phrase. Her use of "actually" as a counter-offer peaked at exactly the moment the catchphrase was fading. And the number of times per story that she turns the question back on Dad, with lines like *"And what did Seeker say? And what was Seeker's problem?"* and *"You decide."*, rose from near zero to more than two per story at four. She stopped withholding and started interviewing. At 4;2 the roles were fully reversed. Dad tried her old withholding trick on her, and she gave the answer he used to get: *"Because I don't know what it is because my brain is ki- tired."*
+
+The word "problem" followed the same path. Dad said it about once a story when she was two. It nearly vanished from both speakers for six months after she turned three. At four it is back, and now she says it about two-thirds as often as he does. The formula she refused at 2;4 is one she now uses as her own.
+
+**She names and he maps.** Izzy first spoke the names of most recurring characters, and she is the one who brings old characters back. She does 73% of the re-introductions, steadily at every age. Dad is the one who brings back *places*. She keeps the cast list and he keeps the atlas. Only after four does she start returning to places more than he does.
+
+**Stories get quieter as they go.** Split each recording into thirds and Izzy's share of the words falls steadily, from 36% to 33% to 30%. Dad's questions thin out in the last third. This is the lullaby curve. The opening is a conversation and the ending is a monologue. It is also why the last third is where Dad's endings and morals land unopposed, and why offering her the ending earlier would work better than offering it later.
+
+**The baby sister.** The busiest month in the whole archive is March 2025, with 23 recordings. That was just after her sister was born, during weeks when the baby was in hospital. Hospital details enter the stories at once and sideways: a parents' lounge, *"Mama had to pump."*, and a run of things that have holes and need gluing.
+
+The research predicts something undramatic. Brenda Volling's review of thirty studies (2012) found no support for the idea that a sibling's birth is a crisis for the older child. Changes are mixed and often positive. The archive agrees. There is no break in her share of the talk or in story length. What changes is the cast. Babies and mothers multiply. One recurring kitten keeps getting separated from her mother and found again. Helpers arrive with *"Diaper peels, diapers, bottles, milk-"*. A year and a half later the sister hardly figures in the stories at all, which may be the most reassuring finding of the lot.
+
+Symbolic readings of children's stories have a poor record. Bruno Bettelheim's were taken apart by folklorists. So the modest claim is the safe one. She put the new facts of her life into the story, where she had some say over them.
+
+**Feelings arrive as scripts, then become hers.** At 2;6: *"So I gotta get my tears out and my energy out and everything out."* At 2;7, to a character: *"All your feelings are okay."* At 2;10: *"Take a deep breath and count to four."* These are borrowed formulas from television and preschool, delivered whole. By 3;0 she uses a toy to say something no script supplied, about a doll's first day of school: *"She didn't eat a snack or take a nap. She just cried and waited for her mama."* Researchers who use story-completion tasks to study attachment (Bretherton and colleagues, 1990) would recognize the method. A co-told bedtime story is not an assessment, though, and should not be read as one.
+
+**Justice without punishment.** Nobody in these stories is punished. Riedl and colleagues (2015) found that three-year-olds who see something taken prefer to return it to the victim over simply taking it away from the thief. Izzy's endings are restorative in just this way. The thief gets a hat of their own. The duke who stole the kibble gets kibble, and then a house. There is no true villain until 4;2, when one arrives with a plan and a disguise. That is a sign of narrative skill, not of a darker outlook.
+
+**Policing the frame.** Gregory Bateson argued that play depends on a constant background signal that says "this is play". Izzy makes the signal explicit and checks it. At 3;3: *"He's only pretend."* At 4;1: *"Daddy, are you still being Daddy?"* The research on shared pretending (Giffin; Sawyer) predicts that children steer more and more from *inside* the story as they get older. Izzy is going the other way. She directs more explicitly each year: she casts, she rules, she assigns turns. That suggests what she is doing is closer to co-authoring than to pretend play.
+
+**The archive will outlast the memories.** Adults typically keep almost nothing from before age three or four. Peterson and colleagues (2011) found that young children's earliest memories are overwritten as they grow. Nelson and Fivush (2004) argue that lasting autobiographical memory is built through talking about the past with adults. Nearly everything here falls inside the years Izzy will not remember. She may have sensed the problem. At 3;0 she kept the stories in a jar, *"with some glue and honey."*
+
+**What cannot be claimed.** It is tempting to say the stories *made* her language, her memory or her imagination what they are. The evidence does not support that. The largest review of the research on pretend play (Lillard and colleagues, 2013) found no strong evidence that pretending causes gains in creativity, language or reasoning, though it travels alongside them. The archive shows what she could do on each night. It does not show why. The better-supported claims are smaller. Language-rich bedtime routines at three are associated with better sleep and verbal scores at five (Hale and colleagues, 2011). Conversational turn-taking matters more than word count (Romeo and colleagues, 2018). And one small trial found that coaching adults to ask open questions and follow the child's lead improved children's storytelling a year later.
+
+The archive is also a record of a relationship. The numbers show two people adjusting to each other over 223 nights. His sentences got shorter and hers got longer. His questions got fewer and hers began. At 4;1, at the end of a story, with the next two bedtimes already planned out loud, she said what she would do in between: *"So my brain will just think, think, think tomorrow."*
 
 ---
 
-### 5. THE WORD FORGE, OR WHY MAGIC MUST RHYME
+**A note on sources and method.** *Transcripts.* All 223 were read in full. Three recordings are not father-and-daughter stories, or are mislabelled in large part. They are in the totals and the age table but were left out of the question, formula and within-story counts. A few passages where another family member is labelled as a speaker were avoided. Quotations are exact and were machine-checked against single transcript lines. An ellipsis is never used inside a quotation to join separate lines. Counts come from pattern-matching and are approximate. "First heard" means first recorded, not first said. "Who named a character first" means who said the name first on a recording.
 
-Kornei Chukovsky, who spent decades collecting toddler speech, called the young child "a linguistic genius" driven by an appetite for rhyme. In this universe that appetite got promoted to a law of nature: magic *only works if you say a rhyme*, so the entire cosmos runs on Izzy's phonological play — "*Higher and higher to the plane of fire*," "*Kamoose-kajuice-kaboose.*" You can watch the forge working live at 3;5: "*Siffle Piffle. I just made up a rhyme. Siffle Piffle Pip... No, Siffle Piffle Pup... No, Sniffle... No, Siffle Papiffle.*" She knows precisely what she's doing — at 2;7 she coined "brio neo" and announced, deadpan, "*That means nothing!*" — and at 3;3 she pitched a coinage in-character and got it canonized: "*And Seeker said, 'And if you want to make a new rhyme, I have one in mind that I'd like to use: mooska-kadooska,' said Seeker.*" Bissolam, Frasgle, snergle, squerret, Floofer Kaploofer: a dictionary no one else will ever need, and everyone here needs nightly.
+*Research.* Most scholarly publishers could not be reached while this was written. Only Aristotle's *Poetics* and Shedlock's *The Art of the Story-Teller* were read in full text, and direct quotations from the literature are limited to those two, to Parry's definition of the formula and to Baker's rule, both confirmed from reference pages. Every other source was confirmed only from abstracts, search excerpts or reference pages, or is cited from general knowledge of the field, and is paraphrased for that reason. Two items in particular should be checked against the originals before being relied on: the exact wording of Silvey and MacKeith's criteria, and the proportion of shared paracosms in Taylor and colleagues (2020).
 
----
-
-### 6. LIFE, MYTHOLOGIZED
-
-Susan Engel's great thesis is that in constructing stories, children are constructing themselves; Katherine Nelson's *Narratives from the Crib* showed toddlers doing that work alone in the dark before sleep. This corpus is the two-player version, and nothing real is wasted. A baby sister's name is ratified by a skeptical toy rabbit. Potty training enters the saga as "potty suits." The family cats' digestive tragedies become an anthem — 90% Izzy-composed, with genuine forensic puzzlement: "*I'm confused because they don't puke in their litter box.*" A fossil kit becomes the Prehistoric Potion; a sibling toy-fight is processed through Mrs. Piggy; and frustration itself gets narrated in real time: "*I got to get my silly out. I got to get my tears out, and my energy out, and everything out.*" Sometimes the myth-making goes strangely profound. Once, aged 2;11, gazing at the ceiling stars: "*I saw that the emotions are ocean.*"
-
----
-
-### 7. THE SOFT LANDING
-
-Vivian Gussin Paley spent a career showing that story *is* the child's instrument for thinking through fear. Here, the instrument is played from both ends of the bed. At 2;6 Izzy names the fear and boards the submarine anyway: "*To the deep-deep dark. But I'm a little bit scared of the deep-deep dark.*" The coping scripts she's given come back out through her characters — "*Take a deep breath and count to four*"; "*But don't be really mad Hattie. All of your feelings are okay*"; later her own invention, "*Stomp and bounce and squeak out loud!*" It doesn't always work — one night the frame collapses entirely ("*But I want to do beads. I'm disappointed. I just want to do beads*") — but the trend line bends toward tenderness: by 3;10 she is the one singing Dad-as-Seeker a lullaby ("*New places are hard. When you go to sleep, it feels more better, when you tell me why*") and theorizing which stories are safe for sleeping. Every voyage, however far, folds back into pajamas and blankets. Or as the oldest star in Star World put it, when asked for its wisdom: *just keep... glowing.*
-
----
-
-**Sources:** Wood, Bruner & Ross (1976), "The role of tutoring in problem solving"; Vygotsky, *Mind in Society* (1978); Applebee, *The Child's Concept of Story* (1978); Brown, *A First Language* (1973); Whitehurst et al. (1988) on dialogic reading; Haden, Haine & Fivush (1997), *Developmental Psychology* 33; Engel, *The Stories Children Tell* (1995); Paley, *Wally's Stories* (1981); Nelson (ed.), *Narratives from the Crib* (1989); Cohen & MacKeith, *The Development of Imagination* (1991); Root-Bernstein, *Inventing Imaginary Worlds* (2014); Haight & Miller, *Pretending at Home* (1993); Chukovsky, *From Two to Five* (1963). All quotes verbatim from the transcripts; ages given as years;months.
+**Sources.** *Paracosm:* Silvey & MacKeith (1988), in Morrison (ed.), *Organizing Early Experience*; MacKeith (1983), *Imagination, Cognition and Personality*; Cohen & MacKeith (1991), *The Development of Imagination*; Root-Bernstein & Root-Bernstein (2006), *Creativity Research Journal*; Root-Bernstein (2014), *Inventing Imaginary Worlds*; Taylor, Mottweiler, Aguiar, Naylor & Levernier (2020), *Child Development*; Vygotsky (1933/1967); Sawyer (1997), *Pretend Play as Improvisation*. *Craft:* Aristotle, *Poetics* (trans. Butcher); Johnstone (1979), *Impro*, and (1999), *Impro for Storytellers*; Spolin (1963), *Improvisation for the Theater*; Halpern, Close & Johnson (1994), *Truth in Comedy*; Forster (1927), *Aspects of the Novel*; Adams (2007), *How to Improvise a Full-Length Play*; Le Guin (1998), *Steering the Craft*; Shedlock (1915), *The Art of the Story-Teller*; Lord (1960), *The Singer of Tales*; Olrik (1909), "Epic Laws of Folk Narrative"; Baker (2004), *Dogs in the Vineyard*; Baker & Baker (2010), *Apocalypse World*; Reese, Haden & Fivush (1993), *Cognitive Development*; McCabe & Peterson (1991), in *Developing Narrative Structure*; Peterson, Jesso & McCabe (1999), *Journal of Child Language*; Rowe, Leech & Cabrera (2017), *Cognitive Science*. *Language:* Brown (1973), *A First Language*; Marcus et al. (1992), *Monographs of the SRCD*; Klima & Bellugi (1966); Bloom, Lahey, Hood, Lifter & Fiess (1980), *Journal of Child Language*; Bartsch & Wellman (1995), *Children Talk About the Mind*; Shatz, Wellman & Silber (1983), *Cognition*; Wellman, Cross & Watson (2001), *Child Development*; Applebee (1978), *The Child's Concept of Story*; Peterson & McCabe (1983), *Developmental Psycholinguistics*; Sutton-Smith (1981), *The Folkstories of Children*; Ely & McCabe (1993), *Journal of Child Language*; Clark (1993), *The Lexicon in Acquisition*; Clark & Andersen (1979); Bryant, Bradley, Maclean & Crossland (1989), *Journal of Child Language*; Gleason (1975); Rowe (2012), *Child Development*; Romeo et al. (2018), *Psychological Science*. *Other:* Weisberg, Sobel, Goodstein & Bloom (2013), *Journal of Cognition and Culture*; Shtulman & Carey (2007), *Child Development*; Weisberg & Gopnik (2013), *Cognitive Science*; Volling (2012), *Psychological Bulletin*; Dundes (1991), *Journal of American Folklore*; Bretherton, Ridgeway & Cassidy (1990); Riedl, Jensen, Call & Tomasello (2015), *Current Biology*; Bateson (1955); Giffin (1984); Peterson, Warren & Short (2011), *Child Development*; Nelson & Fivush (2004), *Psychological Review*; Lillard et al. (2013), *Psychological Bulletin*; Hale, Berger, LeBourgeois & Brooks-Gunn (2011), *Journal of Family Psychology*.

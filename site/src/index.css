@@ -80,3 +80,23 @@
 .markdown-body li {
   @apply mb-2;
 }
+
+.markdown-body hr {
+  @apply my-10 border-border;
+}
+
+.markdown-body .table-scroll, .markdown-body table {
+  @apply mb-6;
+}
+
+.markdown-body table {
+  @apply block w-full overflow-x-auto border-collapse text-base font-sans;
+}
+
+.markdown-body th, .markdown-body td {
+  @apply border border-border px-3 py-2 text-left align-top;
+}
+
+.markdown-body th {
+  @apply font-semibold bg-background;
+}
