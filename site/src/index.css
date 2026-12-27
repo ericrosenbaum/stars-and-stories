@@ -100,3 +100,12 @@
 .markdown-body th {
   @apply font-semibold bg-background;
 }
+
+/* Essay quotations link to their line in the story transcript. */
+.markdown-body a {
+  @apply text-inherit underline decoration-dotted decoration-brand/50 underline-offset-4 transition-colors;
+}
+
+.markdown-body a:hover {
+  @apply text-brand decoration-solid;
+}

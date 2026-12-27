@@ -5,12 +5,15 @@ import { getStory, assetUrl, StoryFull } from '../data';
 
 export default function StoryDetail({
   slug,
+  line = null,
   onBack,
   onOpenStoryboard,
   onNavigateToCharacters,
   onNavigateToPlaces,
 }: {
   slug: string;
+  /** 0-based transcript line to scroll to and highlight (from `?line=`). */
+  line?: number | null;
   onBack: () => void;
   onOpenStoryboard: () => void;
   onNavigateToCharacters: (id?: string) => void;
@@ -46,6 +49,15 @@ export default function StoryDetail({
         setLoading(false);
       });
   }, [slug]);
+
+  // Deep link to one transcript line: scroll it into view once the story is in.
+  useEffect(() => {
+    if (!story || line == null) return;
+    const id = window.setTimeout(() => {
+      document.getElementById(`line-${line}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 350);
+    return () => window.clearTimeout(id);
+  }, [story, line]);
 
   useEffect(() => {
     const checkTruncation = () => {
@@ -320,7 +332,7 @@ export default function StoryDetail({
 
           <div className="space-y-6">
             {story.transcript.map((item, idx) => (
-              <motion.div key={idx} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(idx, 20) * 0.02 }} className="group flex gap-6">
+              <motion.div key={idx} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(idx, 20) * 0.02 }} id={`line-${idx}`} className={`group flex gap-6 scroll-mt-24 ${idx === line ? 'rounded-2xl bg-brand/10 ring-1 ring-brand/30 px-4 py-3 -mx-4' : ''}`}>
                 <div className="w-24 flex-shrink-0 pt-1">
                   <button
                     onClick={() => skipTo(item.timestamp)}

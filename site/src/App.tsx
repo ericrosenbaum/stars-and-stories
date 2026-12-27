@@ -13,12 +13,17 @@ import { getStoriesIndex, getCharacters, getPlaces, getWorldDna, StoryIndexItem,
 
 type View = 'dashboard' | 'analysis' | 'characters' | 'places' | 'cosmology' | 'forest' | 'story' | 'storyboard';
 
-function parseHash(): { view: View; slug: string | null } {
-  const h = location.hash.replace(/^#\/?/, '');
+function parseHash(): { view: View; slug: string | null; line?: number | null } {
+  // `#/story/<slug>?line=<n>` deep-links to one transcript line (0-based).
+  const [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?');
+  const h = path;
   if (!h) return { view: 'dashboard', slug: null };
   const [seg, slug, sub] = h.split('/');
   if (seg === 'story' && slug && sub === 'storyboard') return { view: 'storyboard', slug: decodeURIComponent(slug) };
-  if (seg === 'story' && slug) return { view: 'story', slug: decodeURIComponent(slug) };
+  if (seg === 'story' && slug) {
+    const n = parseInt(new URLSearchParams(query).get('line') ?? '', 10);
+    return { view: 'story', slug: decodeURIComponent(slug), line: Number.isInteger(n) && n >= 0 ? n : null };
+  }
   if (seg === 'analysis') return { view: 'analysis', slug: null };
   if (seg === 'characters') return { view: 'characters', slug: null };
   if (seg === 'places') return { view: 'places', slug: null };
@@ -42,6 +47,7 @@ export default function App() {
   const initial = parseHash();
   const [view, setView] = useState<View>(initial.view);
   const [selectedStoryId, setSelectedStoryId] = useState<string | null>(initial.slug);
+  const [selectedLine, setSelectedLine] = useState<number | null>(initial.line ?? null);
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
@@ -84,9 +90,10 @@ export default function App() {
   // Keep view/story in sync with the URL hash (shareable, refresh-safe links).
   useEffect(() => {
     const onHash = () => {
-      const { view: v, slug } = parseHash();
+      const { view: v, slug, line } = parseHash();
       setView(v);
       setSelectedStoryId(slug);
+      setSelectedLine(line ?? null);
       if (v !== 'characters' && v !== 'places') setHighlightId(null);
     };
     window.addEventListener('hashchange', onHash);
@@ -172,6 +179,7 @@ export default function App() {
         return selectedStoryId ? (
           <StoryDetail
             slug={selectedStoryId}
+            line={selectedLine}
             onBack={goHome}
             onOpenStoryboard={() => goStoryboard(selectedStoryId)}
             onNavigateToCharacters={(id) => { setHighlightId(id || null); goView('characters'); }}

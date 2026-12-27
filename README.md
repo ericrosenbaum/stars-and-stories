@@ -357,6 +357,11 @@ drawings, exports and `.trash/` (deleted pages/versions) are gitignored.
 transcripts). Edit the markdown directly and run `npm run build` to publish it;
 there is no generator.
 
+Each transcript quotation in the essay links to its line on the story page:
+`#/story/<slug>?line=<n>` (0-based index into the story's `transcript`) scrolls
+to that line and highlights it. Re-transcribing a story can shift its line
+numbers, so re-check the essay's links to that story afterwards.
+
 ## Deploying
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds `site/`
