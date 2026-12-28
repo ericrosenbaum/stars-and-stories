@@ -20,12 +20,12 @@ export interface EssayChartSpec {
   unit?: string;
   yMin?: number;
   series: { key: string; name: string; color: 'izzy' | 'dad' | '1' | '2' | '3' }[];
-  data: Record<string, string | number>[];
+  data: Record<string, string | number | null>[];
   note?: string;
 }
 
 const colorVar = (c: string) => `var(--viz-${c})`;
-const fmt = (v: unknown, unit = '') => (typeof v === 'number' ? v.toLocaleString() + unit : String(v ?? ''));
+const fmt = (v: unknown, unit = '') => (typeof v === 'number' ? v.toLocaleString() + unit : v == null ? '–' : String(v));
 
 function ChartTooltip({ active, payload, label, spec }: any) {
   if (!active || !payload?.length) return null;
@@ -48,13 +48,15 @@ export default function EssayChart({ spec }: { spec: EssayChartSpec }) {
   const multi = spec.series.length > 1;
   const last = spec.data.length - 1;
   // End labels of lines that finish close together are nudged apart.
-  const ends = spec.series.map((s) => Number(spec.data[last]?.[s.key]));
-  const all = spec.data.flatMap((r) => spec.series.map((s) => Number(r[s.key])));
+  // A series may stop early (null values): its label sits on its own last point.
+  const lastIdx = spec.series.map((s) => spec.data.reduce((acc, r, i) => (typeof r[s.key] === 'number' ? i : acc), -1));
+  const ends = spec.series.map((s, i) => Number(spec.data[lastIdx[i]]?.[s.key]));
+  const all = spec.data.flatMap((r) => spec.series.map((s) => r[s.key])).filter((v): v is number => typeof v === 'number');
   const span = Math.max(...all) - Math.min(spec.yMin ?? 0, ...all) || 1;
   const nudge = (i: number) => {
-    const near = ends.some((v, j) => j !== i && Math.abs(v - ends[i]) < span * 0.07);
-    if (!near) return 4;
-    return ends.some((v, j) => j !== i && (v > ends[i] || (v === ends[i] && j < i))) ? 13 : -5;
+    const rival = (j: number) => j !== i && lastIdx[j] === lastIdx[i] && Math.abs(ends[j] - ends[i]) < span * 0.07;
+    if (!ends.some((_, j) => rival(j))) return 4;
+    return ends.some((v, j) => rival(j) && (v > ends[i] || (v === ends[i] && j < i))) ? 13 : -5;
   };
   const axis = { stroke: 'var(--viz-axis)', fontSize: 12, tickLine: false, axisLine: false } as const;
 
@@ -107,7 +109,7 @@ export default function EssayChart({ spec }: { spec: EssayChartSpec }) {
                   activeDot={{ r: 5, stroke: 'var(--surface)', strokeWidth: 2 }}
                   isAnimationActive={false}
                   label={(p: any) =>
-                    p.index === last ? (
+                    p.index === lastIdx[si] ? (
                       <text x={p.x + 8} y={p.y} dy={nudge(si)} fontSize={12} fill="var(--foreground)">
                         {fmt(p.value, spec.unit)}
                       </text>

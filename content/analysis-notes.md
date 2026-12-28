@@ -105,3 +105,39 @@ strip `'s`, plural, `-ed`, `-ing` when the stem is itself a known word (rough).
 - Word groups per 1,000 of her tokens, first → last band: mind 6.9 → 13.0;
   time 3.4 → 9.5; feelings 1.1 → 0.8; number/amount 23.6 → 17.2.
 - About 300 of her forms are in no frequency table (errors, names, spell-words).
+
+## CHILDES comparison (section 5 of the essay)
+
+Data: the Eng-NA file of the `phonemetransformers/IPA-CHILDES` dataset on Hugging
+Face (a childes-db export; talkbank.org was not reachable). Children identified
+by `target_child_id`: Abe 2539 (Kuczaj), Ross 3391 (MacWhinney), Adam 3327 and
+Sarah 3348 (Brown), Naomi 3936 (Sachs), Nina 2514 (Suppes), Lily 23495 and Naima
+23510 (Providence), Laura 3901 (Braunwald). Ages 23.5–52.5 months; bands of six
+months; a band needs 3,000+ child tokens.
+
+Method: CHILDES utterance = one row (`gloss`, capitalized words other than "I"
+and xxx/yyy/www dropped). Izzy utterance = a turn split on . ? ! with cut-off
+fragments removed. Same tokenizer and regexes for all ten. Over-regularization
+uses a fixed list of ~70 regularized forms against ~55 unambiguous correct
+irregular pasts (left, ground, saw, felt, found, lost excluded), so Izzy's rate
+here (11/1,642 = 0.7%) differs from the 0.4% from the wider list above.
+
+Words per sentence by band (2;0–2;6 … 4;0–4;4): Izzy 4.8, 5.4, 6.0, 6.0, 6.1;
+Abe –, 4.0, 4.9, 5.1, 5.2; Ross –, 3.0, 4.1, 4.4, –; Adam 2.0, 2.6, 3.6, 3.9,
+4.4; Sarah 1.8, 2.1, 2.7, 3.2, 3.3; Naomi 2.4, 2.9, 3.3; Nina 2.5, 3.1, 3.5;
+Lily 2.6, 2.9, 3.0, 3.4; Naima 3.1, 3.7, 3.8, 4.3; Laura 3.0, 4.0, 3.5, 3.2.
+
+Child share of words (%): Izzy 27.9, 25.7, 31.4, 37.5, 38.7; Abe –, 48.1, 55.6,
+62.4, 68.3; Ross –, 38.7, 45.9, 48.7; Adam 52.6, 52.0, 61.1, 58.5, 65.9; Sarah
+24.8, 28.6, 32.7, 34.6, 40.6; Lily 17.3, 22.6, 27.8, 28.5; Naima 20.7, 24.0,
+26.0, 31.3.
+
+Over-regularization, errors / (errors + correct): Izzy 11/1,642 (0.7%); Adam
+32/1,626 (2.0%); Sarah 21/898 (2.3%); Ross 14/449 (3.1%); Naima 12/392 (3.1%);
+Laura 38/959 (4.0%); Lily 33/523 (6.3%); Naomi 29/284 (10.2%); Nina 61/583
+(10.5%); Abe 396/2,332 (17.0%).
+
+Root words at 100,000 child tokens: Izzy 2,518; Abe 2,186; Adam 2,044. At
+50,000: Izzy 1,817; Laura 2,121; Lily 2,057; Sarah 1,767; Abe 1,559; Adam
+1,494; Nina 1,346. Not used: the rarer-word share, which CHILDES spellings of
+baby forms and sound effects inflate for the younger children.

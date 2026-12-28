@@ -2,12 +2,13 @@ This is the second long look at the archive, and it asks harder questions than t
 
 Every transcript was read in full for this essay, and every quotation below was checked by machine against the transcript it comes from. The counts were made with simple scripts over the same transcripts. The research literature is a different matter: see the note on sources at the end for how far each reference could be checked.
 
-The short version of the five answers:
+The short version of the six answers:
 
 - **Paracosm.** Not by the strict definition. By a broader one, yes, and it is a shared one. It is really two worlds stacked together: Dad's fantasy apparatus and Izzy's neighbourhood. Her share of the ownership has grown every year.
 - **Craft.** Dad's best habit is turning Izzy's objections into plot. His worst is the quiz question. Izzy's best habit is the odd, exact detail. Her worst is solving every problem the moment it appears.
 - **Language.** Her grammar follows the textbook order closely, with a few places where the story genre pulled things forward.
 - **Vocabulary.** About 2,550 different root words on tape so far, and still about eight new ones in a typical story. Most of her unusual words come from outside the stories, and Dad does not out-word her inside them.
+- **Other children.** Beside nine well-studied children from the research archives, her sentences are longer and her words more varied, but she gets less of the talking than the two boys whose fathers recorded them.
 - **Everything else.** The child is the realist and the adult is the fantasist. The stories run on formulas for the same reason oral epics do. And the two tellers have been quietly trading jobs.
 
 ---
@@ -179,7 +180,7 @@ One measurable thing has not changed in a year. Izzy's share of the words rose f
 *For both:*
 
 - **Try the story spine out loud for a week**: "Once upon a time… Every day… But one day… Because of that… Until finally…". She already has the first part, and at 3;6 she ran half of it unprompted: [*"Once upon a time, Beaker were falling asleep, but they had one problem"*](#/story/The_Sleepy-Time_Science_Experiment?line=19).
-- **Keep the formulas.** The doorbell, the three sips and the rhyme are how improvised stories get built at all. Section 5 explains why.
+- **Keep the formulas.** The doorbell, the three sips and the rhyme are how improvised stories get built at all. Section 6 explains why.
 - **End below the climax.** A bedtime story has two jobs, and the second is sleep. Olrik's law of closing and the family timer agree.
 
 ---
@@ -337,7 +338,7 @@ Her own list is concrete: "seesaw", "sleigh", "beluga", "wrench", "leopard", "he
 | Feelings (sad, scared, excited, grumpy…) | 1.2 | 0.8 |
 | Numbers and amounts | 21.5 | 17.2 |
 
-Words about minds more than doubled, which fits the mental-state findings in section 3. Feeling words stayed flat and scarce, at about one in a thousand. That fits the observation in section 5 that her feeling talk arrives as whole phrases and not as single words. It also fits Dad's "nervous" and "calm" being his alone.
+Words about minds more than doubled, which fits the mental-state findings in section 3. Feeling words stayed flat and scarce, at about one in a thousand. That fits the observation in section 6 that her feeling talk arrives as whole phrases and not as single words. It also fits Dad's "nervous" and "calm" being his alone.
 
 **Long words.** The first words of eleven letters or more appear in clusters: "thermometer", "screwdriver", "decorations" and "imagination" at 2;6 to 2;7; "ingredients" and "combinations" at 2;11; "mischievous" and "instructions" at 3;1 to 3;2; "investigate" at 3;4; "electricity" at 3;6; "information" and "conversation" at 3;8 to 3;9; "competition" and "experiments" at 3;11; "unfortunately", "headquarters" and "teleportation" from 4;0. The early ones are names of things. The later ones are abstract.
 
@@ -361,7 +362,76 @@ One practical suggestion follows. When a rarer word comes up, use it again a few
 
 ---
 
-### 5. WHAT ELSE THE ARCHIVE SHOWS
+### 5. IZZY AMONG OTHER RECORDED CHILDREN
+
+Everything so far has compared Izzy with what the research says in general. This section compares her with particular children.
+
+**The comparison set.** CHILDES is the public archive that child-language researchers share. It holds transcripts of children recorded at home over months or years. Nine of its most-studied American children were used here. Two are the closest matches to this archive, because their fathers did the recording: **Abe**, recorded by the psychologist Stan Kuczaj, and **Ross**, recorded by Brian MacWhinney, who founded CHILDES. The other seven are Adam and Sarah (from Roger Brown's original study), Naomi, Nina, Lily, Naima and Laura. Each was recorded mostly with a mother or a researcher.
+
+The same counting programs were run on all ten children, Izzy included, for ages 2;0 to 4;4.
+
+**Four cautions before any numbers.**
+
+1. *The situation is different.* The CHILDES children are mostly playing, eating and chatting. Izzy is telling stories at bedtime. Stories pull for long sentences, connecting words and unusual vocabulary. Some of what follows is a difference between kinds of talk, not between children.
+2. *The transcripts were made differently.* CHILDES recordings were typed by trained people, who wrote down every "uh-huh", every one-word answer and every error. Izzy's were made by a speech recognizer. It probably drops short and unclear utterances and corrects some mistakes. Both effects flatter her.
+3. *A "sentence" is not the same thing in the two sources.* In CHILDES a person decided where each utterance ended. For Izzy, sentences were split wherever the recognizer put a full stop or question mark.
+4. *Ten children is not a norm.* These nine were studied because their families were willing and often academic. Several are known in the literature as talkative. Nothing here says where Izzy stands among children in general.
+
+The CHILDES data came from a public copy of the archive and not from the CHILDES site itself, which could not be reached when this was written.
+
+**The main results.**
+
+| Measure | Izzy | Abe | Ross | The other seven |
+|---|---|---|---|---|
+| Words per sentence at 2;6–3;0 | 5.4 | 4.0 | 3.0 | 2.1 to 4.0 |
+| Words per sentence at 3;6–4;0 | 6.0 | 5.1 | 4.4 | 3.2 to 4.3 |
+| Sentences of ten words or more at 3;6–4;0 | 17% | 7% | 9% | 1% to 7% |
+| Different word forms per 3,000 words at 3;0–3;6 | 826 | 667 | 598 | 550 to 729 |
+| Child's share of the words at 3;6–4;0 | 38% | 62% | 49% | 29% to 59% |
+| Adult sentences that are questions at 3;6–4;0 | 21% | 47% | 45% | 18% to 42% |
+| Adult words per sentence at 3;6–4;0 | 6.8 | 4.0 | 4.7 | 3.7 to 5.0 |
+
+**Her sentences are longer.** At every age Izzy's sentences are the longest of the ten. Her average at 2;6–3;0 is higher than most of the others reach by four.
+
+```chart
+{"type": "line", "title": "Words per sentence: Izzy and the two father-recorded boys", "subtitle": "Average length of the child's sentences, in words", "x": "age", "xLabel": "Age", "series": [{"key": "izzy", "name": "Izzy", "color": "izzy"}, {"key": "abe", "name": "Abe", "color": "1"}, {"key": "ross", "name": "Ross", "color": "3"}], "data": [{"age": "2;0–2;6", "izzy": 4.8, "abe": null, "ross": null}, {"age": "2;6–3;0", "izzy": 5.4, "abe": 4.0, "ross": 3.0}, {"age": "3;0–3;6", "izzy": 6.0, "abe": 4.9, "ross": 4.1}, {"age": "3;6–4;0", "izzy": 6.0, "abe": 5.1, "ross": 4.4}, {"age": "4;0–4;3", "izzy": 6.1, "abe": 5.2, "ross": null}], "note": "Sentences are divided differently in the two sources. See the cautions above."}
+```
+
+Cautions 2 and 3 both push her number up, so the exact figures should not be quoted. But the gap is large, and the second measure is harder to explain away. About one in six of her sentences runs to ten words or more. For the other children it is at most one in eleven. A recognizer that drops short utterances cannot create long ones. The likeliest reading is that she does produce unusually long sentences, and that telling a story is what calls for them.
+
+**Her words are more varied, and so are Dad's.** In equal-sized samples she uses more different words than any of the nine from 2;6 on. Dad is among the highest of the parents too. Only one mother is consistently higher. This is very probably the genre. A story with potions, moles and dragonets needs more different words than a morning with a toy farm.
+
+At equal amounts of talk, the count of root words she has used is high but not extreme. After 100,000 words she had used about 2,520. Abe had used about 2,190 at the same point and Adam about 2,040. After 50,000 words she is in the middle of the group.
+
+**She gets less of the floor.** This is the result that says most about the stories.
+
+```chart
+{"type": "line", "title": "How much of the talking the child does", "subtitle": "Child's share of all the words in the recordings", "x": "age", "xLabel": "Age", "unit": "%", "series": [{"key": "izzy", "name": "Izzy", "color": "izzy"}, {"key": "abe", "name": "Abe", "color": "1"}, {"key": "ross", "name": "Ross", "color": "3"}], "data": [{"age": "2;0–2;6", "izzy": 27.9, "abe": null, "ross": null}, {"age": "2;6–3;0", "izzy": 25.7, "abe": 48.1, "ross": 38.7}, {"age": "3;0–3;6", "izzy": 31.4, "abe": 55.6, "ross": 45.9}, {"age": "3;6–4;0", "izzy": 37.5, "abe": 62.4, "ross": 48.7}, {"age": "4;0–4;3", "izzy": 38.7, "abe": 68.3, "ross": null}]}
+```
+
+Abe did half the talking with his father at 2;6 and two-thirds by four. Ross did nearly half. Izzy does under 40%, and section 2 showed that her share has not moved since 3;6.
+
+The adult columns in the table show why. Dad's sentences are far longer than any other parent's, and he asks about half as many questions as Abe's and Ross's fathers did. He is narrating. They were conversing. Neither is better. A story needs a narrator, and Dad's long sentences are where the unusual words and the plot come from. But it does mean that the suggestions in section 2 about pausing and handing over the ending are aimed at something real and measurable.
+
+**Her connecting words are ordinary.** Rates of "because", "if" and "when" put her in the middle of the ten. Ross, Naomi and Nina all use "because" more than she does at three. So the early "because" noted in section 3 is not unusual among recorded children.
+
+Three words do mark her out. She uses "but" and "so" more than most of the others, and by four she says "said" about twelve times in every thousand words, against two to six for everyone else. That is the storytelling again. And six of the nine children never say "actually" at all in these years. It is her word.
+
+**She makes fewer past-tense errors than any of them.**
+
+```chart
+{"type": "bar", "title": "Past-tense errors of the \"goed\" kind", "subtitle": "Share of irregular past-tense verbs that were over-regularized, ages 2;0 to 4;4", "x": "child", "unit": "%", "series": [{"key": "rate", "name": "Error rate", "color": "1"}], "data": [{"child": "Izzy", "rate": 0.7}, {"child": "Adam", "rate": 2.0}, {"child": "Sarah", "rate": 2.3}, {"child": "Ross", "rate": 3.1}, {"child": "Naima", "rate": 3.1}, {"child": "Laura", "rate": 4.0}, {"child": "Lily", "rate": 6.3}, {"child": "Naomi", "rate": 10.2}, {"child": "Nina", "rate": 10.5}, {"child": "Abe", "rate": 17.0}], "note": "Izzy's figure is probably too low: the speech recognizer tidies some errors."}
+```
+
+This chart also checks the method. Abe is the famous outlier in the research on these errors, and he comes out far above everyone here too. Adam and Sarah come out near 2%, in the low range the research describes for them. So the counting looks sound for the CHILDES children.
+
+Izzy's 0.7% is another matter. Caution 2 applies with full force, because a speech recognizer is built to turn "holded" into "held". Her true rate is higher than this. How much higher cannot be known without someone listening to the recordings and marking the errors by hand. (The figure differs slightly from the 0.4% in section 3 because a narrower list of verbs was used here, to match the two sources.)
+
+**What this adds up to.** Set beside nine well-recorded children, Izzy talks in longer sentences with more varied words, makes the same kinds of errors, and uses connecting words at ordinary rates. Much of the difference is what bedtime stories ask of a speaker. The one finding that is about the pair and not the child is the share of the talking. Other fathers who recorded their children left them more room.
+
+---
+
+### 6. WHAT ELSE THE ARCHIVE SHOWS
 
 **The child is the realist.** The usual picture has the imaginative child and the sensible adult. The transcripts show the reverse, and so does the research. Weisberg and colleagues (2013) found that preschoolers asked to continue a story choose realistic events over fantastical ones. Shtulman and Carey (2007) found that young children judge merely unlikely things to be impossible. In the archive Dad proposes the moon, the robots and the magic. Izzy proposes snacks, stairs, galoshes and bedtime, and vetoes: [*"Birds don't wear hats."*](#/story/Tigger_s_Quest_for_the_Wizard_s_Magic_Wand?line=84) [*"Gluten-free broccoli doesn't talk."*](#/story/The_Tale_of_the_Talking_Gluten-Free_Broccoli?line=38) Her world-building runs on ordinary logistics, such as who lives where, what they ate, and whether they packed provisions. By four she has accepted the magic, but only once it had rules. That fits Weisberg and Gopnik's argument that pretending is practice in reasoning from a false premise by strict laws.
 
@@ -401,8 +471,8 @@ The archive is also a record of a relationship. The numbers show two people adju
 
 ---
 
-**A note on sources and method.** *Transcripts.* All 223 were read in full. Three recordings are not father-and-daughter stories, or are mislabelled in large part. They are in the totals and the age table but were left out of the question, formula and within-story counts. A few passages where another family member is labelled as a speaker were avoided. Quotations are exact and were machine-checked against single transcript lines. An ellipsis is never used inside a quotation to join separate lines. Counts come from pattern-matching and are approximate. "First heard" means first recorded, not first said. "Who named a character first" means who said the name first on a recording. Root words in section 4 were found by stripping common endings automatically, which is rough, and by checking each word against general English frequency tables.
+**A note on sources and method.** *Transcripts.* All 223 were read in full. Three recordings are not father-and-daughter stories, or are mislabelled in large part. They are in the totals and the age table but were left out of the question, formula and within-story counts. A few passages where another family member is labelled as a speaker were avoided. Quotations are exact and were machine-checked against single transcript lines. An ellipsis is never used inside a quotation to join separate lines. Counts come from pattern-matching and are approximate. "First heard" means first recorded, not first said. "Who named a character first" means who said the name first on a recording. The comparison in section 5 used nine children from the CHILDES archive, taken from a public copy of it. Root words in section 4 were found by stripping common endings automatically, which is rough, and by checking each word against general English frequency tables.
 
 *Research.* Most scholarly publishers could not be reached while this was written. Only Aristotle's *Poetics* and Shedlock's *The Art of the Story-Teller* were read in full text, and direct quotations from the literature are limited to those two, to Parry's definition of the formula and to Baker's rule, both confirmed from reference pages. Every other source was confirmed only from abstracts, search excerpts or reference pages, or is cited from general knowledge of the field, and is paraphrased for that reason. Two items in particular should be checked against the originals before being relied on: the exact wording of Silvey and MacKeith's criteria, and the proportion of shared paracosms in Taylor and colleagues (2020).
 
-**Sources.** *Paracosm:* Silvey & MacKeith (1988), in Morrison (ed.), *Organizing Early Experience*; MacKeith (1983), *Imagination, Cognition and Personality*; Cohen & MacKeith (1991), *The Development of Imagination*; Root-Bernstein & Root-Bernstein (2006), *Creativity Research Journal*; Root-Bernstein (2014), *Inventing Imaginary Worlds*; Taylor, Mottweiler, Aguiar, Naylor & Levernier (2020), *Child Development*; Vygotsky (1933/1967); Sawyer (1997), *Pretend Play as Improvisation*. *Craft:* Aristotle, *Poetics* (trans. Butcher); Johnstone (1979), *Impro*, and (1999), *Impro for Storytellers*; Spolin (1963), *Improvisation for the Theater*; Halpern, Close & Johnson (1994), *Truth in Comedy*; Forster (1927), *Aspects of the Novel*; Adams (2007), *How to Improvise a Full-Length Play*; Le Guin (1998), *Steering the Craft*; Shedlock (1915), *The Art of the Story-Teller*; Lord (1960), *The Singer of Tales*; Olrik (1909), "Epic Laws of Folk Narrative"; Baker (2004), *Dogs in the Vineyard*; Baker & Baker (2010), *Apocalypse World*; Reese, Haden & Fivush (1993), *Cognitive Development*; McCabe & Peterson (1991), in *Developing Narrative Structure*; Peterson, Jesso & McCabe (1999), *Journal of Child Language*; Rowe, Leech & Cabrera (2017), *Cognitive Science*. *Language:* Brown (1973), *A First Language*; Marcus et al. (1992), *Monographs of the SRCD*; Klima & Bellugi (1966); Bloom, Lahey, Hood, Lifter & Fiess (1980), *Journal of Child Language*; Bartsch & Wellman (1995), *Children Talk About the Mind*; Shatz, Wellman & Silber (1983), *Cognition*; Wellman, Cross & Watson (2001), *Child Development*; Applebee (1978), *The Child's Concept of Story*; Peterson & McCabe (1983), *Developmental Psycholinguistics*; Sutton-Smith (1981), *The Folkstories of Children*; Ely & McCabe (1993), *Journal of Child Language*; Clark (1993), *The Lexicon in Acquisition*; Clark & Andersen (1979); Bryant, Bradley, Maclean & Crossland (1989), *Journal of Child Language*; Gleason (1975); Rowe (2012), *Child Development*; Romeo et al. (2018), *Psychological Science*. *Vocabulary:* Weizman & Snow (2001), *Developmental Psychology*; Hayes & Ahrens (1988), *Journal of Child Language*; Carey & Bartlett (1978), *Papers and Reports on Child Language Development*; Clark (1993); word frequencies from the `wordfreq` library (Speer). *Other:* Weisberg, Sobel, Goodstein & Bloom (2013), *Journal of Cognition and Culture*; Shtulman & Carey (2007), *Child Development*; Weisberg & Gopnik (2013), *Cognitive Science*; Volling (2012), *Psychological Bulletin*; Dundes (1991), *Journal of American Folklore*; Bretherton, Ridgeway & Cassidy (1990); Riedl, Jensen, Call & Tomasello (2015), *Current Biology*; Bateson (1955); Giffin (1984); Peterson, Warren & Short (2011), *Child Development*; Nelson & Fivush (2004), *Psychological Review*; Lillard et al. (2013), *Psychological Bulletin*; Hale, Berger, LeBourgeois & Brooks-Gunn (2011), *Journal of Family Psychology*.
+**Sources.** *Paracosm:* Silvey & MacKeith (1988), in Morrison (ed.), *Organizing Early Experience*; MacKeith (1983), *Imagination, Cognition and Personality*; Cohen & MacKeith (1991), *The Development of Imagination*; Root-Bernstein & Root-Bernstein (2006), *Creativity Research Journal*; Root-Bernstein (2014), *Inventing Imaginary Worlds*; Taylor, Mottweiler, Aguiar, Naylor & Levernier (2020), *Child Development*; Vygotsky (1933/1967); Sawyer (1997), *Pretend Play as Improvisation*. *Craft:* Aristotle, *Poetics* (trans. Butcher); Johnstone (1979), *Impro*, and (1999), *Impro for Storytellers*; Spolin (1963), *Improvisation for the Theater*; Halpern, Close & Johnson (1994), *Truth in Comedy*; Forster (1927), *Aspects of the Novel*; Adams (2007), *How to Improvise a Full-Length Play*; Le Guin (1998), *Steering the Craft*; Shedlock (1915), *The Art of the Story-Teller*; Lord (1960), *The Singer of Tales*; Olrik (1909), "Epic Laws of Folk Narrative"; Baker (2004), *Dogs in the Vineyard*; Baker & Baker (2010), *Apocalypse World*; Reese, Haden & Fivush (1993), *Cognitive Development*; McCabe & Peterson (1991), in *Developing Narrative Structure*; Peterson, Jesso & McCabe (1999), *Journal of Child Language*; Rowe, Leech & Cabrera (2017), *Cognitive Science*. *Language:* Brown (1973), *A First Language*; Marcus et al. (1992), *Monographs of the SRCD*; Klima & Bellugi (1966); Bloom, Lahey, Hood, Lifter & Fiess (1980), *Journal of Child Language*; Bartsch & Wellman (1995), *Children Talk About the Mind*; Shatz, Wellman & Silber (1983), *Cognition*; Wellman, Cross & Watson (2001), *Child Development*; Applebee (1978), *The Child's Concept of Story*; Peterson & McCabe (1983), *Developmental Psycholinguistics*; Sutton-Smith (1981), *The Folkstories of Children*; Ely & McCabe (1993), *Journal of Child Language*; Clark (1993), *The Lexicon in Acquisition*; Clark & Andersen (1979); Bryant, Bradley, Maclean & Crossland (1989), *Journal of Child Language*; Gleason (1975); Rowe (2012), *Child Development*; Romeo et al. (2018), *Psychological Science*. *Vocabulary:* Weizman & Snow (2001), *Developmental Psychology*; Hayes & Ahrens (1988), *Journal of Child Language*; Carey & Bartlett (1978), *Papers and Reports on Child Language Development*; Clark (1993); word frequencies from the `wordfreq` library (Speer). *Comparison data:* MacWhinney (2000), *The CHILDES Project*; Brown (1973); Kuczaj (1977), *Journal of Verbal Learning and Verbal Behavior*; Sachs (1983); Suppes (1974), *American Psychologist*; Demuth, Culbertson & Alter (2006), *Language and Speech*; Braunwald (1971); transcripts taken from the IPA-CHILDES copy of the archive (Goriely & Buttery). *Other:* Weisberg, Sobel, Goodstein & Bloom (2013), *Journal of Cognition and Culture*; Shtulman & Carey (2007), *Child Development*; Weisberg & Gopnik (2013), *Cognitive Science*; Volling (2012), *Psychological Bulletin*; Dundes (1991), *Journal of American Folklore*; Bretherton, Ridgeway & Cassidy (1990); Riedl, Jensen, Call & Tomasello (2015), *Current Biology*; Bateson (1955); Giffin (1984); Peterson, Warren & Short (2011), *Child Development*; Nelson & Fivush (2004), *Psychological Review*; Lillard et al. (2013), *Psychological Bulletin*; Hale, Berger, LeBourgeois & Brooks-Gunn (2011), *Journal of Family Psychology*.
